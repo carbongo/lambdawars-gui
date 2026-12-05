@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const SOUNDS = { hover: 0.12, click: 0.16 }
+const SOUNDS = { hover: 0.03, click: 0.045 }
 const TARGET = 'button:not(:disabled), a[href]'
 
 export function useUiSounds() {
