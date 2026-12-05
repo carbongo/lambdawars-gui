@@ -9,6 +9,7 @@ React rework of the Lambda Wars main menu (the game ships an AngularJS menu in `
 | `npm run dev` | dev server |
 | `npm run build` | typecheck + production build |
 | `npm run lint` | oxlint |
+| `node scripts/logo.mjs` | regenerate the logo shapes |
 
 ## Constraints
 

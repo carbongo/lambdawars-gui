@@ -19,13 +19,13 @@
 
 .name {
   font-weight: 600;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .activity {
   overflow: hidden;
   color: var(--fg-dim);
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
   text-overflow: ellipsis;
 }

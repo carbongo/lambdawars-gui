@@ -16,14 +16,14 @@
   grid-template-columns: auto 1fr;
   column-gap: 10px;
   padding: 6px 4px;
-  font-size: 14px;
+  font-size: 16px;
   animation: rise 0.4s var(--ease) both;
 }
 
 .time {
   grid-row: span 2;
   color: var(--fg-faint);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 20px;
 }
 
@@ -65,7 +65,7 @@
   background: rgb(0 0 0 / 0.3);
   color: var(--fg);
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
   outline: none;
   transition: border-color var(--dur) var(--ease);
 }
