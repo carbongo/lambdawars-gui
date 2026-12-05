@@ -1,4 +1,4 @@
-import { Bell, House, Settings, Users, Volume2, VolumeX } from 'lucide-react'
+import { Bell, House, Power, Settings, Users } from 'lucide-react'
 import type { LiveStats } from '../../data/types'
 import type { Route } from '../../hooks/useHashRoute'
 import { cx } from '../../lib/cx'
@@ -18,10 +18,9 @@ type TopNavProps = {
   stats: LiveStats
   friendsOnline: number
   onFriends: () => void
-  music: { muted: boolean; track: string | null; toggle: () => void }
 }
 
-export function TopNav({ route, onNavigate, player, stats, friendsOnline, onFriends, music }: TopNavProps) {
+export function TopNav({ route, onNavigate, player, stats, friendsOnline, onFriends }: TopNavProps) {
   return (
     <header className={styles.nav}>
       <nav className={styles.left}>
@@ -46,25 +45,21 @@ export function TopNav({ route, onNavigate, player, stats, friendsOnline, onFrie
       </nav>
 
       <button type="button" className={cx(styles.play, route === 'play' && styles.active)} onClick={() => onNavigate('play')}>
-        <Logo size={52} />
-        Play
+        <Logo size={50} />
+        <span>Play</span>
       </button>
 
       <div className={styles.right}>
         <span className={styles.live}>
           <LiveDot /> <b>{format(stats.playersOnline)}</b> playing
         </span>
-        <Button
-          icon={music.muted ? VolumeX : Volume2}
-          label={music.muted ? 'Unmute music' : `Mute music${music.track ? ` · ${music.track}` : ''}`}
-          onClick={music.toggle}
-        />
         <Button icon={Users} label="Friends" badge={friendsOnline} onClick={onFriends} />
         <Button icon={Bell} label="Notifications" />
         <button type="button" className={styles.profile} title={player.name}>
           <Avatar name={player.name} src={player.avatar} size={40} />
         </button>
         <Button icon={Settings} label="Settings" />
+        <Button icon={Power} label="Exit game" />
       </div>
     </header>
   )

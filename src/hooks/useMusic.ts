@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
 const VOLUME = 0.35
-const KEY = 'lw-muted'
 
 const shuffle = <T,>(items: T[]) => [...items].sort(() => Math.random() - 0.5)
 const title = (src: string) =>
@@ -11,7 +10,6 @@ export function useMusic(tracks: string[]) {
   const audio = useRef<HTMLAudioElement>(null)
   const [playlist] = useState(() => shuffle(tracks))
   const [index, setIndex] = useState(0)
-  const [muted, setMuted] = useState(() => localStorage.getItem(KEY) === '1')
   const [started, setStarted] = useState(false)
 
   useEffect(() => {
@@ -30,22 +28,25 @@ export function useMusic(tracks: string[]) {
   }, [index, started, playlist])
 
   useEffect(() => {
+    if (started) return
+    const start = () => setStarted(true)
+    addEventListener('pointerdown', start, { once: true })
+    addEventListener('keydown', start, { once: true })
+    return () => {
+      removeEventListener('pointerdown', start)
+      removeEventListener('keydown', start)
+    }
+  }, [started])
+
+  useEffect(() => {
     const el = audio.current
     if (!el || !started) return
-    localStorage.setItem(KEY, muted ? '1' : '0')
-    const target = muted ? 0 : VOLUME
     const id = setInterval(() => {
-      const step = (target - el.volume) * 0.08
-      el.volume = Math.abs(step) < 0.002 ? target : el.volume + step
-      if (el.volume === target) clearInterval(id)
-    }, 50)
+      el.volume = Math.min(VOLUME, el.volume + 0.01)
+      if (el.volume >= VOLUME) clearInterval(id)
+    }, 60)
     return () => clearInterval(id)
-  }, [muted, started])
+  }, [started])
 
-  return {
-    track: started ? title(playlist[index]) : null,
-    muted,
-    start: () => setStarted(true),
-    toggle: () => setMuted(m => !m),
-  }
+  return started ? title(playlist[index]) : null
 }

@@ -1,19 +1,4 @@
 .logo {
   overflow: visible;
-  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.55));
-}
-
-.glint {
-  transform-box: fill-box;
-  animation: logo-glint 5s 1.5s ease-in-out infinite;
-}
-
-@keyframes logo-glint {
-  0% {
-    transform: translateX(-100%);
-  }
-  35%,
-  100% {
-    transform: translateX(100%);
-  }
+  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.55));
 }

@@ -89,28 +89,53 @@
   width: 300px;
   height: 78px;
   border: 0;
-  background: var(--play-tab-bg);
-  color: var(--play-tab-fg);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.07), transparent 40%),
+    repeating-linear-gradient(-60deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, #2c201a, #140c08);
+  color: #ffb066;
   font: 800 44px var(--font);
   letter-spacing: var(--tracking);
   text-transform: uppercase;
   clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 26px 100%);
   cursor: pointer;
-  filter: drop-shadow(0 6px 16px rgb(0 0 0 / 0.5));
+  filter: drop-shadow(0 6px 16px rgb(0 0 0 / 0.6));
   transition:
+    color var(--dur) var(--ease),
     filter var(--dur) var(--ease),
     height var(--dur) var(--ease);
 }
 
-.play::before {
+.play::before,
+.play::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--play-tab-edge);
   clip-path: inherit;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  padding: 0 3px 3px;
   pointer-events: none;
+}
+
+.play::before {
+  padding: 0 3px 3px;
+  background: linear-gradient(180deg, #7a3a14, #ff7a2a);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.play::after {
+  z-index: -1;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #ffd29a, transparent 55%),
+    linear-gradient(180deg, #ff8a3d, #d9400c 60%, #8f2206);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.play > * {
+  position: relative;
+}
+
+.play span {
+  text-shadow: 0 2px 0 rgb(0 0 0 / 0.45);
 }
 
 .play svg {
@@ -118,12 +143,27 @@
 }
 
 .play:hover {
-  filter: brightness(1.15) drop-shadow(0 6px 22px var(--play-tab-glow));
+  color: #ffd2a6;
+  filter: drop-shadow(0 6px 22px rgb(255 90 30 / 0.45));
 }
 
 .play.active {
-  height: 84px;
-  filter: brightness(1.1) drop-shadow(0 8px 28px var(--play-tab-glow));
+  isolation: isolate;
+  height: 86px;
+  color: #fff;
+  filter: drop-shadow(0 8px 30px var(--play-tab-glow));
+}
+
+.play.active::after {
+  opacity: 1;
+}
+
+.play.active svg {
+  filter: drop-shadow(0 0 1.5px #3a1000) drop-shadow(0 2px 4px rgb(60 10 0 / 0.7));
+}
+
+.play.active::before {
+  background: linear-gradient(180deg, #ff9a50, #ffe0b8);
 }
 
 .live {
@@ -144,15 +184,4 @@
   border: 0;
   background: none;
   cursor: pointer;
-}
-
-.play::after {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 35%;
-  background: linear-gradient(90deg, transparent, var(--glare), transparent);
-  mix-blend-mode: screen;
-  animation: glint 6s ease-in-out infinite;
-  pointer-events: none;
 }

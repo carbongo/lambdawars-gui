@@ -6,11 +6,10 @@ Structure follows Overwatch (shell, home, PLAY, factions); Civilization VI is th
 
 | Element | Role |
 |---|---|
-| Intro | logo, wordmark, "Press any key"; starts music, fades into home |
 | Top nav, left | Home, Factions, Events, Workshop |
-| PLAY tab (centre of nav) | the one entry to every mode (`#/play`) |
-| Top nav, right | players now, music mute, friends (opens social drawer), notifications, profile, settings |
-| Hint bar | Enter: chat; current track; Discord count (opens Discord tab); Exit game; Esc: back |
+| PLAY tab (centre of nav) | the one entry to every mode (`#/play`); dark with orange lettering elsewhere, lit orange while in PLAY |
+| Top nav, right | players now, friends (opens social drawer), notifications, profile, settings, exit game |
+| Hint bar | Enter: chat; current track; Discord count (opens Discord tab); Esc: back |
 | Social drawer | Friends / Chat / Discord tabs; Esc or scrim closes |
 
 ## Home (`#/home`)
