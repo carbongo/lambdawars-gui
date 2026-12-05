@@ -14,7 +14,7 @@
   place-items: center;
   width: 52px;
   height: 52px;
-  border-radius: var(--avatar-radius);
+  border-radius: 50%;
   background: var(--accent);
   color: var(--accent-fg);
 }
@@ -26,8 +26,8 @@
 }
 
 .name {
-  font: 600 17px var(--font-display);
-  letter-spacing: var(--display-tracking);
+  font: 600 17px var(--font);
+  letter-spacing: var(--tracking);
 }
 
 .online {

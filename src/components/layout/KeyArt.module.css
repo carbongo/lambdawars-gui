@@ -42,13 +42,6 @@
   background: var(--art-overlay);
 }
 
-.texture {
-  position: absolute;
-  inset: 0;
-  background: var(--art-texture);
-  mix-blend-mode: overlay;
-  pointer-events: none;
-}
 
 .blurred .slide {
   filter: var(--art-filter) blur(18px);

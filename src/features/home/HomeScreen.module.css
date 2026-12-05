@@ -33,9 +33,9 @@
 
 .tag {
   padding: 4px 12px;
-  background: var(--tag-bg);
-  color: var(--tag-fg);
-  font: 700 15px var(--font-display);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: 700 15px var(--font);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   transform: skewX(var(--skew));
@@ -43,23 +43,17 @@
 
 .title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: clamp(64px, 6.2vw, 116px);
-  font-style: var(--display-style);
-  font-weight: var(--heading-weight);
+  font-weight: 700;
   line-height: 0.92;
-  letter-spacing: var(--display-tracking);
-  text-transform: var(--heading-case);
-  text-shadow: var(--title-shadow);
-  background: var(--title-fill);
-  background-size: 250% 100%;
-  background-clip: text;
-  color: var(--title-color);
-  filter: var(--title-filter, none);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: #fff3e8;
 }
 
 .copy > .title {
-  animation: rise 0.7s 0.06s var(--ease) both, var(--title-anim, none);
+  animation: rise 0.7s 0.06s var(--ease) both, flicker 4s ease-in-out infinite;
 }
 
 .summary {

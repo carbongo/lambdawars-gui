@@ -14,9 +14,9 @@
   border: 0;
   background: none;
   color: var(--fg-dim);
-  font: 600 14px var(--font-display);
-  letter-spacing: var(--display-tracking);
-  text-transform: var(--display-case);
+  font: 600 14px var(--font);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
   cursor: pointer;
   transition: color var(--dur) var(--ease);
 }
@@ -46,5 +46,5 @@
   border-radius: 9px;
   background: var(--accent);
   color: var(--accent-fg);
-  font: 700 11px/18px var(--font-body);
+  font: 700 11px/18px var(--font);
 }

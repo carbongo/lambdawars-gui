@@ -22,21 +22,19 @@
   align-items: center;
   gap: 16px;
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 64px;
-  font-style: var(--display-style);
-  font-weight: var(--heading-weight);
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: var(--display-tracking);
-  text-transform: var(--heading-case);
-  text-shadow: var(--title-shadow);
-  animation: var(--title-anim, none);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  animation: flicker 4s ease-in-out infinite;
 }
 
 .subtitle {
   margin-top: 6px;
   color: var(--accent);
-  font: 700 18px var(--font-display);
+  font: 700 18px var(--font);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }

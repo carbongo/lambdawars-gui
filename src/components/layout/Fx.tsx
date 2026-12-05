@@ -12,19 +12,10 @@ const embers = Array.from({ length: 32 }, (_, i) => ({
 export function Fx({ cut }: { cut: number }) {
   return (
     <div className={styles.fx} aria-hidden>
-      <div className={styles.rays} />
-      <div className={styles.flare} />
-      <div className={styles.embers}>
-        {embers.map((style, i) => (
-          <span key={i} style={style} />
-        ))}
-      </div>
-      <div className={styles.leak} />
-      <div className={styles.grid} />
-      <div className={styles.scan} />
-      <div className={styles.grain} />
-      <div className={styles.letterbox} />
-      <div key={cut} className={styles.cut} />
+      {embers.map((style, i) => (
+        <span key={i} className={styles.ember} style={style} />
+      ))}
+      <div key={cut} className={styles.heat} />
     </div>
   )
 }

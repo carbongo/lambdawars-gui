@@ -7,10 +7,10 @@
   border: 0;
   background: none;
   color: var(--fg-dim);
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 15px;
-  letter-spacing: var(--display-tracking);
-  text-transform: var(--display-case);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
   cursor: pointer;
   transition:
     color var(--dur) var(--ease),
@@ -46,7 +46,6 @@
   height: 42px;
   padding: 0 20px;
   border-radius: var(--control-radius);
-  clip-path: var(--control-clip);
   background: var(--accent);
   color: var(--accent-fg);
   font-weight: 700;
@@ -67,7 +66,7 @@
   border-radius: 9px;
   background: var(--accent);
   color: var(--accent-fg);
-  font: 700 11px/18px var(--font-body);
+  font: 700 11px/18px var(--font);
   letter-spacing: 0;
 }
 
@@ -77,13 +76,11 @@
   min-width: 190px;
   padding: 0 28px;
   border-radius: var(--control-radius);
-  clip-path: var(--control-clip);
   font-size: 19px;
   font-weight: 700;
 }
 
 .cta {
-  overflow: hidden;
   background: var(--cta-bg);
   color: var(--cta-fg);
 }
@@ -103,11 +100,3 @@
   background: var(--hover-fill);
 }
 
-.cta::after {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 40%;
-  background: linear-gradient(90deg, transparent, var(--glare-color, transparent), transparent);
-  animation: var(--cta-glint, none);
-}

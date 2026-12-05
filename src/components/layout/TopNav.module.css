@@ -53,9 +53,8 @@
   border: 0;
   background: none;
   color: var(--fg);
-  font: 700 18px var(--font-display);
-  font-style: var(--display-style);
-  letter-spacing: var(--display-tracking);
+  font: 700 18px var(--font);
+  letter-spacing: var(--tracking);
   text-transform: uppercase;
   cursor: pointer;
   opacity: 0.85;
@@ -71,10 +70,12 @@
   transition: transform var(--dur) var(--ease);
 }
 
+.link.current,
 .link:hover {
   opacity: 1;
 }
 
+.link.current::after,
 .link:hover::after {
   transform: scaleX(1);
 }
@@ -90,9 +91,8 @@
   border: 0;
   background: var(--play-tab-bg);
   color: var(--play-tab-fg);
-  font: 800 44px var(--font-display);
-  font-style: var(--display-style);
-  letter-spacing: var(--display-tracking);
+  font: 800 44px var(--font);
+  letter-spacing: var(--tracking);
   text-transform: uppercase;
   clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 26px 100%);
   cursor: pointer;
@@ -113,8 +113,8 @@
   pointer-events: none;
 }
 
-.play img {
-  height: 38px;
+.play svg {
+  margin-top: 4px;
 }
 
 .play:hover {
@@ -151,8 +151,8 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 35%;
-  background: linear-gradient(90deg, transparent, var(--glare-color, transparent), transparent);
+  background: linear-gradient(90deg, transparent, var(--glare), transparent);
   mix-blend-mode: screen;
-  animation: var(--play-glint, none);
+  animation: glint 6s ease-in-out infinite;
   pointer-events: none;
 }

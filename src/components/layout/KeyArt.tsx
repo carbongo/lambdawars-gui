@@ -21,7 +21,6 @@ export function KeyArt({ images, index, blurred }: KeyArtProps) {
       </div>
       <div className={styles.grade} />
       <Fx cut={index} />
-      <div className={styles.texture} />
     </div>
   )
 }

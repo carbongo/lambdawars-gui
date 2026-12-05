@@ -1,0 +1,191 @@
+@property --split {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+.factions {
+  --split: 50%;
+  --slant: 6%;
+  position: absolute;
+  inset: -64px 0 -64px;
+  overflow: hidden;
+  background: #0d0604 center / cover no-repeat;
+  transition: --split 0.7s var(--ease-apple);
+}
+
+.rebels {
+  --split: 57%;
+}
+
+.combine {
+  --split: 43%;
+}
+
+.side {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 0 calc(64px + 7vh);
+  transition: filter 0.7s var(--ease-apple);
+}
+
+.side::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.7s var(--ease-apple);
+}
+
+.rebelsSide {
+  clip-path: polygon(0 0, calc(var(--split) + var(--slant)) 0, calc(var(--split) - var(--slant)) 100%, 0 100%);
+}
+
+.rebelsSide::before {
+  background:
+    linear-gradient(transparent 30%, rgb(20 4 0 / 0.92)),
+    linear-gradient(90deg, rgb(255 80 20 / 0.45), rgb(255 60 10 / 0.15));
+  mix-blend-mode: normal;
+}
+
+.combineSide {
+  justify-content: flex-end;
+  clip-path: polygon(calc(var(--split) + var(--slant)) 0, 100% 0, 100% 100%, calc(var(--split) - var(--slant)) 100%);
+}
+
+.combineSide::before {
+  background:
+    linear-gradient(transparent 30%, rgb(0 8 20 / 0.92)),
+    linear-gradient(270deg, rgb(30 140 255 / 0.45), rgb(30 120 255 / 0.15));
+}
+
+.rebels .combineSide,
+.combine .rebelsSide {
+  filter: brightness(0.45) saturate(0.6);
+}
+
+.content {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  width: min(560px, 40vw);
+  margin: 0 var(--gutter);
+  animation: rise 0.8s var(--ease-apple) both;
+}
+
+.combineSide .content {
+  justify-items: end;
+  text-align: right;
+  animation-delay: 0.1s;
+}
+
+.tagline {
+  font: 600 16px var(--font);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.rebelsSide .tagline {
+  color: #ffa36b;
+}
+
+.combineSide .tagline {
+  color: #8fd0ff;
+}
+
+.name {
+  margin: 0;
+  font: 700 clamp(72px, 7vw, 128px) / 1 var(--font);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.rebelsSide .name {
+  text-shadow: 0 0 40px rgb(255 90 20 / 0.6);
+}
+
+.combineSide .name {
+  text-shadow: 0 0 40px rgb(40 150 255 / 0.6);
+}
+
+.summary {
+  max-width: 44ch;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.traits {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0;
+  color: var(--fg-dim);
+  font-size: 15px;
+}
+
+.traits li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.combineSide .traits li {
+  flex-direction: row-reverse;
+}
+
+.units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.combineSide .units {
+  justify-content: flex-end;
+}
+
+.units li {
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.35);
+  font: 600 13px var(--font);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+
+.combineSide :global(button) {
+  background: linear-gradient(180deg, #3aa4ff, #1662d8);
+}
+
+.seam {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 28px #ffb070);
+  animation: seam 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.seam::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    calc(var(--split) + var(--slant) - 2px) 0,
+    calc(var(--split) + var(--slant) + 2px) 0,
+    calc(var(--split) - var(--slant) + 2px) 100%,
+    calc(var(--split) - var(--slant) - 2px) 100%
+  );
+  background: linear-gradient(#fff, #ffd2b0 50%, #cfe9ff);
+}
+
+@keyframes seam {
+  50% {
+    opacity: 0.6;
+  }
+  52% {
+    opacity: 1;
+  }
+}

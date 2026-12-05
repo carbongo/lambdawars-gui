@@ -3,15 +3,16 @@ import { KeyArt } from '../../components/layout/KeyArt'
 import { ArtCard } from '../../components/ui/ArtCard'
 import { Button } from '../../components/ui/Button'
 import type { Spotlight } from '../../data/types'
+import type { Route } from '../../hooks/useHashRoute'
 import { useRotation } from '../../hooks/useRotation'
 import { cx } from '../../lib/cx'
 import styles from './HomeScreen.module.css'
 
 const INTERVAL = 9000
 
-type HomeScreenProps = { spotlights: Spotlight[]; onPlay: () => void }
+type HomeScreenProps = { spotlights: Spotlight[]; onNavigate: (to: Route) => void }
 
-export function HomeScreen({ spotlights, onPlay }: HomeScreenProps) {
+export function HomeScreen({ spotlights, onNavigate }: HomeScreenProps) {
   const [paused, setPaused] = useState(false)
   const [index, setIndex] = useRotation(spotlights.length, INTERVAL, paused)
   const spot = spotlights[index]
@@ -26,7 +27,7 @@ export function HomeScreen({ spotlights, onPlay }: HomeScreenProps) {
         <p className={styles.summary}>{spot.summary}</p>
         <div className={styles.actions}>
           {spot.actions.map(a => (
-            <Button key={a.label} variant={a.primary ? 'cta' : 'outline'} label={a.label} onClick={a.play ? onPlay : undefined} />
+            <Button key={a.label} variant={a.primary ? 'cta' : 'outline'} label={a.label} onClick={a.to && (() => onNavigate(a.to!))} />
           ))}
         </div>
       </div>

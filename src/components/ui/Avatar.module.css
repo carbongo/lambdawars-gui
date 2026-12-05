@@ -3,7 +3,7 @@
   flex: none;
   display: inline-grid;
   place-items: center;
-  border-radius: var(--avatar-radius);
+  border-radius: 50%;
   background: linear-gradient(135deg, hsl(var(--hue) 45% 38%), hsl(calc(var(--hue) + 40) 45% 22%));
 }
 
@@ -15,7 +15,7 @@
 }
 
 .initial {
-  font: 600 15px var(--font-display);
+  font: 600 15px var(--font);
   color: #fff;
 }
 

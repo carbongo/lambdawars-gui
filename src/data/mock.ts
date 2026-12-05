@@ -14,7 +14,7 @@ export const spotlights: Spotlight[] = [
     summary: 'Lead the Resistance or enforce the Combine. Build a base, raise an army and outsmart your opponent in real-time battles.',
     tile: 'Choose your side',
     image: art.rebelsVsCombine,
-    actions: [{ label: 'Play', primary: true, play: true }, { label: 'Meet the factions' }],
+    actions: [{ label: 'Play', primary: true, to: 'play' }, { label: 'Meet the factions', to: 'factions' }],
   },
   {
     id: 'continue',
@@ -42,7 +42,7 @@ export const spotlights: Spotlight[] = [
     tile: 'Overrun co-op',
     image: art.battleField,
     thumb: art.overrun,
-    actions: [{ label: 'Play co-op', primary: true, play: true }],
+    actions: [{ label: 'Play co-op', primary: true, to: 'play' }],
   },
   {
     id: 'workshop',

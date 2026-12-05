@@ -1,28 +1,17 @@
 # Architecture
 
-Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Fontsource fonts (Sora, Inter, Rajdhani).
+Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Barlow (Fontsource, DIN-like).
 
 | Path | Holds |
 |---|---|
-| `src/components/ui` | generic pieces: ArtCard (tile / tab / card), Panel, Button, KeyHint, Avatar, PersonRow, Tabs, SectionLabel, LiveDot |
-| `src/components/layout` | TopNav, HintBar, KeyArt (crossfading parallax backdrop) |
-| `src/features/<area>` | screens and their parts (`home`, `play`, `social`) |
-| `src/data` | `types.ts`, `mock.ts`, `art.ts`: the seam where the game bridge replaces mocks |
-| `src/hooks` | useHashRoute, useRotation, usePointerParallax, useHotkeys |
-| `src/theme`, `src/styles/themes.css` | themes as CSS variables on `html[data-theme]` |
-| `src/dev` | prototype-only tools (ThemeSwitcher) |
+| `src/components/ui` | generic pieces: Logo (layered SVG), ArtCard (tile / tab / card), Panel, Button, KeyHint, Avatar, PersonRow, Tabs, SectionLabel, LiveDot |
+| `src/components/layout` | TopNav, HintBar, KeyArt (crossfading parallax backdrop), Fx (embers, heat flash on art change) |
+| `src/features/<area>` | screens and their parts: `intro`, `home`, `play`, `factions`, `social` |
+| `src/data` | `types.ts`, `mock.ts`, `art.ts`, `music.ts`: the seam where the game bridge replaces mocks |
+| `src/hooks` | useHashRoute (View Transitions), useMusic, useUiScale, useRotation, usePointerParallax, useHotkeys |
+| `src/styles/tokens.css` | all design tokens (Ember look) and shared keyframes |
+| `public/music` | the game's menu playlist (`sound/music` in `pak01_dir.vpk`), Opus 112k |
 
-## Themes
-
-Components read only CSS variables. `:root` in `themes.css` is the base Cinematic look; each variant is a `[data-theme]` block overriding it. Switch with keys 1–6, the bottom switcher or `?theme=`.
-
-| Theme | Look | Motion |
-|---|---|---|
-| `cinematic` | glass, amber, Sora | none extra |
-| `neon` | cyan / violet glow | god rays, neon pulse, light-sweep cuts |
-| `blockbuster` | teal-orange grade, uppercase | anamorphic flares, letterbox, title shine, flash cuts |
-| `ember` | warm, italic | rising embers, flicker, heat cuts |
-| `noir` | monochrome, thin wide caps, red accent | film grain, light leaks |
-| `holo` | Combine cyan HUD, Rajdhani | grid, scanline, glitch cuts |
-
-Effects live in `components/layout/Fx` (layers toggled by `--fx-*` vars, cut on spotlight change via `--cut-anim`); keyframes in `styles/cuts.css`.
+- Layout is designed at 1920×1080; `useUiScale` zooms the root up on larger screens, smaller screens reflow.
+- Screen changes use `document.startViewTransition`; nav and hint bar keep their own transition names so only content fades.
+- Music starts on the intro's key press (autoplay policy); mute state in `localStorage`.
