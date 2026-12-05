@@ -1,0 +1,52 @@
+.server {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 6px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--hover-fill);
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--avatar-radius);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.info {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+}
+
+.name {
+  font: 600 17px var(--font-display);
+  letter-spacing: var(--display-tracking);
+}
+
+.online {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg-dim);
+  font-size: 13px;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 10px 2px;
+  color: var(--fg-dim);
+  font-size: 14px;
+}
+
+.members {
+  padding-left: 22px;
+}

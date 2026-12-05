@@ -1,0 +1,37 @@
+.switcher {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  transform: translateX(-50%);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: none;
+  color: var(--fg-dim);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.option:hover {
+  color: var(--fg);
+}
+
+.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.option kbd {
+  opacity: 0.6;
+  font: inherit;
+}

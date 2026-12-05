@@ -1,0 +1,50 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  padding: 0 var(--gutter);
+  background: var(--bar-bg);
+  border-bottom: var(--bar-border);
+  animation: fade-down 0.8s var(--ease) both;
+}
+
+.logo {
+  height: 40px;
+  filter: drop-shadow(0 2px 10px rgb(0 0 0 / 0.6));
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  margin: 0 8px;
+  background: var(--line);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 6px 0 14px;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: none;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease);
+}
+
+.profile:hover {
+  background: var(--hover-fill);
+}
+
+.name {
+  font: 600 16px var(--font-display);
+  letter-spacing: var(--display-tracking);
+}

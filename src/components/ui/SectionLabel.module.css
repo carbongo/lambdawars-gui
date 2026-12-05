@@ -1,0 +1,23 @@
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 10px 6px;
+  color: var(--fg-dim);
+  font: 600 12px var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.aside {
+  order: 2;
+  color: var(--fg-faint);
+  letter-spacing: 0.04em;
+}

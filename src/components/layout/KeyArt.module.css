@@ -1,0 +1,51 @@
+.art {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.layer {
+  position: absolute;
+  inset: -40px;
+  transform: translate(calc(var(--px) * -24px), calc(var(--py) * -16px));
+  transition: transform 1.2s var(--ease);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  filter: var(--art-filter);
+  opacity: 0;
+  transition: opacity 2.4s ease;
+}
+
+.active {
+  opacity: 1;
+  animation: drift 16s linear both;
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.12) translateX(1.5%);
+  }
+  to {
+    transform: scale(1.02) translateX(-1.5%);
+  }
+}
+
+.grade {
+  position: absolute;
+  inset: 0;
+  background: var(--art-overlay);
+}
+
+.texture {
+  position: absolute;
+  inset: 0;
+  background: var(--art-texture);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}

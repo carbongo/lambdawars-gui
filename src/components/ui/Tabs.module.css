@@ -1,0 +1,50 @@
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  border: 0;
+  background: none;
+  color: var(--fg-dim);
+  font: 600 14px var(--font-display);
+  letter-spacing: var(--display-tracking);
+  text-transform: var(--display-case);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+
+.tab::after {
+  content: '';
+  position: absolute;
+  inset: auto 20% -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform var(--dur) var(--ease);
+}
+
+.tab:hover,
+.active {
+  color: var(--fg);
+}
+
+.active::after {
+  transform: scaleX(1);
+}
+
+.badge {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: 700 11px/18px var(--font-body);
+}

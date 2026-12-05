@@ -1,0 +1,58 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 40%, rgb(0 0 0 / 0.55));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+
+.drawer {
+  position: fixed;
+  top: 92px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  opacity: 0;
+  transform: translateX(40px);
+  pointer-events: none;
+  transition:
+    opacity 0.35s var(--ease),
+    transform 0.45s var(--ease);
+}
+
+.open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.head {
+  display: flex;
+  align-items: stretch;
+}
+
+.head > :first-child {
+  flex: 1;
+}
+
+.close {
+  align-self: center;
+  margin: 0 6px;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 8px 12px;
+  animation: rise 0.4s var(--ease) both;
+}
+
+.drawer.drawer {
+  backdrop-filter: blur(24px) saturate(1.2);
+}

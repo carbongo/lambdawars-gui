@@ -1,0 +1,57 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 420px;
+  padding: 12px 20px 12px 12px;
+}
+
+.thumb {
+  width: 128px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: calc(var(--panel-radius) * 0.6);
+}
+
+.text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font: 600 12px var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.title {
+  font: 600 22px var(--font-display);
+  letter-spacing: var(--display-tracking);
+  text-transform: var(--display-case);
+}
+
+.detail {
+  color: var(--fg-dim);
+  font-size: 13px;
+}
+
+.go {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  color: var(--accent);
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.card:hover .go {
+  background: var(--accent);
+  color: var(--accent-fg);
+}

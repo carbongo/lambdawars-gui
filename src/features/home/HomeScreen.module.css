@@ -1,0 +1,42 @@
+.screen {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+}
+
+.main {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0 calc(var(--gutter) + 72px) 36px var(--gutter);
+}
+
+.hero {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 28px;
+  transform: translate(calc(var(--px) * 6px), calc(var(--py) * 4px));
+  transition: transform 1.2s var(--ease);
+  animation: rise 0.9s 0.15s var(--ease) both;
+}
+
+.bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.bottom > * {
+  animation: rise 0.9s var(--ease) both;
+}
+
+.bottom > :first-child {
+  animation-delay: 0.35s;
+}
+
+.bottom > :last-child {
+  animation-delay: 0.5s;
+}
