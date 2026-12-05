@@ -102,7 +102,13 @@
   background: var(--accent);
   box-shadow: 0 0 12px var(--accent);
   transform-origin: left;
-  animation: progress linear both;
+  animation: progress var(--rotate) linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    animation-duration: var(--rotate) !important;
+  }
 }
 
 .paused {
@@ -111,6 +117,6 @@
 
 @keyframes progress {
   from {
-    transform: scaleX(0);
+    scale: 0 1;
   }
 }

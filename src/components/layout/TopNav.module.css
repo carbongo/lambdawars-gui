@@ -158,9 +158,6 @@
   opacity: 1;
 }
 
-.play.active svg {
-  filter: drop-shadow(0 0 1.5px #3a1000) drop-shadow(0 2px 4px rgb(60 10 0 / 0.7));
-}
 
 .play.active::before {
   background: linear-gradient(180deg, #ff9a50, #ffe0b8);

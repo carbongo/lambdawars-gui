@@ -1,10 +1,9 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { KeyArt } from '../../components/layout/KeyArt'
 import { ArtCard } from '../../components/ui/ArtCard'
 import { Button } from '../../components/ui/Button'
 import type { Spotlight } from '../../data/types'
 import type { Route } from '../../hooks/useHashRoute'
-import { useRotation } from '../../hooks/useRotation'
 import { cx } from '../../lib/cx'
 import styles from './HomeScreen.module.css'
 
@@ -14,7 +13,7 @@ type HomeScreenProps = { spotlights: Spotlight[]; onNavigate: (to: Route) => voi
 
 export function HomeScreen({ spotlights, onNavigate }: HomeScreenProps) {
   const [paused, setPaused] = useState(false)
-  const [index, setIndex] = useRotation(spotlights.length, INTERVAL, paused)
+  const [index, setIndex] = useState(0)
   const spot = spotlights[index]
 
   return (
@@ -39,7 +38,8 @@ export function HomeScreen({ spotlights, onNavigate }: HomeScreenProps) {
               <span
                 key={index}
                 className={cx(styles.progress, paused && styles.paused)}
-                style={{ animationDuration: `${INTERVAL}ms` }}
+                style={{ '--rotate': `${INTERVAL}ms` } as CSSProperties}
+                onAnimationEnd={() => setIndex((index + 1) % spotlights.length)}
               />
             )}
           </ArtCard>

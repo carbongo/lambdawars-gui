@@ -45,7 +45,7 @@ export function TopNav({ route, onNavigate, player, stats, friendsOnline, onFrie
       </nav>
 
       <button type="button" className={cx(styles.play, route === 'play' && styles.active)} onClick={() => onNavigate('play')}>
-        <Logo size={50} />
+        <Logo size={50} tone={route === 'play' ? 'light' : 'ember'} />
         <span>Play</span>
       </button>
 
