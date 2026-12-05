@@ -24,7 +24,7 @@
   background: center / cover no-repeat;
   filter: var(--card-art-filter);
   transition:
-    transform 0.6s var(--ease),
+    scale 0.6s var(--ease),
     filter var(--dur) var(--ease);
 }
 
@@ -76,7 +76,7 @@
 
 .card:hover .art,
 .card:focus-visible .art {
-  transform: scale(1.06);
+  scale: 1.06;
 }
 
 /* tile: spotlight strip on home */
