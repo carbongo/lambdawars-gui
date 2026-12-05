@@ -6,7 +6,7 @@ import styles from './Button.module.css'
 type ButtonProps = ComponentPropsWithoutRef<'button'> & {
   icon?: Icon
   label: string
-  variant?: 'icon' | 'quiet' | 'accent'
+  variant?: 'icon' | 'quiet' | 'accent' | 'cta' | 'outline'
   badge?: string | number
 }
 

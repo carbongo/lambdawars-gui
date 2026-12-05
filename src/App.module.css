@@ -1,0 +1,12 @@
+.app {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+}
+
+.main {
+  position: relative;
+  min-height: 0;
+}

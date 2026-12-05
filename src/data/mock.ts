@@ -1,44 +1,67 @@
 import avatar from '../assets/steam-avatar.jpg'
-import abandoned from '../assets/missions/sp_abandoned.png'
-import radioTower from '../assets/missions/sp_radio_tower.png'
-import valley from '../assets/missions/sp_valley.png'
-import waste from '../assets/missions/sp_waste.png'
-import type { ChatMessage, DiscordServer, LastGame, LiveStats, NewsItem, Person } from './types'
+import * as art from './art'
+import type { ChatMessage, DiscordServer, LiveStats, Person, Spotlight } from './types'
 
 export const player = { name: 'Gordon', avatar }
 
-export const modes = ['Campaign', 'Versus AI', 'Multiplayer', 'Co-op', 'Tutorial']
-
 export const liveStats: LiveStats = { playersOnline: 1284, openGames: 23, needPlayers: 6 }
 
-export const lastGame: LastGame = {
-  kind: 'Campaign',
-  title: 'Radio Tower',
-  detail: 'Normal · 2 of 3 objectives',
-  image: radioTower,
-}
-
-export const news: NewsItem[] = [
+export const spotlights: Spotlight[] = [
   {
-    id: 'league',
-    tag: 'Tournament',
-    title: 'Lambda League sign-ups are open',
-    summary: '2v2 brackets, weekend finals, community casters.',
-    image: valley,
+    id: 'sides',
+    tag: 'Welcome',
+    title: 'Rebels vs Combine',
+    summary: 'Lead the Resistance or enforce the Combine. Build a base, raise an army and outsmart your opponent in real-time battles.',
+    tile: 'Choose your side',
+    image: art.rebelsVsCombine,
+    actions: [{ label: 'Play', primary: true, play: true }, { label: 'Meet the factions' }],
   },
   {
-    id: 'update',
-    tag: 'Update',
-    title: 'Balance pass: Combine Hunters',
-    summary: 'Flechette damage, build times and pathing fixes.',
-    image: abandoned,
+    id: 'continue',
+    tag: 'Continue',
+    title: 'Radio Tower',
+    summary: 'Your campaign is waiting: 2 of 3 objectives done on Normal.',
+    tile: 'Continue campaign',
+    image: art.missionRadioTower,
+    actions: [{ label: 'Continue', primary: true }, { label: 'Restart mission' }],
+  },
+  {
+    id: 'league',
+    tag: 'Event',
+    title: 'Lambda League',
+    summary: 'Sign-ups for the community 2v2 tournament are open. Weekend finals with live casters.',
+    tile: 'Lambda League',
+    image: art.battleSquare,
+    actions: [{ label: 'Sign up', primary: true }, { label: 'View brackets' }],
+  },
+  {
+    id: 'overrun',
+    tag: 'Co-op',
+    title: 'Hold the line',
+    summary: 'Team up with up to three friends and survive endless waves in Overrun.',
+    tile: 'Overrun co-op',
+    image: art.battleField,
+    thumb: art.overrun,
+    actions: [{ label: 'Play co-op', primary: true, play: true }],
   },
   {
     id: 'workshop',
     tag: 'Workshop',
     title: 'Map spotlight: Wasteland',
-    summary: 'A four-player desert map with contested fuel depots.',
-    image: waste,
+    summary: 'A four-player desert map with contested fuel depots, made by the community.',
+    tile: 'Map spotlight',
+    image: art.battleDesert,
+    actions: [{ label: 'Subscribe', primary: true }, { label: 'Browse Workshop' }],
+  },
+  {
+    id: 'update',
+    tag: 'Update',
+    title: 'Hunter balance pass',
+    summary: 'Flechette damage, build times and pathing fixes for the Combine Hunter.',
+    tile: 'Patch notes',
+    image: art.rebelOutpost,
+    thumb: art.hunters,
+    actions: [{ label: 'Read notes', primary: true }],
   },
 ]
 

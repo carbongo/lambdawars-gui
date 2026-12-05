@@ -11,7 +11,9 @@ export function ChatPanel({ author, initial }: { author: string; initial: ChatMe
   const [text, setText] = useState('')
   const end = useRef<HTMLLIElement>(null)
 
-  useEffect(() => end.current?.scrollIntoView({ behavior: 'smooth' }), [messages])
+  useEffect(() => {
+    end.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages])
 
   const send = (e: FormEvent) => {
     e.preventDefault()

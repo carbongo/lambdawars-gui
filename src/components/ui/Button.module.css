@@ -70,3 +70,34 @@
   font: 700 11px/18px var(--font-body);
   letter-spacing: 0;
 }
+
+.cta,
+.outline {
+  height: 52px;
+  min-width: 190px;
+  padding: 0 28px;
+  border-radius: var(--control-radius);
+  clip-path: var(--control-clip);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.cta {
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+}
+
+.cta:hover {
+  color: var(--cta-fg);
+  background: var(--cta-bg-hover);
+}
+
+.outline {
+  border: 2px solid var(--line-strong);
+  color: var(--fg);
+}
+
+.outline:hover {
+  border-color: var(--fg);
+  background: var(--hover-fill);
+}

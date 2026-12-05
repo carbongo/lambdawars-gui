@@ -24,7 +24,7 @@
 
 .active {
   opacity: 1;
-  animation: drift 16s linear both;
+  animation: drift 20s linear both;
 }
 
 @keyframes drift {
@@ -48,4 +48,14 @@
   background: var(--art-texture);
   mix-blend-mode: overlay;
   pointer-events: none;
+}
+
+.blurred .slide {
+  filter: var(--art-filter) blur(18px);
+  animation: none;
+  transform: scale(1.1);
+}
+
+.blurred .grade {
+  background: var(--art-overlay-flat);
 }

@@ -9,9 +9,9 @@
 
 .drawer {
   position: fixed;
-  top: 92px;
+  top: 84px;
   right: 16px;
-  bottom: 16px;
+  bottom: 72px;
   display: flex;
   flex-direction: column;
   width: 400px;

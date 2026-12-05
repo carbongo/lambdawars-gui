@@ -1,15 +1,23 @@
 # UX
 
-## Home
+Structure follows Overwatch (shell, home, PLAY); Civilization VI is the reference for game setup and lobby screens.
+
+## Shell
 
 | Element | Role |
 |---|---|
-| PLAY (centre) | single entry to all modes; its subline lists them |
-| Live activity | players now, open games, games needing players |
-| Continue card (bottom left) | resume the last game in one click |
-| News card (bottom right) | rotating updates, tournaments, Workshop picks |
-| Social rail (right) | online friends, chat unread, Discord online; opens the social drawer |
+| Top nav, left | Home, Factions, Events, Workshop |
+| PLAY tab (centre of nav) | the one entry to every mode (`#/play`) |
+| Top nav, right | players now, friends (opens social drawer), notifications, profile, settings |
+| Hint bar | Enter: chat; Discord count (opens Discord tab); Exit game; Esc: back |
 | Social drawer | Friends / Chat / Discord tabs; Esc or scrim closes |
-| Top bar | logo, Workshop, profile, settings, quit |
 
-Mouse first, keyboard: Tab focus, Enter, Esc. Motion: parallax, Ken Burns crossfade, staggered entrance, hover lifts; `prefers-reduced-motion` respected.
+## Home (`#/home`)
+
+Full-bleed spotlight: tag, title, one-line pitch, CTAs. Tiles along the bottom pick the spotlight; it auto-advances with a progress bar, pausing on hover. Spotlights: welcome (Rebels vs Combine), continue last game, event, co-op, Workshop pick, patch notes.
+
+## PLAY (`#/play`)
+
+Category tabs: Multiplayer, Co-op, Versus AI, Campaign, Training. Each shows a grid of mode cards: featured first (tall), every card has art, an eyebrow (players, counts, progress), title and one-line explanation.
+
+Mouse first; keyboard: Tab, Enter, Esc. `prefers-reduced-motion` respected.

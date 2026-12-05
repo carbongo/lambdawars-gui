@@ -14,17 +14,21 @@ export interface LiveStats {
   needPlayers: number
 }
 
-export interface LastGame {
-  kind: string
-  title: string
-  detail: string
-  image: string
-}
-
-export interface NewsItem {
+export interface Spotlight {
   id: string
   tag: string
   title: string
+  summary: string
+  tile: string
+  image: string
+  thumb?: string
+  actions: { label: string; primary?: boolean; play?: boolean }[]
+}
+
+export interface Mode {
+  id: string
+  title: string
+  eyebrow: string
   summary: string
   image: string
 }

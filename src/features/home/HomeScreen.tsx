@@ -1,33 +1,49 @@
-import bg1 from '../../assets/bg/bg1.jpg'
-import bg2 from '../../assets/bg/bg2.jpg'
-import bg3 from '../../assets/bg/bg3.jpg'
-import bg4 from '../../assets/bg/bg4.jpg'
+import { useState } from 'react'
 import { KeyArt } from '../../components/layout/KeyArt'
-import { TopBar } from '../../components/layout/TopBar'
-import { chat, discord, friends, lastGame, liveStats, modes, news, player } from '../../data/mock'
-import { Social } from '../social/Social'
-import { ContinueCard } from './ContinueCard'
-import { LiveActivity } from './LiveActivity'
-import { NewsCard } from './NewsCard'
-import { PlayButton } from './PlayButton'
+import { ArtCard } from '../../components/ui/ArtCard'
+import { Button } from '../../components/ui/Button'
+import type { Spotlight } from '../../data/types'
+import { useRotation } from '../../hooks/useRotation'
+import { cx } from '../../lib/cx'
 import styles from './HomeScreen.module.css'
 
-export function HomeScreen() {
+const INTERVAL = 9000
+
+type HomeScreenProps = { spotlights: Spotlight[]; onPlay: () => void }
+
+export function HomeScreen({ spotlights, onPlay }: HomeScreenProps) {
+  const [paused, setPaused] = useState(false)
+  const [index, setIndex] = useRotation(spotlights.length, INTERVAL, paused)
+  const spot = spotlights[index]
+
   return (
-    <div className={styles.screen}>
-      <KeyArt images={[bg4, bg2, bg3, bg1]} />
-      <TopBar player={player} />
-      <main className={styles.main}>
-        <section className={styles.hero}>
-          <PlayButton modes={modes} />
-          <LiveActivity stats={liveStats} />
-        </section>
-        <div className={styles.bottom}>
-          <ContinueCard game={lastGame} />
-          <NewsCard items={news} />
+    <section className={styles.home}>
+      <KeyArt images={spotlights.map(s => s.image)} index={index} />
+
+      <div key={spot.id} className={styles.copy}>
+        <span className={styles.tag}>{spot.tag}</span>
+        <h1 className={styles.title}>{spot.title}</h1>
+        <p className={styles.summary}>{spot.summary}</p>
+        <div className={styles.actions}>
+          {spot.actions.map(a => (
+            <Button key={a.label} variant={a.primary ? 'cta' : 'outline'} label={a.label} onClick={a.play ? onPlay : undefined} />
+          ))}
         </div>
-      </main>
-      <Social playerName={player.name} friends={friends} chat={chat} discord={discord} />
-    </div>
+      </div>
+
+      <div className={styles.tiles} onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+        {spotlights.map((s, i) => (
+          <ArtCard key={s.id} layout="tile" image={s.thumb ?? s.image} title={s.tile} selected={i === index} onClick={() => setIndex(i)}>
+            {i === index && (
+              <span
+                key={index}
+                className={cx(styles.progress, paused && styles.paused)}
+                style={{ animationDuration: `${INTERVAL}ms` }}
+              />
+            )}
+          </ArtCard>
+        ))}
+      </div>
+    </section>
   )
 }
