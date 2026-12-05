@@ -15,32 +15,35 @@ export function Logo({ size = 48, className }: { size?: number; className?: stri
   const id = useId().replace(/:/g, '')
 
   return (
-    <svg className={cx(styles.logo, className)} width={size} height={size * 0.9} viewBox="30 0 660 600" role="img" aria-label="Lambda Wars">
+    <svg className={cx(styles.logo, className)} style={{ filter: `drop-shadow(0 0 ${size * 0.035}px rgb(120 118 118 / 0.6))` }} width={size} height={size * 0.9} viewBox="30 0 660 600" role="img" aria-label="Lambda Wars">
       <defs>
-        <linearGradient id={`face${id}`} x1="0" y1="0" x2="0.3" y2="1">
-          <stop offset="0" stopColor="#ffbe48" />
-          <stop offset="0.5" stopColor="#ec9318" />
-          <stop offset="1" stopColor="#b8620a" />
+        <linearGradient id={`face${id}`} x1="0" y1="0" x2="0.15" y2="1">
+          <stop offset="0" stopColor="#d99210" />
+          <stop offset="0.5" stopColor="#c28010" />
+          <stop offset="1" stopColor="#9e690e" />
         </linearGradient>
         <filter id={`bevel${id}`} filterUnits="userSpaceOnUse" x="0" y="-20" width="720" height="640">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur" />
-          <feSpecularLighting in="blur" surfaceScale="6" specularConstant="0.85" specularExponent="16" lightingColor="#fff0cc" result="spec">
-            <feDistantLight azimuth="290" elevation="48" />
+          <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="blur" />
+          <feDiffuseLighting in="blur" surfaceScale="5" diffuseConstant="1.12" lightingColor="#fff" result="diffuse">
+            <feDistantLight azimuth="245" elevation="62" />
+          </feDiffuseLighting>
+          <feComposite in="SourceGraphic" in2="diffuse" operator="arithmetic" k1="1" result="shaded" />
+          <feSpecularLighting in="blur" surfaceScale="5" specularConstant="0.45" specularExponent="18" lightingColor="#ffe7a0" result="spec">
+            <feDistantLight azimuth="245" elevation="55" />
           </feSpecularLighting>
-          <feComposite in="spec" in2="SourceAlpha" operator="in" result="lit" />
-          <feComposite in="SourceGraphic" in2="lit" operator="arithmetic" k2="1" k3="0.4" result="shaded" />
-          <feOffset in="SourceAlpha" dx="4" dy="-6" result="up" />
-          <feComposite in="SourceAlpha" in2="up" operator="out" result="rim" />
-          <feFlood floodColor="#5a2600" floodOpacity="0.65" />
-          <feComposite in2="rim" operator="in" result="rimShade" />
+          <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn" />
+          <feComposite in="shaded" in2="specIn" operator="arithmetic" k2="1" k3="0.3" result="lit" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" seed="7" />
+          <feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.2  0 0 0 0 0  0 0 0 -1.2 0.62" result="grain" />
+          <feComposite in="grain" in2="SourceAlpha" operator="in" result="grainIn" />
           <feMerge>
-            <feMergeNode in="shaded" />
-            <feMergeNode in="rimShade" />
+            <feMergeNode in="lit" />
+            <feMergeNode in="grainIn" />
           </feMerge>
         </filter>
       </defs>
-      <path d={d} fill="#2a1000" transform="translate(-7 13)" />
-      <path d={d} fill="#6a3006" transform="translate(-4 7)" />
+      <path d={d} fill="#000" opacity="0.55" transform="translate(-9 13)" />
+      <path d={d} fill="#4e3206" transform="translate(-6 9)" />
       <path d={d} fill={`url(#face${id})`} filter={`url(#bevel${id})`} />
     </svg>
   )
