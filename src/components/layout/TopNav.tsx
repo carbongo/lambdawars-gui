@@ -21,6 +21,7 @@ type TopNavProps = {
 }
 
 export function TopNav({ route, onNavigate, player, stats, friendsOnline, onFriends }: TopNavProps) {
+  const inPlay = route === 'play' || route === 'lobby' || route === 'browse'
   return (
     <header className={styles.nav}>
       <nav className={styles.left}>
@@ -44,8 +45,8 @@ export function TopNav({ route, onNavigate, player, stats, friendsOnline, onFrie
         ))}
       </nav>
 
-      <button type="button" className={cx(styles.play, route === 'play' && styles.active)} onClick={() => onNavigate('play')}>
-        <Logo size={50} tone={route === 'play' ? 'light' : 'ember'} />
+      <button type="button" className={cx(styles.play, inPlay && styles.active)} onClick={() => onNavigate('play')}>
+        <Logo size={50} tone={inPlay ? 'light' : 'ember'} />
         <span>Play</span>
       </button>
 

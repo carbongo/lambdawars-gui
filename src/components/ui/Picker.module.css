@@ -1,0 +1,77 @@
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+  transition:
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.trigger:not(:disabled):hover {
+  border-color: var(--line-strong);
+  background: var(--hover-fill);
+}
+
+.trigger:disabled {
+  cursor: default;
+}
+
+.chevron {
+  margin-left: auto;
+  color: var(--fg-dim);
+}
+
+.popover {
+  inset: auto;
+  margin: 6px 0;
+  position-area: bottom span-right;
+  position-try-fallbacks: flip-block, flip-inline;
+  min-width: anchor-size(width);
+  max-height: 60vh;
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--card-radius);
+  background: rgb(24 10 5 / 0.97);
+  color: var(--fg);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.6);
+}
+
+.popover:popover-open {
+  animation: rise 0.18s var(--ease) both;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+}
+
+.option:not(:disabled):hover {
+  background: var(--hover-fill);
+}
+
+.option:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.selected {
+  background: rgb(255 90 31 / 0.16);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}

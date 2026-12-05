@@ -1,0 +1,107 @@
+import { ArrowLeft, Eye, LoaderCircle, UserPlus } from 'lucide-react'
+import { useReducer, useState } from 'react'
+import { KeyArt } from '../../components/layout/KeyArt'
+import { Button } from '../../components/ui/Button'
+import { mapById, maps, modeById } from '../../data/game'
+import { me, resolveLobby } from '../../data/lobbies'
+import { ChatPanel } from '../social/ChatPanel'
+import { LobbySettings } from './LobbySettings'
+import { MapStage } from './MapStage'
+import { occupants, reduce, type Lobby } from './model'
+import { SlotList } from './SlotList'
+import styles from './LobbyScreen.module.css'
+
+type LobbyScreenProps = { arg: string; onLeave: () => void; onInvite: () => void }
+
+const names = (list: string[]) => (list.length === 1 ? list[0] : `${list.length} players`)
+
+function status(lobby: Lobby) {
+  const people = occupants(lobby)
+  const notReady = people.filter(o => !o.ai && !o.ready && o.id !== lobby.host)
+  const open = lobby.slots.length - people.length
+  const min = modeById(lobby.mode).teams && !lobby.offline ? 2 : 1
+  if (lobby.starting) return { text: 'Starting the game…', canStart: false }
+  if (people.length < min) return { text: 'Waiting for another player or an AI', canStart: false }
+  if (notReady.length) return { text: `Waiting for ${names(notReady.map(o => o.name))} to get ready`, canStart: false }
+  return { text: open && !lobby.offline ? `Everyone's ready · ${open} open` : "Everyone's ready", canStart: true }
+}
+
+export function LobbyScreen({ arg, onLeave, onInvite }: LobbyScreenProps) {
+  const [lobby, dispatch] = useReducer(reduce, arg, resolveLobby)
+  const [hovered, setHovered] = useState<string | null>(null)
+  const isHost = lobby.host === me.id
+  const seat = lobby.slots.find(s => s.occupant?.id === me.id)
+  const map = mapById(lobby.map)
+  const mode = modeById(lobby.mode)
+  const { text, canStart } = status(lobby)
+
+  return (
+    <section className={styles.lobby}>
+      <KeyArt images={maps.map(m => m.image)} index={maps.indexOf(map)} blurred />
+
+      <header className={styles.head}>
+        <Button variant="icon" icon={ArrowLeft} label="Leave game" onClick={onLeave} />
+        <div className={styles.title}>
+          {isHost && !lobby.offline ? (
+            <input
+              className={styles.name}
+              value={lobby.name}
+              maxLength={50}
+              aria-label="Game name"
+              onChange={e => dispatch({ type: 'rename', name: e.target.value })}
+            />
+          ) : (
+            <h1 className={styles.name}>{lobby.offline ? 'Practice game' : lobby.name}</h1>
+          )}
+          <p className={styles.sub}>
+            {mode.name} · {map.name} · {lobby.setup === 'FFA' ? (mode.teams ? 'Free for all' : `${lobby.slots.length} players`) : lobby.setup}
+          </p>
+        </div>
+      </header>
+
+      <div className={styles.players}>
+        <SlotList lobby={lobby} dispatch={dispatch} hovered={hovered} onHover={setHovered} />
+        {!lobby.offline && (
+          <div className={styles.chat}>
+            <ChatPanel
+              author={me.name}
+              initial={[{ id: 'w', author: 'Game', text: isHost ? 'Invite friends or wait for players to join.' : 'You joined the game. Good luck, have fun!', time: '' }]}
+            />
+          </div>
+        )}
+      </div>
+
+      <MapStage lobby={lobby} dispatch={dispatch} hovered={hovered} onHover={setHovered} />
+
+      <aside className={styles.side}>
+        <LobbySettings lobby={lobby} dispatch={dispatch} editable={isHost && !lobby.starting} />
+
+        <div className={styles.actions}>
+          <p className={styles.status}>
+            {lobby.starting && <LoaderCircle className={styles.spin} size={18} aria-hidden />}
+            {text}
+          </p>
+          {!lobby.offline && (
+            <div className={styles.secondary}>
+              <Button variant="quiet" icon={UserPlus} label="Invite friends" onClick={onInvite} />
+              {seat && <Button variant="quiet" icon={Eye} label="Watch" onClick={() => dispatch({ type: 'watch', me })} />}
+            </div>
+          )}
+          {lobby.starting ? (
+            <Button variant="outline" label="Cancel" onClick={() => dispatch({ type: 'start', starting: false })} />
+          ) : isHost ? (
+            <Button variant="cta" label="Start game" disabled={!canStart} onClick={() => dispatch({ type: 'start', starting: true })} />
+          ) : seat ? (
+            <Button
+              variant={seat.occupant!.ready ? 'outline' : 'cta'}
+              label={seat.occupant!.ready ? 'Not ready' : 'Ready'}
+              onClick={() => dispatch({ type: 'update', slot: seat.id, patch: { ready: !seat.occupant!.ready } })}
+            />
+          ) : (
+            <p className={styles.hint}>Pick an open spot to play.</p>
+          )}
+        </div>
+      </aside>
+    </section>
+  )
+}

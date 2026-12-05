@@ -25,3 +25,11 @@ Category tabs: Multiplayer, Co-op, Versus AI, Campaign, Training. Each shows a g
 Rebels and Combine split diagonally over the key art with a glowing seam; hovering a side widens it. Each side: tagline, name, pitch, three play-style traits, "Play as …".
 
 Mouse first; keyboard: Tab, Enter, Esc. `prefers-reduced-motion` respected.
+
+## Game (`#/lobby/<kind>`)
+
+One screen for hosting, joining and practice (`host-<mode>`, `ai-<mode>`, `offline-<mode>`, `join-<id>`, `quick`, `friends`). Players by team on the left (colour, faction, ready; host adds AI or removes players), chat below; the map overview with start spots in the middle; mode, map, teams, essential rules, who can join and "More rules" on the right; Start game (host) or Ready.
+
+## Browse games (`#/browse`)
+
+Search, mode filter, hide full; rows show map, mode, team setup and seat colours; the side pane shows the map with seats and Join.

@@ -4,7 +4,7 @@ import { ArtCard } from '../../components/ui/ArtCard'
 import { categories } from './categories'
 import styles from './PlayScreen.module.css'
 
-export function PlayScreen() {
+export function PlayScreen({ onOpen }: { onOpen: (to: string) => void }) {
   const [index, setIndex] = useState(0)
   const { modes, id } = categories[index]
 
@@ -20,7 +20,16 @@ export function PlayScreen() {
 
       <div key={id} className={styles.grid}>
         {modes.map((m, i) => (
-          <ArtCard key={m.id} layout="card" featured={i === 0} image={m.image} eyebrow={m.eyebrow} title={m.title} summary={m.summary} />
+          <ArtCard
+            key={m.id}
+            layout="card"
+            featured={i === 0}
+            image={m.image}
+            eyebrow={m.eyebrow}
+            title={m.title}
+            summary={m.summary}
+            onClick={m.to ? () => onOpen(m.to!) : undefined}
+          />
         ))}
       </div>
     </section>

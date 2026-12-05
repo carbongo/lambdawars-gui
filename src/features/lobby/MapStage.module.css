@@ -1,0 +1,117 @@
+.cell {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  container-type: size;
+}
+
+.stage {
+  position: relative;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #000;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 30px 80px rgb(0 0 0 / 0.6);
+}
+
+.overview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: map-in 0.6s var(--ease-apple) both;
+}
+
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(transparent 55%, rgb(0 0 0 / 0.45));
+  pointer-events: none;
+}
+
+.spot,
+.unused {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+}
+
+.spot {
+  display: grid;
+  place-items: center;
+  width: clamp(22px, 5cqmin, 36px);
+  height: clamp(22px, 5cqmin, 36px);
+  border: clamp(2px, 0.4cqmin, 3px) solid #fff;
+  border-radius: 50%;
+  background: var(--colour);
+  color: #fff;
+  font: 700 clamp(12px, 2.4cqmin, 18px) var(--font);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+  box-shadow:
+    0 0 0 3px rgb(0 0 0 / 0.45),
+    0 0 22px var(--colour);
+  transition: scale var(--dur) var(--ease);
+  animation: pop 0.4s var(--ease) both;
+}
+
+.mine {
+  animation:
+    pop 0.4s var(--ease) both,
+    beacon 2s ease-out infinite;
+}
+
+.active {
+  scale: 1.25;
+}
+
+.open {
+  border: 2px dashed rgb(255 255 255 / 0.85);
+  background: rgb(0 0 0 / 0.55);
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgb(0 0 0 / 0.3);
+}
+
+.open:hover {
+  border-style: solid;
+  border-color: var(--accent);
+  background: rgb(255 90 31 / 0.5);
+}
+
+.unused {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.35);
+}
+
+@keyframes map-in {
+  from {
+    opacity: 0;
+    scale: 1.04;
+    filter: blur(6px);
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+
+@keyframes beacon {
+  0% {
+    box-shadow:
+      0 0 0 3px rgb(0 0 0 / 0.45),
+      0 0 0 0 color-mix(in srgb, var(--colour) 70%, transparent);
+  }
+  100% {
+    box-shadow:
+      0 0 0 3px rgb(0 0 0 / 0.45),
+      0 0 0 18px transparent;
+  }
+}

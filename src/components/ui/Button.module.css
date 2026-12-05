@@ -103,3 +103,9 @@
   background: var(--hover-fill);
 }
 
+
+.button:disabled {
+  cursor: default;
+  filter: grayscale(0.85) brightness(0.6);
+  transform: none;
+}

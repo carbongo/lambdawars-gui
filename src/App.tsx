@@ -6,7 +6,9 @@ import type { Hint } from './components/ui/KeyHint'
 import { chat, discord, friends, liveStats, player, spotlights } from './data/mock'
 import { tracks } from './data/music'
 import { FactionsScreen } from './features/factions/FactionsScreen'
+import { BrowseScreen } from './features/browse/BrowseScreen'
 import { HomeScreen } from './features/home/HomeScreen'
+import { LobbyScreen } from './features/lobby/LobbyScreen'
 import { PlayScreen } from './features/play/PlayScreen'
 import { SocialPanel } from './features/social/SocialPanel'
 import { useSocial } from './features/social/useSocial'
@@ -18,7 +20,8 @@ import { useUiSounds } from './hooks/useUiSounds'
 import styles from './App.module.css'
 
 export function App() {
-  const [route, go] = useHashRoute()
+  const [{ route, arg }, go] = useHashRoute()
+  const back = () => go(route === 'lobby' || route === 'browse' ? 'play' : 'home')
   const social = useSocial(3)
   const track = useMusic(tracks)
   useUiScale()
@@ -27,7 +30,7 @@ export function App() {
 
   useHotkeys({
     Enter: e => e.target === document.body && social.show('chat'),
-    Escape: () => (social.tab ? social.close() : go('home')),
+    Escape: () => (social.tab ? social.close() : document.querySelector(':popover-open') ? undefined : back()),
   })
 
   const left: Hint[] = [
@@ -36,12 +39,14 @@ export function App() {
   ]
   const right: Hint[] = [
     { icon: DiscordIcon, label: 'Discord', detail: `${discord.online} online`, onClick: () => social.show('discord') },
-    { keyCap: 'Esc', label: 'Back', hidden: route === 'home', onClick: () => go('home') },
+    { keyCap: 'Esc', label: 'Back', hidden: route === 'home', onClick: back },
   ]
 
   const screens = {
     home: <HomeScreen spotlights={spotlights} onNavigate={go} />,
-    play: <PlayScreen />,
+    play: <PlayScreen onOpen={to => (location.hash = `/${to}`)} />,
+    lobby: <LobbyScreen key={arg} arg={arg} onLeave={back} onInvite={() => social.show('friends')} />,
+    browse: <BrowseScreen onJoin={id => go('lobby', `join-${id}`)} />,
     factions: <FactionsScreen onPlay={() => go('play')} />,
   }
 

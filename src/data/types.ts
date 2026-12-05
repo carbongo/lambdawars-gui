@@ -31,6 +31,7 @@ export interface Mode {
   eyebrow: string
   summary: string
   image: string
+  to?: string
 }
 
 export interface ChatMessage {

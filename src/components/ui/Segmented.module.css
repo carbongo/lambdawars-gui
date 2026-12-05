@@ -1,0 +1,49 @@
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--control-radius);
+  background: rgb(0 0 0 / 0.35);
+}
+
+.option {
+  flex: 1 0 auto;
+  min-width: 44px;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--fg-dim);
+  font-weight: 600;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.option:not(:disabled, .active):hover {
+  background: var(--hover-fill);
+  color: var(--fg);
+}
+
+.option:disabled:not(.active) {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+  cursor: default;
+}
+
+.value {
+  font: 700 22px var(--font);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}

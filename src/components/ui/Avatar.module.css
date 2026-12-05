@@ -19,7 +19,9 @@
   color: #fff;
 }
 
-.avatar::after {
+.playing::after,
+.online::after,
+.away::after {
   content: '';
   position: absolute;
   right: -3px;
