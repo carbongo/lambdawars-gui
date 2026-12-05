@@ -24,14 +24,9 @@ export function FactionsScreen({ onPlay }: { onPlay: () => void }) {
             <ul className={styles.traits}>
               {f.traits.map(({ icon: IconSvg, text }) => (
                 <li key={text}>
-                  <IconSvg size={18} aria-hidden />
+                  <IconSvg size={24} aria-hidden />
                   {text}
                 </li>
-              ))}
-            </ul>
-            <ul className={styles.units}>
-              {f.units.map(u => (
-                <li key={u}>{u}</li>
               ))}
             </ul>
             <Button variant="cta" label={`Play as ${f.name}`} onClick={onPlay} />

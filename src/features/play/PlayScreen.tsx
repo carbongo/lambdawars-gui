@@ -6,7 +6,7 @@ import styles from './PlayScreen.module.css'
 
 export function PlayScreen() {
   const [index, setIndex] = useState(0)
-  const { label, icon: IconSvg, modes, id } = categories[index]
+  const { modes, id } = categories[index]
 
   return (
     <section className={styles.play}>
@@ -17,14 +17,6 @@ export function PlayScreen() {
           <ArtCard key={c.id} layout="tab" image={c.image} icon={c.icon} title={c.label} selected={i === index} onClick={() => setIndex(i)} />
         ))}
       </nav>
-
-      <header key={`${id}-head`} className={styles.heading}>
-        <h1 className={styles.title}>
-          <IconSvg size={44} aria-hidden />
-          {label}
-        </h1>
-        <p className={styles.subtitle}>Select a game mode</p>
-      </header>
 
       <div key={id} className={styles.grid}>
         {modes.map((m, i) => (

@@ -7,7 +7,6 @@ export interface Faction {
   tagline: string
   summary: string
   traits: { icon: Icon; text: string }[]
-  units: string[]
 }
 
 export const factions: Faction[] = [
@@ -21,7 +20,6 @@ export const factions: Faction[] = [
       { icon: HeartPulse, text: 'Medics and Vortigaunts keep squads alive' },
       { icon: Zap, text: 'Saboteurs, RPGs and C4 crack fortified bases' },
     ],
-    units: ['Rebel', 'Medic', 'Flamer', 'Saboteur', 'Vortigaunt', 'Veteran'],
   },
   {
     id: 'combine',
@@ -33,6 +31,5 @@ export const factions: Faction[] = [
       { icon: Cpu, text: 'Power generators fuel turrets and energy weapons' },
       { icon: Crosshair, text: 'Hunters and Striders break armies late in the game' },
     ],
-    units: ['Metrocop', 'Soldier', 'Elite', 'Sniper', 'Hunter', 'Strider'],
   },
 ]

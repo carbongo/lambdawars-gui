@@ -14,14 +14,14 @@ Structure follows Overwatch (shell, home, PLAY, factions); Civilization VI is th
 
 ## Home (`#/home`)
 
-Full-bleed spotlight: tag, title, one-line pitch, CTAs. Tiles along the bottom pick the spotlight; it auto-advances with a progress bar, pausing on hover. Spotlights: welcome (Rebels vs Combine), continue last game, event, co-op, Workshop pick, patch notes.
+Full-bleed spotlight: overline, title, one-line pitch, one CTA. Four tiles along the bottom pick the spotlight; it auto-advances with a progress bar, pausing on hover. Spotlights: welcome (Rebels vs Combine), continue last game, event, co-op.
 
 ## PLAY (`#/play`)
 
-Category tabs: Multiplayer, Co-op, Versus AI, Campaign, Training. Each shows a grid of mode cards: featured first (tall), every card has art, an eyebrow (players, counts, progress), title and one-line explanation.
+Category tabs: Multiplayer, Co-op, Versus AI, Campaign, Training. Each shows a grid of mode cards, no heading: featured first (tall), every card has art, an eyebrow (players, counts, progress), title and one-line explanation.
 
 ## Factions (`#/factions`)
 
-Rebels and Combine split diagonally over the key art with a glowing seam; hovering a side widens it. Each side: tagline, name, pitch, three play-style traits, key units, "Play as …".
+Rebels and Combine split diagonally over the key art with a glowing seam; hovering a side widens it. Each side: tagline, name, pitch, three play-style traits, "Play as …".
 
 Mouse first; keyboard: Tab, Enter, Esc. `prefers-reduced-motion` respected.

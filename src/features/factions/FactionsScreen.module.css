@@ -112,17 +112,17 @@
 }
 
 .summary {
-  max-width: 44ch;
-  font-size: 18px;
+  max-width: 40ch;
+  font-size: 22px;
   line-height: 1.5;
 }
 
 .traits {
   display: grid;
-  gap: 8px;
-  margin: 6px 0;
-  color: var(--fg-dim);
-  font-size: 15px;
+  gap: 12px;
+  margin: 10px 0 22px;
+  color: var(--fg);
+  font-size: 19px;
 }
 
 .traits li {
@@ -133,27 +133,6 @@
 
 .combineSide .traits li {
   flex-direction: row-reverse;
-}
-
-.units {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.combineSide .units {
-  justify-content: flex-end;
-}
-
-.units li {
-  padding: 4px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: rgb(0 0 0 / 0.35);
-  font: 600 13px var(--font);
-  letter-spacing: var(--tracking);
-  text-transform: uppercase;
 }
 
 .combineSide :global(button) {

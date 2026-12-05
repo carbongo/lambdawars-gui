@@ -76,3 +76,9 @@ input {
     transition-duration: 1ms !important;
   }
 }
+
+button,
+input,
+textarea {
+  font: inherit;
+}

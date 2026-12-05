@@ -9,8 +9,8 @@
   display: grid;
   align-content: center;
   justify-items: start;
-  gap: 18px;
-  max-width: 640px;
+  gap: 20px;
+  max-width: 900px;
   transform: translate(calc(var(--px) * 8px), calc(var(--py) * 5px));
   transition: transform 1.2s var(--ease);
 }
@@ -32,21 +32,29 @@
 }
 
 .tag {
-  padding: 4px 12px;
-  background: var(--accent);
-  color: var(--accent-fg);
-  font: 700 15px var(--font);
-  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+  font: 700 20px var(--font);
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  transform: skewX(var(--skew));
+}
+
+.tag::before {
+  content: '';
+  width: 36px;
+  height: 3px;
+  background: currentColor;
 }
 
 .title {
   margin: 0;
   font-family: var(--font);
-  font-size: clamp(64px, 6.2vw, 116px);
+  font-size: clamp(84px, 7.6vw, 148px);
   font-weight: 700;
-  line-height: 0.92;
+  line-height: 0.95;
+  text-shadow: 0 4px 40px rgb(0 0 0 / 0.6);
   letter-spacing: var(--tracking);
   text-transform: uppercase;
   color: #fff3e8;
@@ -57,9 +65,9 @@
 }
 
 .summary {
-  max-width: 46ch;
+  max-width: 52ch;
   color: var(--fg);
-  font-size: 18px;
+  font-size: 22px;
   line-height: 1.5;
   text-shadow: 0 1px 12px rgb(0 0 0 / 0.9);
 }
@@ -67,14 +75,14 @@
 .actions {
   display: flex;
   gap: 10px;
-  margin-top: 10px;
+  margin-top: 14px;
 }
 
 .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  gap: 16px;
-  padding: 0 12px;
+  gap: 22px;
+  padding: 0 12px 10px;
 }
 
 .tiles > * {
@@ -90,8 +98,9 @@
 .progress {
   position: absolute;
   inset: auto 0 0;
-  height: 4px;
+  height: 5px;
   background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
   transform-origin: left;
   animation: progress linear both;
 }
