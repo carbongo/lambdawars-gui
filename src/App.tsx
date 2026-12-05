@@ -14,6 +14,7 @@ import { useHashRoute } from './hooks/useHashRoute'
 import { useHotkeys } from './hooks/useHotkeys'
 import { useMusic } from './hooks/useMusic'
 import { useUiScale } from './hooks/useUiScale'
+import { useUiSounds } from './hooks/useUiSounds'
 import styles from './App.module.css'
 
 export function App() {
@@ -21,6 +22,7 @@ export function App() {
   const social = useSocial(3)
   const track = useMusic(tracks)
   useUiScale()
+  useUiSounds()
   const friendsOnline = friends.filter(f => f.presence !== 'offline').length
 
   useHotkeys({
