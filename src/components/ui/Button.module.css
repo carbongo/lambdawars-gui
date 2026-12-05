@@ -83,6 +83,7 @@
 }
 
 .cta {
+  overflow: hidden;
   background: var(--cta-bg);
   color: var(--cta-fg);
 }
@@ -100,4 +101,13 @@
 .outline:hover {
   border-color: var(--fg);
   background: var(--hover-fill);
+}
+
+.cta::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--glare-color, transparent), transparent);
+  animation: var(--cta-glint, none);
 }

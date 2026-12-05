@@ -1,6 +1,6 @@
 # Architecture
 
-Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Fontsource fonts.
+Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Fontsource fonts (Sora, Inter, Rajdhani).
 
 | Path | Holds |
 |---|---|
@@ -14,4 +14,15 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Fontsource fonts.
 
 ## Themes
 
-Components read only CSS variables; a theme is one block in `themes.css`: `industrial` (HL2), `ornamental` (Civ), `cinematic` (Overwatch). Switch with keys 1–3, the bottom switcher or `?theme=`.
+Components read only CSS variables. `:root` in `themes.css` is the base Cinematic look; each variant is a `[data-theme]` block overriding it. Switch with keys 1–6, the bottom switcher or `?theme=`.
+
+| Theme | Look | Motion |
+|---|---|---|
+| `cinematic` | glass, amber, Sora | none extra |
+| `neon` | cyan / violet glow | god rays, neon pulse, light-sweep cuts |
+| `blockbuster` | teal-orange grade, uppercase | anamorphic flares, letterbox, title shine, flash cuts |
+| `ember` | warm, italic | rising embers, flicker, heat cuts |
+| `noir` | monochrome, thin wide caps, red accent | film grain, light leaks |
+| `holo` | Combine cyan HUD, Rajdhani | grid, scanline, glitch cuts |
+
+Effects live in `components/layout/Fx` (layers toggled by `--fx-*` vars, cut on spotlight change via `--cut-anim`); keyframes in `styles/cuts.css`.

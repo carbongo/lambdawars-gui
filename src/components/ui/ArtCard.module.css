@@ -19,6 +19,7 @@
   position: absolute;
   inset: 0;
   background: center / cover no-repeat;
+  filter: var(--card-art-filter);
   transition:
     transform 0.6s var(--ease),
     filter var(--dur) var(--ease);
@@ -99,7 +100,7 @@
 }
 
 .tile:not(.selected) .art {
-  filter: saturate(0.6) brightness(0.75);
+  filter: var(--card-art-filter) saturate(0.6) brightness(0.75);
 }
 
 .tile.selected {
@@ -166,4 +167,18 @@
 
 .featured .summary {
   font-size: 16px;
+}
+
+.glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, var(--glare-color, transparent) 50%, transparent 65%) 220% 0 / 250% 100% no-repeat;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.card:hover .glare,
+.card:focus-visible .glare,
+.selected .glare {
+  animation: shine 0.9s var(--ease) both;
 }

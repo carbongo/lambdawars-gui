@@ -1,5 +1,6 @@
 import { usePointerParallax } from '../../hooks/usePointerParallax'
 import { cx } from '../../lib/cx'
+import { Fx } from './Fx'
 import styles from './KeyArt.module.css'
 
 type KeyArtProps = { images: string[]; index: number; blurred?: boolean }
@@ -19,6 +20,7 @@ export function KeyArt({ images, index, blurred }: KeyArtProps) {
         ))}
       </div>
       <div className={styles.grade} />
+      <Fx cut={index} />
       <div className={styles.texture} />
     </div>
   )

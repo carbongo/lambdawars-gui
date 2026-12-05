@@ -29,6 +29,8 @@
   line-height: 1;
   letter-spacing: var(--display-tracking);
   text-transform: var(--heading-case);
+  text-shadow: var(--title-shadow);
+  animation: var(--title-anim, none);
 }
 
 .subtitle {

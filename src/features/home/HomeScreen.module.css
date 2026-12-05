@@ -50,10 +50,16 @@
   line-height: 0.92;
   letter-spacing: var(--display-tracking);
   text-transform: var(--heading-case);
-  text-shadow: 0 4px 30px rgb(0 0 0 / 0.5);
+  text-shadow: var(--title-shadow);
   background: var(--title-fill);
+  background-size: 250% 100%;
   background-clip: text;
   color: var(--title-color);
+  filter: var(--title-filter, none);
+}
+
+.copy > .title {
+  animation: rise 0.7s 0.06s var(--ease) both, var(--title-anim, none);
 }
 
 .summary {

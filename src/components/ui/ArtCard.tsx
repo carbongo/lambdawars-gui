@@ -33,6 +33,7 @@ export function ArtCard({ image, title, layout, eyebrow, summary, icon: IconSvg,
         </span>
         {summary && <span className={styles.summary}>{summary}</span>}
       </span>
+      <span className={styles.glare} />
       {children}
     </button>
   )
