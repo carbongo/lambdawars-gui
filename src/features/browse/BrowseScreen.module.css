@@ -58,7 +58,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) auto 64px;
+  grid-template-columns: 64px minmax(0, 1fr) auto auto 64px;
   align-items: center;
   gap: 18px;
   width: 100%;
@@ -218,4 +218,55 @@
 
 .detail > button {
   width: 100%;
+}
+
+.friends {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgb(79 180 255 / 0.14);
+  color: var(--status-playing);
+  font: 600 14px var(--font);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: rgb(0 0 0 / 0.35);
+  color: var(--fg-dim);
+  font: 600 14px var(--font);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.toggle:hover,
+.on {
+  color: var(--fg);
+}
+
+.box {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--line-strong);
+  border-radius: 5px;
+}
+
+.on .box {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.heart {
+  color: var(--status-playing);
 }

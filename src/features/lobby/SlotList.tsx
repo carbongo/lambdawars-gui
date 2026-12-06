@@ -129,7 +129,7 @@ function SlotRow({ lobby, slot, isHost, dispatch, active, onHover }: RowProps) {
                 type="button"
                 title={c.name}
                 className={cx(styles.swatchOption, c.id === o.colour && styles.swatchCurrent)}
-                style={{ background: c.hex }}
+                style={{ backgroundColor: c.hex }}
                 disabled={taken.has(c.id) && c.id !== o.colour}
                 onClick={() => (update({ colour: c.id as ColourId }), close())}
               />

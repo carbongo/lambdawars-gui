@@ -1,17 +1,18 @@
-import { Search, Users } from 'lucide-react'
+import { Check, Heart, Search, Users } from 'lucide-react'
 import { useMemo, useState, type CSSProperties } from 'react'
 import { KeyArt } from '../../components/layout/KeyArt'
 import { Avatar } from '../../components/ui/Avatar'
 import { Button } from '../../components/ui/Button'
 import { Segmented } from '../../components/ui/Segmented'
 import { colourHex, mapById, maps, modeById, modes, type ModeId } from '../../data/game'
-import { openLobbies } from '../../data/lobbies'
+import { friendNames, openLobbies } from '../../data/lobbies'
 import { cx } from '../../lib/cx'
 import { occupants, type Lobby } from '../lobby/model'
 import styles from './BrowseScreen.module.css'
 
 const fill = (l: Lobby) => occupants(l).length
 const full = (l: Lobby) => fill(l) === l.slots.length
+const friendsIn = (l: Lobby) => occupants(l).filter(o => friendNames.has(o.name)).map(o => o.name)
 const label = (l: Lobby) => (l.setup === 'FFA' ? (modeById(l.mode).teams ? 'Free for all' : 'Co-op') : l.setup)
 
 export function BrowseScreen({ onJoin }: { onJoin: (id: string) => void }) {
@@ -24,7 +25,7 @@ export function BrowseScreen({ onJoin }: { onJoin: (id: string) => void }) {
         .filter(l => mode === 'all' || l.mode === mode)
         .filter(l => !hideFull || !full(l))
         .filter(l => `${l.name} ${mapById(l.map).name}`.toLowerCase().includes(query.toLowerCase()))
-        .sort((a, b) => Number(full(a)) - Number(full(b)) || fill(b) / b.slots.length - fill(a) / a.slots.length),
+        .sort((a, b) => Number(full(a)) - Number(full(b)) || friendsIn(b).length - friendsIn(a).length || fill(b) / b.slots.length - fill(a) / a.slots.length),
     [query, mode, hideFull],
   )
   const [picked, setPicked] = useState(list[0]?.id)
@@ -45,14 +46,10 @@ export function BrowseScreen({ onJoin }: { onJoin: (id: string) => void }) {
           value={mode}
           onChange={setMode}
         />
-        <Segmented
-          options={[
-            { id: 'show', label: 'Show full' },
-            { id: 'hide', label: 'Hide full' },
-          ]}
-          value={hideFull ? 'hide' : 'show'}
-          onChange={v => setHideFull(v === 'hide')}
-        />
+        <button type="button" className={cx(styles.toggle, hideFull && styles.on)} aria-pressed={hideFull} onClick={() => setHideFull(h => !h)}>
+          <span className={styles.box}>{hideFull && <Check size={14} aria-hidden />}</span>
+          Hide full games
+        </button>
       </header>
 
       <ul className={styles.list}>
@@ -73,6 +70,13 @@ export function BrowseScreen({ onJoin }: { onJoin: (id: string) => void }) {
                     {modeById(l.mode).name} · {label(l)} · {map.name}
                   </small>
                 </span>
+                {friendsIn(l).length > 0 ? (
+                  <span className={styles.friends} title={friendsIn(l).join(', ')}>
+                    <Heart size={14} aria-hidden /> {friendsIn(l).join(' & ')}
+                  </span>
+                ) : (
+                  <span />
+                )}
                 <Seats lobby={l} />
                 <span className={styles.count}>
                   {full(l) ? 'Full' : `${fill(l)}/${l.slots.length}`}
@@ -108,6 +112,7 @@ export function BrowseScreen({ onJoin }: { onJoin: (id: string) => void }) {
               <li key={o.id} style={{ '--colour': colourHex(o.colour) } as CSSProperties}>
                 <Avatar name={o.name} size={28} />
                 {o.ai ? 'AI' : o.name}
+                {friendNames.has(o.name) && <Heart size={14} className={styles.heart} aria-label="Friend" />}
               </li>
             ))}
           </ul>

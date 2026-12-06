@@ -40,6 +40,7 @@ export interface ChatMessage {
   text: string
   time: string
   faction?: 'rebels' | 'combine'
+  system?: boolean
 }
 
 export interface VoiceChannel {

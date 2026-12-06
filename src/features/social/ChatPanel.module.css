@@ -73,3 +73,10 @@
 .input:focus {
   border-color: var(--accent-line);
 }
+
+.system {
+  grid-column: 1 / -1;
+  color: var(--fg-dim);
+  font-size: 15px;
+  font-style: italic;
+}

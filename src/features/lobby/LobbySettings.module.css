@@ -178,3 +178,9 @@
     font-size: 12px;
   }
 }
+
+.summary {
+  margin-top: -4px;
+  color: var(--fg-dim);
+  font-size: 16px;
+}

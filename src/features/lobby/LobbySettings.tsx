@@ -59,6 +59,7 @@ export function LobbySettings({ lobby, dispatch, editable }: Props) {
             ))
           }
         </Picker>
+        <p className={styles.summary}>{mode.summary}</p>
       </Field>
 
       <Field label="Map">

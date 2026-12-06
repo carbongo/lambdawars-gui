@@ -42,7 +42,7 @@ export function LobbyScreen({ arg, onLeave, onInvite }: LobbyScreenProps) {
       <KeyArt images={maps.map(m => m.image)} index={maps.indexOf(map)} blurred />
 
       <header className={styles.head}>
-        <Button variant="icon" icon={ArrowLeft} label="Leave game" onClick={onLeave} />
+        <Button variant="quiet" icon={ArrowLeft} label="Leave" className={styles.leave} onClick={onLeave} />
         <div className={styles.title}>
           {isHost && !lobby.offline ? (
             <input
@@ -67,7 +67,7 @@ export function LobbyScreen({ arg, onLeave, onInvite }: LobbyScreenProps) {
           <div className={styles.chat}>
             <ChatPanel
               author={me.name}
-              initial={[{ id: 'w', author: 'Game', text: isHost ? 'Invite friends or wait for players to join.' : 'You joined the game. Good luck, have fun!', time: '' }]}
+              initial={[{ id: 'w', author: '', system: true, text: isHost ? 'Invite friends or wait for players to join.' : `You joined ${lobby.name}. Good luck, have fun!`, time: '' }]}
             />
           </div>
         )}

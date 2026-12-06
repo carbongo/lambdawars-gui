@@ -58,8 +58,17 @@
   border-radius: 8px;
   background: none;
   color: var(--fg);
+  font: 600 16px var(--font);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
   text-align: left;
   cursor: pointer;
+}
+
+.option small {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .option:not(:disabled):hover {

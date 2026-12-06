@@ -82,11 +82,11 @@
   border-radius: 10px 3px 3px 10px;
   background: var(--colour);
   box-shadow: 0 0 14px color-mix(in srgb, var(--colour) 60%, transparent);
-  transition: width var(--dur) var(--ease);
+  transition: box-shadow var(--dur) var(--ease);
 }
 
 .swatchTrigger:not(:disabled):hover .swatch {
-  width: 16px;
+  box-shadow: 0 0 0 2px #fff, 0 0 18px var(--colour);
 }
 
 .swatchGrid {
@@ -105,8 +105,10 @@
 }
 
 .swatchOption:disabled {
-  opacity: 0.2;
+  position: relative;
+  opacity: 0.35;
   cursor: default;
+  background-image: linear-gradient(135deg, transparent 45%, #fff 45% 55%, transparent 55%) !important;
 }
 
 .swatchCurrent {
@@ -182,6 +184,7 @@
   justify-content: center;
   gap: 6px;
   height: 30px;
+  border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--fg-dim);
   font: 600 13px var(--font);
@@ -190,6 +193,7 @@
 }
 
 .isReady {
+  border-color: transparent;
   background: rgb(80 200 120 / 0.16);
   color: #7be39a;
 }

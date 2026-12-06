@@ -27,9 +27,15 @@ export function ChatPanel({ author, initial }: { author: string; initial: ChatMe
       <ul className={styles.log}>
         {messages.map(m => (
           <li key={m.id} className={styles.message}>
-            <span className={styles.time}>{m.time}</span>
-            <span className={styles[m.faction ?? 'self']}>{m.author}</span>
-            <span className={styles.text}>{m.text}</span>
+            {m.system ? (
+              <span className={styles.system}>{m.text}</span>
+            ) : (
+              <>
+                <span className={styles.time}>{m.time}</span>
+                <span className={styles[m.faction ?? 'self']}>{m.author}</span>
+                <span className={styles.text}>{m.text}</span>
+              </>
+            )}
           </li>
         ))}
         <li ref={end} />
