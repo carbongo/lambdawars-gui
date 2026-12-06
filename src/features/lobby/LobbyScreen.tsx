@@ -13,7 +13,7 @@ import styles from './LobbyScreen.module.css'
 
 type LobbyScreenProps = { arg: string; onLeave: () => void; onInvite: () => void }
 
-const names = (list: string[]) => (list.length === 1 ? list[0] : `${list.length} players`)
+const names = (list: string[]) => (list.length > 2 ? `${list.length} players` : list.join(' and '))
 
 function status(lobby: Lobby) {
   const people = occupants(lobby)
@@ -22,7 +22,7 @@ function status(lobby: Lobby) {
   const min = modeById(lobby.mode).teams && !lobby.offline ? 2 : 1
   if (lobby.starting) return { text: 'Starting the game…', canStart: false }
   if (people.length < min) return { text: 'Waiting for another player or an AI', canStart: false }
-  if (notReady.length) return { text: `Waiting for ${names(notReady.map(o => o.name))} to get ready`, canStart: false }
+  if (notReady.length) return { text: `Waiting for ${names(notReady.map(o => (o.id === me.id ? 'you' : o.name)).sort((a, b) => Number(b === 'you') - Number(a === 'you')))} to get ready`, canStart: false }
   return { text: open && !lobby.offline ? `Everyone's ready · ${open} open` : "Everyone's ready", canStart: true }
 }
 

@@ -18,13 +18,22 @@ export function LobbySettings({ lobby, dispatch, editable }: Props) {
   const essential = mode.rules.filter(r => !r.more)
   const extra = mode.rules.filter(r => r.more)
   const changed = extra.filter(r => lobby.rules[r.id] !== r.initial).length
+  const setRule = (id: string) => (editable ? (value: string) => dispatch({ type: 'rule', id, value }) : undefined)
   const rule = (r: Rule) => (
     <Field key={r.id} label={r.label}>
-      <Segmented
-        options={r.options.map(o => ({ id: o.value, label: o.label }))}
-        value={lobby.rules[r.id]}
-        onChange={editable ? value => dispatch({ type: 'rule', id: r.id, value }) : undefined}
-      />
+      {r.options.length > 4 ? (
+        <Picker label={r.label} disabled={!editable} className={styles.select} trigger={<span>{r.options.find(o => o.value === lobby.rules[r.id])?.label}</span>}>
+          {close =>
+            r.options.map(o => (
+              <PickerOption key={o.value} selected={o.value === lobby.rules[r.id]} onClick={() => (setRule(r.id)?.(o.value), close())}>
+                {o.label}
+              </PickerOption>
+            ))
+          }
+        </Picker>
+      ) : (
+        <Segmented options={r.options.map(o => ({ id: o.value, label: o.label }))} value={lobby.rules[r.id]} onChange={setRule(r.id)} />
+      )}
     </Field>
   )
 

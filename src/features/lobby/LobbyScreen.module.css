@@ -116,3 +116,14 @@ input.name:focus {
     rotate: 360deg;
   }
 }
+
+@media (height < 820px) {
+  .lobby {
+    row-gap: 12px;
+    padding-top: 14px;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+}

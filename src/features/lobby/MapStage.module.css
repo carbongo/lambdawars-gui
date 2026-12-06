@@ -42,13 +42,13 @@
 .spot {
   display: grid;
   place-items: center;
-  width: clamp(22px, 5cqmin, 36px);
-  height: clamp(22px, 5cqmin, 36px);
+  width: clamp(16px, 4.4cqmin, 36px);
+  height: clamp(16px, 4.4cqmin, 36px);
   border: clamp(2px, 0.4cqmin, 3px) solid #fff;
   border-radius: 50%;
   background: var(--colour);
   color: #fff;
-  font: 700 clamp(12px, 2.4cqmin, 18px) var(--font);
+  font: 700 clamp(10px, 2.2cqmin, 18px) var(--font);
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
   box-shadow:
     0 0 0 3px rgb(0 0 0 / 0.45),

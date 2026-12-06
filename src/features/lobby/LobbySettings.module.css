@@ -4,7 +4,16 @@
   gap: 16px;
   min-height: 0;
   overflow: auto;
-  padding-right: 4px;
+  padding: 0 4px 28px 0;
+  mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
+}
+
+.select {
+  width: 100%;
+  background: rgb(0 0 0 / 0.35);
+  font: 600 16px var(--font);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
 }
 
 .field {
@@ -153,4 +162,19 @@
   gap: 14px;
   padding: 6px 0 4px;
   animation: rise 0.3s var(--ease) both;
+}
+
+@media (height < 820px) {
+  .settings {
+    gap: 10px;
+  }
+
+  .big {
+    min-height: 38px;
+    font-size: 21px;
+  }
+
+  .label {
+    font-size: 12px;
+  }
 }

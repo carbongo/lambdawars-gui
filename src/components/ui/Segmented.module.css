@@ -47,3 +47,13 @@
   letter-spacing: var(--tracking);
   text-transform: uppercase;
 }
+
+@media (height < 820px) {
+  .option {
+    height: 30px;
+  }
+
+  .value {
+    font-size: 18px;
+  }
+}
