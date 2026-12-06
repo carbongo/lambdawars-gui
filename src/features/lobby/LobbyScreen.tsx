@@ -1,5 +1,5 @@
 import { ArrowLeft, Eye, LoaderCircle, UserPlus } from 'lucide-react'
-import { useReducer, useState } from 'react'
+import { useEffect, useReducer, useState } from 'react'
 import { KeyArt } from '../../components/layout/KeyArt'
 import { Button } from '../../components/ui/Button'
 import { mapById, maps, modeById } from '../../data/game'
@@ -20,7 +20,7 @@ function status(lobby: Lobby) {
   const notReady = people.filter(o => !o.ai && !o.ready && o.id !== lobby.host)
   const open = lobby.slots.length - people.length
   const min = modeById(lobby.mode).teams && !lobby.offline ? 2 : 1
-  if (lobby.starting) return { text: 'Starting the game…', canStart: false }
+  if (lobby.starting) return { text: 'Starting the game', canStart: false }
   if (people.length < min) return { text: 'Waiting for another player or an AI', canStart: false }
   if (notReady.length) return { text: `Waiting for ${names(notReady.map(o => (o.id === me.id ? 'you' : o.name)).sort((a, b) => Number(b === 'you') - Number(a === 'you')))} to get ready`, canStart: false }
   return { text: open && !lobby.offline ? `Everyone's ready · ${open} open` : "Everyone's ready", canStart: true }
@@ -29,11 +29,13 @@ function status(lobby: Lobby) {
 export function LobbyScreen({ arg, onLeave, onInvite }: LobbyScreenProps) {
   const [lobby, dispatch] = useReducer(reduce, arg, resolveLobby)
   const [hovered, setHovered] = useState<string | null>(null)
+  const countdown = useCountdown(lobby.starting)
   const isHost = lobby.host === me.id
   const seat = lobby.slots.find(s => s.occupant?.id === me.id)
   const map = mapById(lobby.map)
   const mode = modeById(lobby.mode)
   const { text, canStart } = status(lobby)
+  const loading = lobby.starting && countdown === 0
 
   return (
     <section className={styles.lobby}>
@@ -71,7 +73,19 @@ export function LobbyScreen({ arg, onLeave, onInvite }: LobbyScreenProps) {
         )}
       </div>
 
-      <MapStage lobby={lobby} dispatch={dispatch} hovered={hovered} onHover={setHovered} />
+      <MapStage lobby={lobby} dispatch={dispatch} hovered={hovered} onHover={setHovered}>
+        {lobby.starting && (
+          <div className={styles.countdown}>
+            {loading ? (
+              <span className={styles.loading}>Loading {map.name}…</span>
+            ) : (
+              <span key={countdown} className={styles.number}>
+                {countdown}
+              </span>
+            )}
+          </div>
+        )}
+      </MapStage>
 
       <aside className={styles.side}>
         <LobbySettings lobby={lobby} dispatch={dispatch} editable={isHost && !lobby.starting} />
@@ -87,7 +101,7 @@ export function LobbyScreen({ arg, onLeave, onInvite }: LobbyScreenProps) {
               {seat && <Button variant="quiet" icon={Eye} label="Watch" onClick={() => dispatch({ type: 'watch', me })} />}
             </div>
           )}
-          {lobby.starting ? (
+          {loading ? null : lobby.starting ? (
             <Button variant="outline" label="Cancel" onClick={() => dispatch({ type: 'start', starting: false })} />
           ) : isHost ? (
             <Button variant="cta" label="Start game" disabled={!canStart} onClick={() => dispatch({ type: 'start', starting: true })} />
@@ -104,4 +118,19 @@ export function LobbyScreen({ arg, onLeave, onInvite }: LobbyScreenProps) {
       </aside>
     </section>
   )
+}
+
+const COUNTDOWN = 5
+
+function useCountdown(running: boolean) {
+  const [left, setLeft] = useState(COUNTDOWN)
+  useEffect(() => {
+    if (!running) return
+    const id = setInterval(() => setLeft(n => Math.max(0, n - 1)), 1000)
+    return () => {
+      clearInterval(id)
+      setLeft(COUNTDOWN)
+    }
+  }, [running])
+  return left
 }

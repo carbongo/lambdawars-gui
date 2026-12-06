@@ -1,5 +1,5 @@
 import { Bot } from 'lucide-react'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { colourHex, mapById } from '../../data/game'
 import { me } from '../../data/lobbies'
 import { cx } from '../../lib/cx'
@@ -11,9 +11,10 @@ type MapStageProps = {
   dispatch: (a: Action) => void
   hovered: string | null
   onHover: (slot: string | null) => void
+  children?: ReactNode
 }
 
-export function MapStage({ lobby, dispatch, hovered, onHover }: MapStageProps) {
+export function MapStage({ lobby, dispatch, hovered, onHover, children }: MapStageProps) {
   const map = mapById(lobby.map)
   const slotAt = new Map(lobby.slots.map(s => [s.spot, s]))
 
@@ -51,6 +52,7 @@ export function MapStage({ lobby, dispatch, hovered, onHover }: MapStageProps) {
             </button>
           )
         })}
+        {children}
       </div>
     </div>
   )
