@@ -32,4 +32,4 @@ One screen for hosting, joining and practice (`host-<mode>`, `ai-<mode>`, `offli
 
 ## Browse games (`#/browse`)
 
-Search, mode filter, hide full; rows show map, mode, team setup and seat colours; the side pane shows the map with seats and Join.
+Search, mode filter, hide full; games with friends first. Rows show map, mode, team setup, friends in it and seat colours; the side pane shows the map with seats, players and Join.
