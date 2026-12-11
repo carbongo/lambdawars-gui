@@ -161,13 +161,3 @@
 }
 
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.combineSide .actions {
-  flex-direction: row-reverse;
-  flex-wrap: wrap;
-}

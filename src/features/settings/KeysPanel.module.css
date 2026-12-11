@@ -41,6 +41,7 @@
 .board {
   position: relative;
   flex: 1;
+  isolation: isolate;
 }
 
 .key {
@@ -92,6 +93,7 @@
 
 .mouse {
   position: relative;
+  isolation: isolate;
   display: grid;
   flex: none;
   grid-template: 'l u r' 1fr 'l d r' 1fr 'b b b' 2fr / 1fr 0.5fr 1fr;

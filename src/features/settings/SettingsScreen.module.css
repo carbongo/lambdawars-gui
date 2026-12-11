@@ -119,15 +119,6 @@
   font-size: 15px;
 }
 
-.tech {
-  justify-self: start;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: rgb(79 180 255 / 0.1);
-  color: #9fd3ff;
-  font: 500 13px ui-monospace, 'SF Mono', Menlo, monospace;
-}
-
 .chip {
   padding: 2px 8px;
   border-radius: 10px;

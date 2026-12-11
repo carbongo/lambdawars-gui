@@ -9,8 +9,9 @@ Structure follows Overwatch (shell, home, PLAY, factions); Civilization VI is th
 | Top nav, left | Home, Factions, Events, Workshop |
 | PLAY tab (centre of nav) | the one entry to every mode (`#/play`); dark with orange lettering elsewhere, lit orange while in PLAY |
 | Top nav, right | players now, friends (opens social drawer), profile, settings, exit game (asks first) |
-| Hint bar | Enter: chat; current track; Discord count (opens Discord tab); Esc: back |
-| Social drawer | Friends / Chat / Discord tabs; Esc or scrim closes |
+| Hint bar | Enter: chat; current track (click turns music off and on); Discord count (opens Discord tab); Esc: back |
+| Chat | lower-left box over any screen: channel-coloured lines, Tab switches Everyone / Friends, Enter sends, empty Enter or Esc closes |
+| Social drawer | Friends / Discord tabs; Esc or scrim closes |
 
 ## Home (`#/home`)
 
@@ -28,9 +29,9 @@ Category tabs: Multiplayer, Co-op, Versus AI, Campaign, Training. Each shows a g
 
 ## Factions (`#/factions`)
 
-Rebels and Combine split diagonally over the key art with a glowing seam; hovering a side widens it. Each side: tagline, name, pitch, three play-style traits, "Play as …" and "Learn more" (unit guide on that faction).
+Rebels and Combine split diagonally over the key art with a glowing seam; hovering a side widens it. Each side: tagline, name, pitch, three play-style traits, "Learn more" (unit guide on that faction).
 
-Mouse first; keyboard: Tab, Enter, Esc. `prefers-reduced-motion` respected.
+Mouse first; keyboard: arrows move focus to the nearest control in that direction (inside an open dialog or picker if there is one), Space or Enter selects, Esc goes back. `prefers-reduced-motion` respected.
 
 ## Game (`#/lobby/<kind>`)
 
@@ -74,4 +75,4 @@ Browse: Everything / Added / Yours, maps or missions, search, sort; the side pan
 
 ## Settings (`#/settings/<tab>`)
 
-Graphics, Sound, Voice, Mouse, Keyboard, Gameplay. Each tab shows the few options most players touch; "N more options" opens the rest (every option of the game, reworded), each tagged with its technical name (Anti-aliasing, V-Sync, …) and naming the technology in its choices (MSAA, anisotropic, deferred). Screen sizes cover 4:3 to 32:9; picking one sets the screen shape. Blood: lots, a little or none. Keyboard is a picture of the keys coloured by action group, for commanding and playing a unit; click a key, press the new one.
+Graphics, Sound, Voice, Mouse, Keyboard, Gameplay. Each tab shows the few options most players touch; "N more options" opens the rest (every option of the game) under its technical name (Anti-aliasing, V-Sync, Shader detail, …) with a plain hint, its choices naming the technology (MSAA, anisotropic, deferred). Screen sizes cover 4:3 to 32:9; picking one sets the screen shape. Blood: lots, a little or none. Keyboard is a picture of the keys coloured by action group, for commanding and playing a unit; click a key, press the new one.

@@ -64,7 +64,9 @@ export const chat: ChatMessage[] = [
   { id: 'c1', author: 'Odessa', text: 'anyone up for a 3v3 annihilation?', time: '21:02', faction: 'rebels' },
   { id: 'c2', author: 'OverwatchVoice', text: 'hosting now, Hilltop, no modifiers', time: '21:03', faction: 'combine' },
   { id: 'c3', author: 'Laszlo', text: 'gl hf', time: '21:03', faction: 'rebels' },
-  { id: 'c4', author: 'Breen', text: 'new players welcome, I can explain the basics', time: '21:05', faction: 'combine' },
+  { id: 'c4', author: 'Alyx', text: 'one more after this one?', time: '21:05', channel: 'friends' },
+  { id: 'c5', author: 'Breen', text: 'new players welcome, I can explain the basics', time: '21:05', faction: 'combine' },
+  { id: 'c6', author: 'Barney', text: 'wave 14, send help', time: '21:06', channel: 'friends' },
 ]
 
 export const discord: DiscordServer = {

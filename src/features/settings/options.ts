@@ -4,7 +4,7 @@ import type { Icon } from '../../components/ui/icon'
 export type Value = string | number | boolean
 type Choice = { value: Value; label: string }
 
-type Base = { id: string; label: string; hint?: string; tech?: string; more?: boolean; requires?: string; restart?: boolean }
+type Base = { id: string; label: string; hint?: string; more?: boolean; requires?: string; restart?: boolean }
 
 export type Row = Base &
   (
@@ -86,9 +86,8 @@ export const tabs: SettingsTab[] = [
       { id: 'gamma', label: 'Brightness', kind: 'brightness' },
       {
         id: 'aspect',
-        label: 'Screen shape',
+        label: 'Aspect ratio',
         hint: 'Follows the screen size you pick.',
-        tech: 'Aspect ratio',
         more: true,
         kind: 'select',
         options: [
@@ -101,9 +100,8 @@ export const tabs: SettingsTab[] = [
       },
       {
         id: 'antialias',
-        label: 'Smooth edges',
+        label: 'Anti-aliasing',
         hint: 'Removes jagged lines. MSAA samples each edge several times, CSAA adds cheaper samples on top. Costs the most on big screens.',
-        tech: 'Anti-aliasing',
         more: true,
         kind: 'select',
         options: [
@@ -116,18 +114,16 @@ export const tabs: SettingsTab[] = [
       },
       {
         id: 'filtering',
-        label: 'Texture sharpness',
+        label: 'Texture filtering',
         hint: 'Keeps the ground crisp at a distance.',
-        tech: 'Texture filtering',
         more: true,
         kind: 'select',
         options: ['Bilinear', 'Trilinear', 'Anisotropic 2×', 'Anisotropic 4×', 'Anisotropic 8×', 'Anisotropic 16×'].map((label, value) => ({ value, label })),
       },
       {
         id: 'vsync',
-        label: 'Stop screen tearing',
+        label: 'V-Sync',
         hint: 'Triple buffering keeps it smooth when the frame rate dips.',
-        tech: 'V-Sync',
         more: true,
         kind: 'choice',
         options: [
@@ -136,15 +132,14 @@ export const tabs: SettingsTab[] = [
           { value: 2, label: 'Triple buffered' },
         ],
       },
-      { id: 'shader', label: 'Surface detail', hint: 'Bumps, reflections and shine on surfaces.', tech: 'Shader detail', more: true, kind: 'select', options: [...levels, { value: 3, label: 'Very high' }] },
-      { id: 'effect', label: 'Effects detail', hint: 'Smoke, sparks, scorch marks and debris.', tech: 'Effect detail', more: true, kind: 'select', options: levels },
-      { id: 'model', label: 'Model detail', hint: 'How far away units keep their full detail.', tech: 'Model LOD', more: true, kind: 'select', options: levels },
-      { id: 'pagedpool', label: 'Memory use', hint: 'Higher keeps more of the world ready.', tech: 'Paged pool memory', more: true, kind: 'select', options: levels },
+      { id: 'shader', label: 'Shader detail', hint: 'Bumps, reflections and shine on surfaces.', more: true, kind: 'select', options: [...levels, { value: 3, label: 'Very high' }] },
+      { id: 'effect', label: 'Effect detail', hint: 'Smoke, sparks, scorch marks and debris.', more: true, kind: 'select', options: levels },
+      { id: 'model', label: 'Model LOD', hint: 'How far away units keep their full detail.', more: true, kind: 'select', options: levels },
+      { id: 'pagedpool', label: 'Paged pool memory', hint: 'Higher keeps more of the world ready.', more: true, kind: 'select', options: levels },
       {
         id: 'lighting',
-        label: 'Lighting',
+        label: 'Lighting: forward or deferred',
         hint: 'Detailed lets every flare, fire and muzzle flash light the scene.',
-        tech: 'Forward or deferred lighting',
         more: true,
         restart: true,
         kind: 'choice',
@@ -153,8 +148,8 @@ export const tabs: SettingsTab[] = [
           { value: 'detailed', label: 'Detailed (deferred)' },
         ],
       },
-      { id: 'filmgrain', label: 'Film grain', tech: 'Post-process noise', more: true, kind: 'slider', min: 0, max: 100, step: 5, format: percent },
-      { id: 'multicore', label: 'Use every processor core', tech: 'Multicore rendering', more: true, kind: 'toggle' },
+      { id: 'filmgrain', label: 'Film grain', hint: 'Noise laid over the picture.', more: true, kind: 'slider', min: 0, max: 100, step: 5, format: percent },
+      { id: 'multicore', label: 'Multicore rendering', hint: 'Uses every processor core.', more: true, kind: 'toggle' },
       { id: 'lockmouse', label: 'Keep the mouse in the window', hint: 'Handy with two screens.', more: true, kind: 'toggle' },
     ],
   },
@@ -188,7 +183,7 @@ export const tabs: SettingsTab[] = [
         ],
       },
       { id: 'ordersounds', label: 'Units answer your orders', more: true, kind: 'toggle' },
-      { id: 'soundquality', label: 'Sound quality', tech: 'Mixing quality and sample rate', more: true, kind: 'choice', options: levels },
+      { id: 'soundquality', label: 'Mixing quality', more: true, kind: 'choice', options: levels },
       {
         id: 'language',
         label: 'Language',
@@ -221,8 +216,7 @@ export const tabs: SettingsTab[] = [
       { id: 'voicetransmit', label: 'My volume', requires: 'voice', more: true, kind: 'slider', min: 0, max: 100, step: 10, format: percent },
       {
         id: 'voicethreshold',
-        label: 'Start talking at',
-        tech: 'Voice activation threshold',
+        label: 'Voice activation threshold',
         hint: 'How loud you need to be before others hear you.',
         requires: 'voice',
         more: true,
@@ -232,7 +226,7 @@ export const tabs: SettingsTab[] = [
         step: 100,
         format: v => (v < 700 ? 'Whisper' : v < 1400 ? 'Normal' : 'Loud'),
       },
-      { id: 'micboost', label: 'Boost a quiet microphone', tech: '+20 dB microphone boost', requires: 'voice', more: true, kind: 'toggle' },
+      { id: 'micboost', label: 'Microphone boost (+20 dB)', hint: 'For a quiet microphone.', requires: 'voice', more: true, kind: 'toggle' },
     ],
   },
   {
@@ -243,8 +237,8 @@ export const tabs: SettingsTab[] = [
     rows: [
       { id: 'sensitivity', label: 'Mouse speed', kind: 'slider', min: 1, max: 20, step: 0.5, format: v => v.toFixed(1) },
       { id: 'reversemouse', label: 'Invert up and down', kind: 'toggle' },
-      { id: 'mousefilter', label: 'Smooth mouse movement', hint: 'Averages the last two frames, which adds a little delay.', tech: 'Mouse filter', more: true, kind: 'toggle' },
-      { id: 'console', label: 'Developer console', hint: 'For typing commands. Opens with the ` key.', tech: 'Source developer console', more: true, kind: 'toggle' },
+      { id: 'mousefilter', label: 'Mouse filter', hint: 'Averages the last two frames, which adds a little delay.', more: true, kind: 'toggle' },
+      { id: 'console', label: 'Developer console', hint: 'For typing commands. Opens with the ` key.', more: true, kind: 'toggle' },
     ],
   },
   { id: 'keyboard', label: 'Keys', icon: Keyboard, blurb: 'Pick a key for every action.', rows: [] },
@@ -277,8 +271,8 @@ export const tabs: SettingsTab[] = [
       },
       {
         id: 'customcontent',
-        label: 'Players’ own sprays and sounds',
-        tech: 'Custom content downloads',
+        label: 'Custom content',
+        hint: 'Sprays and sounds other players made.',
         more: true,
         kind: 'choice',
         options: [
@@ -288,7 +282,7 @@ export const tabs: SettingsTab[] = [
         ],
       },
       { id: 'freelook', label: 'Free camera look', hint: 'Look around with the mouse in first person.', more: true, kind: 'toggle' },
-      { id: 'landiscovery', label: 'Show games on my home network', tech: 'LAN game discovery', more: true, kind: 'toggle' },
+      { id: 'landiscovery', label: 'LAN game discovery', hint: 'Shows games on your home network.', more: true, kind: 'toggle' },
     ],
   },
 ]
@@ -306,6 +300,7 @@ export const defaults: Record<string, Value> = {
   lockmouse: false,
   volume: 80,
   music: 60,
+  musicon: true,
   speakers: 2,
   captions: 'off',
   ordersounds: true,

@@ -35,7 +35,8 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Barlow (Fontsourc
 
 ## Energy
 
-- Unfocused window: `data-idle` on the root pauses every animation.
+- Unfocused window, or a minute without input: `data-idle` on the root pauses every animation (`useIdle`).
+- Screens other than Home load on demand (`lib/screen.tsx`) and are preloaded when the browser is idle.
 - Key art is graded (and blurred, at low resolution) once into a bitmap by `lib/gradeArt.ts`; no live CSS filters on full-screen layers.
 - No `backdrop-filter` on screen panels; no infinite animations of paint properties (shadows, filters); idle screens run no animations except Home's embers.
 - Parallax writes one element's transform, only on unblurred art.

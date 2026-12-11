@@ -41,7 +41,10 @@ export interface ChatMessage {
   time: string
   faction?: 'rebels' | 'combine'
   system?: boolean
+  channel?: ChatChannel
 }
+
+export type ChatChannel = 'everyone' | 'friends'
 
 export interface VoiceChannel {
   id: string

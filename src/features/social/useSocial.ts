@@ -5,10 +5,13 @@ export function useSocial(initialUnread: number) {
   const [tab, setTab] = useState<SocialTab | null>(null)
   const [unread, setUnread] = useState(initialUnread)
 
-  const show = (next: SocialTab) => {
-    if (next === 'chat') setUnread(0)
-    setTab(next)
+  const [chat, setChat] = useState(false)
+
+  const openChat = () => {
+    setUnread(0)
+    setTab(null)
+    setChat(true)
   }
 
-  return { tab, unread, show, close: () => setTab(null) }
+  return { tab, unread, chat, openChat, closeChat: () => setChat(false), show: (next: SocialTab) => (setChat(false), setTab(next)), close: () => setTab(null) }
 }

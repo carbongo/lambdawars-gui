@@ -314,3 +314,8 @@
     justify-content: flex-end;
   }
 }
+
+.swatchTrigger:focus-visible {
+  outline-offset: -2px;
+  outline-color: #fff;
+}

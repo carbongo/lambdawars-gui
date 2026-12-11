@@ -6,7 +6,7 @@ import { cx } from '../../lib/cx'
 import { factions, type Faction } from './factions'
 import styles from './FactionsScreen.module.css'
 
-export function FactionsScreen({ onPlay, onLearn }: { onPlay: () => void; onLearn: (faction: Faction['id']) => void }) {
+export function FactionsScreen({ onLearn }: { onLearn: (faction: Faction['id']) => void }) {
   const [focus, setFocus] = useState<Faction['id'] | null>(null)
 
   return (
@@ -30,10 +30,7 @@ export function FactionsScreen({ onPlay, onLearn }: { onPlay: () => void; onLear
                 </li>
               ))}
             </ul>
-            <div className={styles.actions}>
-              <Button variant="cta" className={styles.play} label={`Play as ${f.name}`} onClick={onPlay} />
-              <Button variant="outline" icon={BookOpen} label="Learn more" onClick={() => onLearn(f.id)} />
-            </div>
+            <Button variant="cta" className={styles.play} icon={BookOpen} label="Learn more" onClick={() => onLearn(f.id)} />
           </div>
         </div>
       ))}

@@ -1,1 +1,1 @@
-export type SocialTab = 'friends' | 'chat' | 'discord'
+export type SocialTab = 'friends' | 'discord'

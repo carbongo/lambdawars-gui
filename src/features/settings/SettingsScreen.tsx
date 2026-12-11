@@ -126,7 +126,6 @@ function SettingRow({ row, values, onChange }: RowProps) {
           {row.restart && <span className={styles.chip}>After restart</span>}
         </b>
         {row.hint && <small>{row.hint}</small>}
-        {row.tech && <code className={styles.tech}>{row.tech}</code>}
       </div>
       <div className={styles.control}>
         {row.kind === 'choice' && (

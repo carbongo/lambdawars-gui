@@ -12,8 +12,9 @@ export function useMusic(tracks: string[], playing: boolean) {
   const [playlist] = useState(() => shuffle(tracks))
   const [index, setIndex] = useState(0)
   const [started, setStarted] = useState(false)
-  const { music, volume } = useSettings().values as { music: number; volume: number }
-  const target = playing ? MAX * (music / 100) * (volume / 100) : 0
+  const { music, volume, musicon } = useSettings().values as { music: number; volume: number; musicon: boolean }
+  const on = playing && musicon
+  const target = on ? MAX * (music / 100) * (volume / 100) : 0
 
   useEffect(() => {
     const el = new Audio()
@@ -31,8 +32,8 @@ export function useMusic(tracks: string[], playing: boolean) {
 
   useEffect(() => {
     const el = audio.current
-    if (el && started && playing) el.play().catch(() => {})
-  }, [index, started, playing])
+    if (el && started && on) el.play().catch(() => {})
+  }, [index, started, on])
 
   useEffect(() => {
     if (started) return
