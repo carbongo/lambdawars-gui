@@ -36,7 +36,7 @@ export function hostLobby(kind: string): Lobby {
 
 export const openLobbies: Lobby[] = [
   lobby('l1', 'Chill 2v2, all welcome', 'p-Odessa', 'annihilation', [person('Odessa', 2, 'rebels'), undefined, person('Breen', 1, 'combine', false), undefined], 'hlw_city16', '2v2'),
-  lobby('l2', 'Comp 1v1 practice', 'p-Laszlo', 'annihilation', [person('Laszlo', 4, 'combine'), undefined], 'hlw_slums', 'FFA'),
+  { ...lobby('l2', 'Comp 1v1 practice', 'p-Laszlo', 'annihilation', [person('Laszlo', 4, 'combine'), undefined], 'hlw_slums', 'FFA'), removesYou: true },
   lobby('l3', 'Overrun endless, hard', 'p-Barney', 'overrun', [person('Barney', 5, 'rebels'), person('Alyx', 2, 'rebels'), undefined, undefined]),
   lobby('l4', '4v4 big battle', 'p-Magnusson', 'annihilation', [
     person('Magnusson', 3, 'combine'),
@@ -49,6 +49,7 @@ export const openLobbies: Lobby[] = [
     undefined,
   ]),
   lobby('l5', 'Destroy HQ rush', 'p-Cubbage', 'destroyhq', [person('Cubbage', 11, 'combine'), person('Leon', 1, 'rebels')], 'hlw_waste', '1v1'),
+  { ...lobby('l9', 'Trying the new patch', 'p-Rubenstein', 'annihilation', [person('Rubenstein', 3, 'combine'), undefined], 'hlw_synth', '1v1'), newer: true },
   lobby('l6', 'New players, I teach', 'p-Kleiner', 'annihilation', [person('Kleiner', 7, 'rebels'), undefined], 'hlw_quarry', '1v1'),
   lobby('l7', 'Sandbox fun', 'p-Grigori', 'sandbox', [person('Grigori', 5, 'rebels'), person('Rubenstein', 3, 'combine'), undefined, undefined, undefined, undefined, undefined, undefined], 'hlw_abandoned'),
   lobby('l8', 'FFA mayhem', 'p-Mossman', 'annihilation', [person('Mossman', 4, 'combine'), person('Eli', 2, 'rebels'), person('Gman', 1, 'combine'), undefined], 'hlw_metro', '1v1v1v1'),

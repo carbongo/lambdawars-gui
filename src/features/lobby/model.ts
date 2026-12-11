@@ -30,6 +30,10 @@ export interface Lobby {
   slots: Slot[]
   watching: { id: string; name: string; avatar?: string }[]
   starting: boolean
+  /** runs a newer version of the game than this player has */
+  newer?: boolean
+  /** the host removes whoever joins, to show how that reads */
+  removesYou?: boolean
 }
 
 export const teamCount = (setup: string) => (setup === 'FFA' ? 1 : setup.split('v').length)

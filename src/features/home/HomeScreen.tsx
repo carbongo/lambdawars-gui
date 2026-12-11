@@ -3,15 +3,14 @@ import { KeyArt } from '../../components/layout/KeyArt'
 import { ArtCard } from '../../components/ui/ArtCard'
 import { Button } from '../../components/ui/Button'
 import type { Spotlight } from '../../data/types'
-import type { Route } from '../../hooks/useHashRoute'
 import { cx } from '../../lib/cx'
 import styles from './HomeScreen.module.css'
 
 const INTERVAL = 9000
 
-type HomeScreenProps = { spotlights: Spotlight[]; onNavigate: (to: Route) => void }
+type HomeScreenProps = { spotlights: Spotlight[]; onOpen: (path: string) => void }
 
-export function HomeScreen({ spotlights, onNavigate }: HomeScreenProps) {
+export function HomeScreen({ spotlights, onOpen }: HomeScreenProps) {
   const [paused, setPaused] = useState(false)
   const [index, setIndex] = useState(0)
   const spot = spotlights[index]
@@ -26,7 +25,7 @@ export function HomeScreen({ spotlights, onNavigate }: HomeScreenProps) {
         <p className={styles.summary}>{spot.summary}</p>
         <div className={styles.actions}>
           {spot.actions.map(a => (
-            <Button key={a.label} variant={a.primary ? 'cta' : 'outline'} label={a.label} onClick={a.to && (() => onNavigate(a.to!))} />
+            <Button key={a.label} variant={a.primary ? 'cta' : 'outline'} label={a.label} onClick={() => onOpen(a.to)} />
           ))}
         </div>
       </div>

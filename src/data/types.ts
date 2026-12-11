@@ -22,7 +22,7 @@ export interface Spotlight {
   tile: string
   image: string
   thumb?: string
-  actions: { label: string; primary?: boolean; to?: 'play' | 'factions' }[]
+  actions: { label: string; primary?: boolean; to: string }[]
 }
 
 export interface Mode {

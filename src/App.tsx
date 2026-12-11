@@ -66,7 +66,7 @@ export function App() {
   ]
 
   const screens: Partial<Record<Route, ReactNode>> = {
-    home: <HomeScreen spotlights={spotlights} onNavigate={go} />,
+    home: <HomeScreen spotlights={spotlights} onOpen={path => (location.hash = `/${path}`)} />,
     play: <PlayScreen onOpen={to => (location.hash = `/${to}`)} />,
     lobby: <LobbyScreen key={arg} arg={arg} onLeave={back} onInvite={() => social.show('friends')} onStart={lobby => (startLobby(`lobby-${arg}`, lobby), go('loading', `lobby-${arg}`, { replace: true }))} />,
     browse: <BrowseScreen onJoin={id => go('lobby', `join-${id}`)} />,

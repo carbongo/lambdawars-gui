@@ -1,4 +1,4 @@
-import { Check, Download, Heart, Search, Users } from 'lucide-react'
+import { Check, Download, Heart, RefreshCw, Search, Users } from 'lucide-react'
 import { useMemo, useState, type CSSProperties } from 'react'
 import { KeyArt } from '../../components/layout/KeyArt'
 import { Avatar } from '../../components/ui/Avatar'
@@ -71,7 +71,7 @@ export function BrowseScreen({ onJoin }: { onJoin: (id: string) => void }) {
                 type="button"
                 className={cx(styles.row, l.id === selected?.id && styles.selected, full(l) && styles.full)}
                 onClick={() => setPicked(l.id)}
-                onDoubleClick={() => onJoin(l.id)}
+                onDoubleClick={() => !l.newer && onJoin(l.id)}
               >
                 <img className={styles.thumb} src={map.image} alt="" />
                 <span className={styles.main}>
@@ -89,7 +89,7 @@ export function BrowseScreen({ onJoin }: { onJoin: (id: string) => void }) {
                 )}
                 <Seats lobby={l} />
                 <span className={styles.count}>
-                  {full(l) ? 'Full' : `${fill(l)}/${l.slots.length}`}
+                  {l.newer ? 'Update' : full(l) ? 'Full' : `${fill(l)}/${l.slots.length}`}
                 </span>
               </button>
             </li>
@@ -123,6 +123,12 @@ export function BrowseScreen({ onJoin }: { onJoin: (id: string) => void }) {
               {mapById(selected.map).name} is made by {mapById(selected.map).author}. We’ll get it for you when you join.
             </p>
           )}
+          {selected.newer && (
+            <p className={styles.note}>
+              <RefreshCw size={16} aria-hidden />
+              This game runs a newer version of Lambda Wars. Restart Steam to update, then join.
+            </p>
+          )}
           <ul className={styles.people}>
             {occupants(selected).map(o => (
               <li key={o.id} style={{ '--colour': colourHex(o.colour) } as CSSProperties}>
@@ -134,8 +140,9 @@ export function BrowseScreen({ onJoin }: { onJoin: (id: string) => void }) {
           </ul>
           <Button
             variant="cta"
-            icon={full(selected) ? undefined : Users}
-            label={full(selected) ? 'Watch' : 'Join game'}
+            icon={full(selected) || selected.newer ? undefined : Users}
+            label={selected.newer ? 'Update needed' : full(selected) ? 'Watch' : 'Join game'}
+            disabled={selected.newer}
             onClick={() => (getMap(selected.map), onJoin(selected.id))}
           />
         </aside>

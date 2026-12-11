@@ -1,5 +1,7 @@
-import { Bot, Check, Crown, Eye, Plus, UserPlus, X } from 'lucide-react'
-import type { CSSProperties } from 'react'
+import { Bot, Check, Crown, Eye, Plus, UserMinus, UserPlus, X } from 'lucide-react'
+import { useState, type CSSProperties } from 'react'
+import { Button } from '../../components/ui/Button'
+import { Dialog } from '../../components/ui/Dialog'
 import { Avatar } from '../../components/ui/Avatar'
 import { FactionEmblem } from '../../components/ui/FactionEmblem'
 import { Picker, PickerOption } from '../../components/ui/Picker'
@@ -83,6 +85,7 @@ type RowProps = {
 function SlotRow({ lobby, slot, isHost, dispatch, active, onHover }: RowProps) {
   const o = slot.occupant
   const mine = o?.id === me.id
+  const [removing, setRemoving] = useState(false)
   const editable = !!o && !o.ready && (mine || (isHost && !!o.ai))
   const update = (patch: Partial<Occupant>) => dispatch({ type: 'update', slot: slot.id, patch })
   const taken = new Set(occupants(lobby).map(x => x.colour))
@@ -195,10 +198,31 @@ function SlotRow({ lobby, slot, isHost, dispatch, active, onHover }: RowProps) {
       )}
 
       {isHost && !mine && (
-        <button type="button" className={styles.remove} title={o.ai ? 'Remove AI' : `Remove ${o.name}`} onClick={() => dispatch({ type: 'remove', slot: slot.id })}>
+        <button
+          type="button"
+          className={styles.remove}
+          title={o.ai ? 'Remove AI' : `Remove ${o.name}`}
+          onClick={() => (o.ai ? dispatch({ type: 'remove', slot: slot.id }) : setRemoving(true))}
+        >
           <X size={18} aria-hidden />
         </button>
       )}
+
+      <Dialog
+        open={removing}
+        icon={UserMinus}
+        tone="danger"
+        title={`Remove ${o.name}?`}
+        onClose={() => setRemoving(false)}
+        actions={
+          <>
+            <Button variant="outline" label="Keep" onClick={() => setRemoving(false)} />
+            <Button variant="cta" label="Remove" onClick={() => (setRemoving(false), dispatch({ type: 'remove', slot: slot.id }))} />
+          </>
+        }
+      >
+        {o.name} leaves this game and can’t join it again.
+      </Dialog>
     </div>
   )
 }

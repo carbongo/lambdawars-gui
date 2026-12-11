@@ -1,5 +1,6 @@
 import avatar from '../assets/steam-avatar.jpg'
 import * as art from './art'
+import { events } from '../features/events/events'
 import type { ChatMessage, DiscordServer, LiveStats, Person, Spotlight } from './types'
 
 export const player = { name: 'Gordon', avatar }
@@ -18,21 +19,24 @@ export const spotlights: Spotlight[] = [
   },
   {
     id: 'continue',
-    tag: 'Continue',
+    tag: 'Jump back in',
     title: 'Radio Tower',
-    summary: 'Campaign · 2 of 3 objectives done.',
-    tile: 'Continue campaign',
+    summary: 'Campaign on Normal · 2 of 3 goals done.',
+    tile: 'Jump back in',
     image: art.missionRadioTower,
-    actions: [{ label: 'Continue', primary: true }],
+    actions: [
+      { label: 'Continue', primary: true, to: 'mission/sp_radio_tower' },
+      { label: 'Host Village 2v2 again', to: 'lobby/host-annihilation@hlw_village' },
+    ],
   },
   {
-    id: 'league',
-    tag: 'Event',
-    title: 'Lambda League',
-    summary: 'Sign-ups open for the community 2v2 tournament.',
-    tile: 'Lambda League',
-    image: art.battleSquare,
-    actions: [{ label: 'Sign up', primary: true }],
+    id: 'news',
+    tag: 'Latest news',
+    title: events[0].title,
+    summary: events[0].summary,
+    tile: 'Latest news',
+    image: events[0].image ?? art.battleSquare,
+    actions: [{ label: 'Read more', primary: true, to: `events/${events[0].id}` }],
   },
   {
     id: 'overrun',

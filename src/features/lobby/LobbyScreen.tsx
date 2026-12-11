@@ -1,4 +1,5 @@
-import { ArrowLeft, Eye, LoaderCircle, UserPlus } from 'lucide-react'
+import { ArrowLeft, Eye, LoaderCircle, UserMinus, UserPlus } from 'lucide-react'
+import { Dialog } from '../../components/ui/Dialog'
 import { useEffect, useEffectEvent, useReducer, useState } from 'react'
 import { KeyArt } from '../../components/layout/KeyArt'
 import { Button } from '../../components/ui/Button'
@@ -37,6 +38,14 @@ export function LobbyScreen({ arg, onLeave, onInvite, onStart }: LobbyScreenProp
   const { text, canStart } = status(lobby)
   const loading = lobby.starting && countdown === 0
   const start = useEffectEvent(() => onStart(lobby))
+  const [removed, setRemoved] = useState(false)
+  const seated = lobby.slots.some(s => s.occupant?.id === me.id)
+
+  useEffect(() => {
+    if (!lobby.removesYou || !seated) return
+    const id = setTimeout(() => setRemoved(true), 12000)
+    return () => clearTimeout(id)
+  }, [lobby.removesYou, seated])
 
   useEffect(() => {
     if (!loading) return
@@ -123,6 +132,15 @@ export function LobbyScreen({ arg, onLeave, onInvite, onStart }: LobbyScreenProp
           )}
         </div>
       </aside>
+      <Dialog
+        open={removed}
+        icon={UserMinus}
+        title="The host removed you"
+        onClose={onLeave}
+        actions={<Button variant="cta" label="Find another game" onClick={onLeave} />}
+      >
+        You’re no longer in {lobby.name}. Plenty of other games are waiting.
+      </Dialog>
     </section>
   )
 }

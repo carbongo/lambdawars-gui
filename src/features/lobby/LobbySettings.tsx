@@ -15,8 +15,8 @@ type Props = { lobby: Lobby; dispatch: (a: Action) => void; editable: boolean }
 export function LobbySettings({ lobby, dispatch, editable }: Props) {
   const [more, setMore] = useState(false)
   useWorkshop()
-  const community = communityMaps.filter(m => mode.maps(m) && isAdded(m.id))
   const mode = modeById(lobby.mode)
+  const community = communityMaps.filter(m => mode.maps(m) && isAdded(m.id))
   const map = mapById(lobby.map)
   const essential = mode.rules.filter(r => !r.more)
   const extra = mode.rules.filter(r => r.more)
