@@ -24,10 +24,19 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Barlow (Fontsourc
 
 | | |
 |---|---|
-| `node scripts/shots.mjs [--sizes 4x3,16x9,16x10] [--frames N] [--eval js] route…` | headless screenshots (Chrome) of the dev server into `.shots/` |
+| `node scripts/shots.mjs [--sizes 4x3,16x9,16x10,21x9,32x9] [--frames N] [--eval js] route…` | headless screenshots (Chrome) of the dev server into `.shots/` |
+| `node scripts/perf.mjs [--url] route…` | whole-browser CPU per route, idle and with the pointer moving |
 | `node scripts/steam-events.mjs` | snapshots the game's Steam announcements into `events.json` (the store endpoint blocks browsers) |
 | `python3 scripts/units.py <folder with pak01_dir.vpk>` | builds `units.ts` and portraits from the game files (needs `vpk`, `srctools`, `Pillow`) |
 
 - Layout is designed at 1920×1080; `useUiScale` zooms up on larger screens, smaller screens reflow.
 - Screen changes use View Transitions; nav and hint bar keep their own transition names.
-- Music and UI sounds start on the first input (autoplay policy); volumes come from settings.
+- Music and UI sounds start on the first input (autoplay policy); volumes come from settings. Music fades out during loading and play, and whenever the window is hidden or unfocused (`usePageActive`).
+
+## Energy
+
+- Unfocused window: `data-idle` on the root pauses every animation.
+- Key art is graded (and blurred, at low resolution) once into a bitmap by `lib/gradeArt.ts`; no live CSS filters on full-screen layers.
+- No `backdrop-filter` on screen panels; no infinite animations of paint properties (shadows, filters); idle screens run no animations except Home's embers.
+- Parallax writes one element's transform, only on unblurred art.
+- Screen view transitions run only between routes, not on arg changes.

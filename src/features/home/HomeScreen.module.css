@@ -12,7 +12,6 @@
   gap: clamp(12px, 1.9vh, 20px);
   max-width: 900px;
   padding-block: 24px;
-  transform: translate(calc(var(--px) * 8px), calc(var(--py) * 5px));
   transition: transform 1.2s var(--ease);
 }
 
@@ -62,7 +61,8 @@
 }
 
 .copy > .title {
-  animation: rise 0.7s 0.06s var(--ease) both, flicker 4s ease-in-out infinite;
+  text-shadow: 0 0 28px rgb(255 100 30 / 0.5);
+  animation: rise 0.7s 0.06s var(--ease) both;
 }
 
 .summary {

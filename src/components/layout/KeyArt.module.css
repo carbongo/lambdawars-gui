@@ -9,7 +9,6 @@
 .layer {
   position: absolute;
   inset: -40px;
-  transform: translate(calc(var(--px) * -24px), calc(var(--py) * -16px));
   transition: transform 1.2s var(--ease);
 }
 
@@ -17,14 +16,21 @@
   position: absolute;
   inset: 0;
   background: center / cover no-repeat;
-  filter: var(--art-filter);
   opacity: 0;
   transition: opacity 2.4s ease;
 }
 
 .active {
   opacity: 1;
-  animation: drift 20s linear both;
+  animation:
+    show 2.4s ease both,
+    drift 20s linear both;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes drift {
@@ -44,9 +50,11 @@
 
 
 .blurred .slide {
-  filter: var(--art-filter) blur(18px);
-  animation: none;
-  transform: scale(1.1);
+  transform: scale(1.04);
+}
+
+.blurred .active {
+  animation: show 2.4s ease both;
 }
 
 .blurred .grade {

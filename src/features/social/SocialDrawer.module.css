@@ -53,6 +53,3 @@
   animation: rise 0.4s var(--ease) both;
 }
 
-.drawer.drawer {
-  backdrop-filter: blur(24px) saturate(1.2);
-}

@@ -135,7 +135,7 @@
   flex-direction: row-reverse;
 }
 
-.combineSide :global(button) {
+.combineSide .play {
   background: linear-gradient(180deg, #3aa4ff, #1662d8);
 }
 
@@ -143,7 +143,7 @@
   position: absolute;
   inset: 0;
   filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 28px #ffb070);
-  animation: seam 2.4s ease-in-out infinite;
+  will-change: filter;
   pointer-events: none;
 }
 
@@ -160,11 +160,14 @@
   background: linear-gradient(#fff, #ffd2b0 50%, #cfe9ff);
 }
 
-@keyframes seam {
-  50% {
-    opacity: 0.6;
-  }
-  52% {
-    opacity: 1;
-  }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.combineSide .actions {
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
 }

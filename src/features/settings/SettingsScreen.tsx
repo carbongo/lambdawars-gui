@@ -31,6 +31,7 @@ export function SettingsScreen({ initialTab }: { initialTab?: string }) {
 
   const set = (row: Row, value: Value) => {
     if (row.id === 'quality') return settings.set({ quality: value, ...qualityPresets[value as number] })
+    if (row.id === 'resolution') return settings.set({ resolution: value, aspect: shapeOf(String(value)) })
     settings.set({ [row.id]: value })
     if (row.restart) toast('Saved', { text: `${row.label} changes after you restart the game.` })
   }
@@ -103,6 +104,12 @@ export function SettingsScreen({ initialTab }: { initialTab?: string }) {
   )
 }
 
+const shapes = [4 / 3, 16 / 9, 16 / 10, 21 / 9, 32 / 9]
+const shapeOf = (resolution: string) => {
+  const [w, h] = resolution.split(' × ').map(Number)
+  return shapes.reduce((best, r, i) => (Math.abs(r - w / h) < Math.abs(shapes[best] - w / h) ? i : best), 0)
+}
+
 type RowProps = { row: Row; values: Record<string, Value>; onChange: (row: Row, value: Value) => void }
 
 function SettingRow({ row, values, onChange }: RowProps) {
@@ -119,6 +126,7 @@ function SettingRow({ row, values, onChange }: RowProps) {
           {row.restart && <span className={styles.chip}>After restart</span>}
         </b>
         {row.hint && <small>{row.hint}</small>}
+        {row.tech && <code className={styles.tech}>{row.tech}</code>}
       </div>
       <div className={styles.control}>
         {row.kind === 'choice' && (

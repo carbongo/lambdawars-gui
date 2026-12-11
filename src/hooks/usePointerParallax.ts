@@ -1,20 +1,22 @@
-import { useEffect } from 'react'
+import { useEffect, type RefObject } from 'react'
 
-export function usePointerParallax() {
+export function usePointerParallax(ref: RefObject<HTMLElement | null>, enabled: boolean, x = 24, y = 16) {
   useEffect(() => {
-    const root = document.documentElement.style
+    const el = ref.current
+    if (!el || !enabled) return
     let frame = 0
     const onMove = (e: PointerEvent) => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
-        root.setProperty('--px', ((e.clientX / innerWidth) * 2 - 1).toFixed(3))
-        root.setProperty('--py', ((e.clientY / innerHeight) * 2 - 1).toFixed(3))
+        const px = (e.clientX / innerWidth) * 2 - 1
+        const py = (e.clientY / innerHeight) * 2 - 1
+        el.style.transform = `translate(${(-px * x).toFixed(1)}px, ${(-py * y).toFixed(1)}px)`
       })
     }
-    addEventListener('pointermove', onMove)
+    addEventListener('pointermove', onMove, { passive: true })
     return () => {
       cancelAnimationFrame(frame)
       removeEventListener('pointermove', onMove)
     }
-  }, [])
+  }, [ref, enabled, x, y])
 }

@@ -7,13 +7,13 @@ const shuffle = <T,>(items: T[]) => [...items].sort(() => Math.random() - 0.5)
 const title = (src: string) =>
   src.split('/').pop()!.replace('.ogg', '').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
 
-export function useMusic(tracks: string[]) {
+export function useMusic(tracks: string[], playing: boolean) {
   const audio = useRef<HTMLAudioElement>(null)
   const [playlist] = useState(() => shuffle(tracks))
   const [index, setIndex] = useState(0)
   const [started, setStarted] = useState(false)
   const { music, volume } = useSettings().values as { music: number; volume: number }
-  const target = MAX * (music / 100) * (volume / 100)
+  const target = playing ? MAX * (music / 100) * (volume / 100) : 0
 
   useEffect(() => {
     const el = new Audio()
@@ -27,8 +27,12 @@ export function useMusic(tracks: string[]) {
     if (!el || !started) return
     el.src = playlist[index]
     el.onended = () => setIndex(i => (i + 1) % playlist.length)
-    el.play().catch(() => {})
   }, [index, started, playlist])
+
+  useEffect(() => {
+    const el = audio.current
+    if (el && started && playing) el.play().catch(() => {})
+  }, [index, started, playing])
 
   useEffect(() => {
     if (started) return
@@ -47,8 +51,10 @@ export function useMusic(tracks: string[]) {
     const id = setInterval(() => {
       const step = Math.sign(target - el.volume) * Math.min(0.01, Math.abs(target - el.volume))
       el.volume = Math.max(0, Math.min(1, el.volume + step))
-      if (Math.abs(target - el.volume) < 0.001) clearInterval(id)
-    }, 60)
+      if (Math.abs(target - el.volume) > 0.001) return
+      clearInterval(id)
+      if (target === 0) el.pause()
+    }, 30)
     return () => clearInterval(id)
   }, [started, target])
 

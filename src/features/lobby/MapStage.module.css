@@ -57,10 +57,14 @@
   animation: pop 0.4s var(--ease) both;
 }
 
-.mine {
-  animation:
-    pop 0.4s var(--ease) both,
-    beacon 2s ease-out infinite;
+.mine::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--colour) 70%, transparent);
+  animation: beacon 2s 0.4s ease-out 3 both;
+  pointer-events: none;
 }
 
 .active {
@@ -104,14 +108,8 @@
 }
 
 @keyframes beacon {
-  0% {
-    box-shadow:
-      0 0 0 3px rgb(0 0 0 / 0.45),
-      0 0 0 0 color-mix(in srgb, var(--colour) 70%, transparent);
-  }
-  100% {
-    box-shadow:
-      0 0 0 3px rgb(0 0 0 / 0.45),
-      0 0 0 18px transparent;
+  to {
+    transform: scale(1.9);
+    opacity: 0;
   }
 }

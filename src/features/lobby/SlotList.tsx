@@ -86,7 +86,7 @@ function SlotRow({ lobby, slot, isHost, dispatch, active, onHover }: RowProps) {
   const o = slot.occupant
   const mine = o?.id === me.id
   const [removing, setRemoving] = useState(false)
-  const editable = !!o && !o.ready && (mine || (isHost && !!o.ai))
+  const editable = !!o && (isHost && !!o.ai ? true : mine && !o.ready)
   const update = (patch: Partial<Occupant>) => dispatch({ type: 'update', slot: slot.id, patch })
   const taken = new Set(occupants(lobby).map(x => x.colour))
   const seated = occupants(lobby).some(x => x.id === me.id)

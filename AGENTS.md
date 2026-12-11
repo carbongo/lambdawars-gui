@@ -10,13 +10,15 @@ React rework of the Lambda Wars main menu: a modern, friendlier look and feel, l
 | `npm run build` | typecheck + production build |
 | `npm run lint` | oxlint |
 | `node scripts/logo.mjs` | regenerate the logo shapes |
-| `node scripts/shots.mjs route…` | headless screenshots at 4:3, 16:9, 16:10 (dev server running) |
+| `node scripts/shots.mjs route…` | headless screenshots at 4:3, 16:9, 16:10, 21:9, 32:9 (dev server running) |
+| `node scripts/perf.mjs route…` | CPU use per screen |
 
 ## Constraints
 
 - Players never see technical terms (online/offline, lobby, server); PLAY leads to modes.
 - Art comes from the game's own files (`src/assets`).
 - Components small and reusable; no comments unless the code can't say it.
+- Runs inside the game: keep it cheap (see Energy in architecture).
 
 ## Docs
 

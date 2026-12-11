@@ -75,7 +75,6 @@
   border-radius: var(--panel-radius);
   background: var(--panel-bg);
   box-shadow: var(--panel-shadow);
-  backdrop-filter: blur(var(--panel-blur)) saturate(1.2);
 }
 
 .content {
@@ -118,6 +117,15 @@
 .label small {
   color: var(--fg-faint);
   font-size: 15px;
+}
+
+.tech {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgb(79 180 255 / 0.1);
+  color: #9fd3ff;
+  font: 500 13px ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
 .chip {

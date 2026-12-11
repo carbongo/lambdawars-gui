@@ -121,11 +121,10 @@
   padding: 8px;
   border: 2px solid transparent;
   border-radius: var(--card-radius);
-  background: rgb(20 8 4 / 0.6);
+  background: rgb(20 8 4 / 0.82);
   color: var(--fg);
   text-align: left;
   cursor: pointer;
-  backdrop-filter: blur(10px);
   transition:
     border-color var(--dur) var(--ease),
     transform var(--dur) var(--ease);

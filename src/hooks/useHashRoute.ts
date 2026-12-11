@@ -44,11 +44,14 @@ export function useHashRoute() {
   const [where, setWhere] = useState(read)
 
   useEffect(() => {
+    let shown = read().route
     const onChange = () => {
       if (visited.at(-2) === location.hash) visited.pop()
       else visited.push(location.hash)
       const next = read()
-      if (!document.startViewTransition) return setWhere(next)
+      const sameScreen = next.route === shown
+      shown = next.route
+      if (sameScreen || !document.startViewTransition) return setWhere(next)
       document.startViewTransition(() => flushSync(() => setWhere(next)))
     }
     addEventListener('hashchange', onChange)

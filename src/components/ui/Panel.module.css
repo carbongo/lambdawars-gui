@@ -5,7 +5,6 @@
   border: var(--panel-border);
   border-radius: var(--panel-radius);
   box-shadow: var(--panel-shadow);
-  backdrop-filter: blur(var(--panel-blur)) saturate(1.2);
 }
 
 .interactive {

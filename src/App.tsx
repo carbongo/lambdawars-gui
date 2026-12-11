@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Music, Power } from 'lucide-react'
 import { Button } from './components/ui/Button'
 import { Dialog } from './components/ui/Dialog'
@@ -23,6 +23,7 @@ import { WorkshopScreen } from './features/workshop/WorkshopScreen'
 import { PublishScreen } from './features/workshop/PublishScreen'
 import { MissionScreen } from './features/campaign/MissionScreen'
 import { UnitGuideScreen } from './features/units/UnitGuideScreen'
+import { units } from './data/units'
 import { PlayScreen } from './features/play/PlayScreen'
 import { SettingsScreen } from './features/settings/SettingsScreen'
 import { SocialPanel } from './features/social/SocialPanel'
@@ -31,6 +32,7 @@ import { startLobby } from './data/session'
 import { useHashRoute, type Route } from './hooks/useHashRoute'
 import { useHotkeys } from './hooks/useHotkeys'
 import { useMusic } from './hooks/useMusic'
+import { usePageActive } from './hooks/usePageActive'
 import { useUiScale } from './hooks/useUiScale'
 import { useUiSounds } from './hooks/useUiSounds'
 import { cx } from './lib/cx'
@@ -40,11 +42,13 @@ export function App() {
   const [{ route, arg }, go, back] = useHashRoute()
   const social = useSocial(3)
   const [quitting, setQuitting] = useState(false)
-  const track = useMusic(tracks)
   useUiScale()
   useUiSounds()
   const friendsOnline = friends.filter(f => f.presence !== 'offline').length
   const immersive = route === 'loading' || route === 'game'
+  const active = usePageActive()
+  const track = useMusic(tracks, active && !immersive)
+  useEffect(() => void document.documentElement.toggleAttribute('data-idle', !active), [active])
   const launch = (start: string) => go('loading', start)
 
   useHotkeys({
@@ -70,7 +74,7 @@ export function App() {
     play: <PlayScreen onOpen={to => (location.hash = `/${to}`)} />,
     lobby: <LobbyScreen key={arg} arg={arg} onLeave={back} onInvite={() => social.show('friends')} onStart={lobby => (startLobby(`lobby-${arg}`, lobby), go('loading', `lobby-${arg}`, { replace: true }))} />,
     browse: <BrowseScreen onJoin={id => go('lobby', `join-${id}`)} />,
-    factions: <FactionsScreen onPlay={() => go('play')} />,
+    factions: <FactionsScreen onPlay={() => go('play')} onLearn={faction => go('units', units.find(u => u.faction === faction)!.id)} />,
     settings: <SettingsScreen key={arg} initialTab={arg} />,
     saves: <SavesScreen onLoad={launch} />,
     mission: <MissionScreen arg={arg} onPick={id => go('mission', id, { replace: true })} onStart={id => launch(`mission-${id}`)} onMore={() => go('workshop', 'missions')} />,

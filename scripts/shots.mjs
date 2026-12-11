@@ -1,5 +1,5 @@
-// Headless screenshots of routes at 4:3, 16:9 and 16:10.
-// node scripts/shots.mjs [--url http://localhost:5173] [--out .shots] [--sizes 4x3,16x9,16x10] [--frames 8 --every 120] [--eval "js" --after 700] [--wait 900] route...
+// Headless screenshots of routes at 4:3, 16:9, 16:10, 21:9 and 32:9.
+// node scripts/shots.mjs [--url http://localhost:5173] [--out .shots] [--sizes 4x3,16x9,16x10,21x9,32x9] [--frames 8 --every 120] [--eval "js" --after 700] [--wait 900] route...
 import { chromium } from 'playwright-core'
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, rmSync } from 'node:fs'
@@ -23,6 +23,8 @@ const sizes = [
   { name: '4x3', width: 1024, height: 768 },
   { name: '16x9', width: 1920, height: 1080 },
   { name: '16x10', width: 1440, height: 900 },
+  { name: '21x9', width: 2560, height: 1080 },
+  { name: '32x9', width: 3840, height: 1080 },
 ].filter(s => !only || only.split(',').includes(s.name))
 
 mkdirSync(out, { recursive: true })

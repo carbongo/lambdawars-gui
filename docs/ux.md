@@ -28,13 +28,13 @@ Category tabs: Multiplayer, Co-op, Versus AI, Campaign, Training. Each shows a g
 
 ## Factions (`#/factions`)
 
-Rebels and Combine split diagonally over the key art with a glowing seam; hovering a side widens it. Each side: tagline, name, pitch, three play-style traits, "Play as …".
+Rebels and Combine split diagonally over the key art with a glowing seam; hovering a side widens it. Each side: tagline, name, pitch, three play-style traits, "Play as …" and "Learn more" (unit guide on that faction).
 
 Mouse first; keyboard: Tab, Enter, Esc. `prefers-reduced-motion` respected.
 
 ## Game (`#/lobby/<kind>`)
 
-One screen for hosting, joining and practice (`host-<mode>`, `ai-<mode>`, `offline-<mode>`, `join-<id>`, `quick`, `friends`). Players by team on the left (colour, faction, ready; host adds AI or removes players), chat below; the map overview with start spots in the middle; mode, map, teams, essential rules, who can join and "More rules" on the right; Start game (host) or Ready; starting counts down 5 seconds over the map (cancellable), then shows loading. Removing a player asks first; a removed player gets a dialog pointing to other games.
+One screen for hosting, joining and practice (`host-<mode>`, `ai-<mode>`, `offline-<mode>`, `join-<id>`, `quick`, `friends`). Players by team on the left (colour, faction, ready; host adds AI, sets its difficulty and faction, or removes players), chat below; the map overview with start spots in the middle; mode, map, teams, essential rules, who can join and "More rules" on the right; Start game (host) or Ready; starting counts down 5 seconds over the map (cancellable), then shows loading. Removing a player asks first; a removed player gets a dialog pointing to other games.
 
 ## Browse games (`#/browse`)
 
@@ -74,4 +74,4 @@ Browse: Everything / Added / Yours, maps or missions, search, sort; the side pan
 
 ## Settings (`#/settings/<tab>`)
 
-Graphics, Sound, Voice, Mouse, Keyboard, Gameplay. Each tab shows the few options most players touch; "N more options" opens the rest (every option of the game, reworded). Keyboard is a picture of the keys coloured by action group, for commanding and playing a unit; click a key, press the new one.
+Graphics, Sound, Voice, Mouse, Keyboard, Gameplay. Each tab shows the few options most players touch; "N more options" opens the rest (every option of the game, reworded), each tagged with its technical name (Anti-aliasing, V-Sync, …) and naming the technology in its choices (MSAA, anisotropic, deferred). Screen sizes cover 4:3 to 32:9; picking one sets the screen shape. Blood: lots, a little or none. Keyboard is a picture of the keys coloured by action group, for commanding and playing a unit; click a key, press the new one.
