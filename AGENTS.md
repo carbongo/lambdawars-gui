@@ -10,6 +10,7 @@ React rework of the Lambda Wars main menu: a modern, friendlier look and feel, l
 | `npm run build` | typecheck + production build |
 | `npm run lint` | oxlint |
 | `node scripts/logo.mjs` | regenerate the logo shapes |
+| `node scripts/shots.mjs route…` | headless screenshots at 4:3, 16:9, 16:10 (dev server running) |
 
 ## Constraints
 
@@ -19,5 +20,5 @@ React rework of the Lambda Wars main menu: a modern, friendlier look and feel, l
 
 ## Docs
 
-- [docs/architecture.md](docs/architecture.md): folders, theming, data
-- [docs/ux.md](docs/ux.md): screen intent and decisions
+- [docs/architecture.md](docs/architecture.md): folders, data, routing, stores, scripts
+- [docs/ux.md](docs/ux.md): every screen's intent and content

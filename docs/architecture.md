@@ -4,18 +4,30 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Barlow (Fontsourc
 
 | Path | Holds |
 |---|---|
-| `src/components/ui` | generic pieces: Logo (flat-shaded SVG from `scripts/logo.mjs`, which builds `logoShapes.ts` from the traced outline), ArtCard (tile / tab / card), Panel, Button, KeyHint, Avatar, PersonRow, Tabs, SectionLabel, LiveDot |
-| `src/components/layout` | TopNav, HintBar, KeyArt (crossfading parallax backdrop), Fx (embers, heat flash on art change) |
-| `src/features/<area>` | screens and their parts: `home`, `play`, `factions`, `social` |
-| `src/data/game.ts`, `lobbies.ts` | modes, rules, factions, colours, maps (overviews and start spots from the game files); mock open games |
-| `src/data` | `types.ts`, `mock.ts`, `art.ts`, `music.ts`: the seam where the game bridge replaces mocks |
-| `src/hooks` | useHashRoute (View Transitions), useMusic, useUiSounds, useUiScale, usePointerParallax, useHotkeys |
-| `src/styles/tokens.css` | all design tokens (Ember look) and shared keyframes |
-| `public/music` | the game's menu playlist (`sound/music` in `pak01_dir.vpk`), Opus 112k |
-| `public/sfx` | hover and click, trimmed from the game's `sound/ui/menu_focus` and `buttonclick` |
+| `src/components/ui` | generic pieces: Logo (shapes from `scripts/logo.mjs`), ArtCard, Panel, Button, Dialog, Picker (popover), Segmented, Toggle, Slider, Toasts (`toast()` in `toast.ts`), Avatar, PersonRow, Tabs, KeyHint |
+| `src/components/layout` | TopNav, HintBar, KeyArt (crossfading parallax backdrop), Fx (embers, heat flash) |
+| `src/features/<area>` | one folder per screen: home, play, factions, social, lobby, browse, campaign (missions), units, saves, match (loading, game with pause menu), results, profile, events, workshop (browse, publish), settings |
+| `src/data` | mocks and the seam the game bridge replaces: `game.ts` (modes, rules, factions, maps with start spots, community maps), `lobbies.ts`, `missions.ts`, `units.ts`, `tips.ts`, `matches.ts`, `saves.ts`, `session.ts` (what is being loaded or played), `workshop.ts`, `events.json`, `art.ts`, `music.ts` |
+| `src/hooks` | useHashRoute, useMusic, useUiSounds, useUiScale, usePointerParallax, useHotkeys |
+| `src/styles/tokens.css` | design tokens (Ember look) and shared keyframes |
+| `public/music`, `public/sfx` | the game's menu playlist and menu sounds |
 
-- Layout is designed at 1920×1080; `useUiScale` zooms the root up on larger screens, smaller screens reflow.
-- Screen changes use `document.startViewTransition`; nav and hint bar keep their own transition names so only content fades.
-- Music and UI sounds start on the first click or key press (autoplay policy); volume lives in Settings.
-- UI sounds are delegated: hovering or clicking any button or link plays them.
-- The home spotlight advances when its progress-bar animation ends; hover pauses it.
+## Routing
+
+`#/<route>/<arg>`; the arg is the rest of the path (`lobby/host-annihilation@hlw_village`). Back follows app history, else the route's parent (lobby, browse, mission, units, saves → play; publish → workshop; results → profile). Loading and game hide the nav and hint bar.
+
+## Stores
+
+`useSyncExternalStore` modules: settings (`localStorage` `lw-settings`), toasts, workshop (added items, uploads).
+
+## Scripts
+
+| | |
+|---|---|
+| `node scripts/shots.mjs [--sizes 4x3,16x9,16x10] [--frames N] [--eval js] route…` | headless screenshots (Chrome) of the dev server into `.shots/` |
+| `node scripts/steam-events.mjs` | snapshots the game's Steam announcements into `events.json` (the store endpoint blocks browsers) |
+| `python3 scripts/units.py <folder with pak01_dir.vpk>` | builds `units.ts` and portraits from the game files (needs `vpk`, `srctools`, `Pillow`) |
+
+- Layout is designed at 1920×1080; `useUiScale` zooms up on larger screens, smaller screens reflow.
+- Screen changes use View Transitions; nav and hint bar keep their own transition names.
+- Music and UI sounds start on the first input (autoplay policy); volumes come from settings.

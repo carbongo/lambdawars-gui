@@ -44,7 +44,7 @@ export function PublishScreen({ arg, onDone }: PublishScreenProps) {
   const local = localMaps.find(m => m.file === file)
   const base = existing?.map ?? (local && makeMap(local.file, title || pretty(local.file), local.map.image, local.map.spots.map(s => [s.x, s.y, s.group])))
   const item: WorkshopItem | undefined = base && {
-    id: existing?.id ?? String(Date.now()),
+    id: existing?.id ?? `new-${file}`,
     kind,
     title: title || pretty(file!),
     author: player.name,

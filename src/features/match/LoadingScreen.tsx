@@ -17,7 +17,7 @@ export function LoadingScreen({ arg, onReady }: { arg: string; onReady: () => vo
   const [done, setDone] = useState(false)
   const { lobby } = session
   const map = lobby && mapById(lobby.map)
-  const teams = lobby ? [...new Set(lobby.slots.map(s => s.team))].map(t => lobby.slots.filter(s => s.team === t && s.occupant)) : []
+  const teams = lobby ? [...new Set(lobby.slots.map(s => s.team))].map(t => lobby.slots.filter(s => s.team === t && s.occupant)).filter(t => t.length) : []
 
   useEffect(() => {
     const id = setInterval(() => setTip(t => (t + 1) % tips.length), 4200)
