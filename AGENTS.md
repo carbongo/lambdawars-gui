@@ -1,6 +1,6 @@
 # Lambda Wars GUI
 
-React rework of the Lambda Wars main menu (the game ships an AngularJS menu in `lambdawars/ui/menu_next`). Prototype: data is mocked.
+React rework of the Lambda Wars main menu: a modern, friendlier look and feel, less technical than the game's AngularJS menu (`lambdawars/ui/menu_next`). Prototype: data is mocked.
 
 ## Commands
 
