@@ -218,3 +218,11 @@
     margin: 0;
   }
 }
+
+.group {
+  margin: 10px 0 0 4px;
+  color: var(--fg-faint);
+  font: 600 13px var(--font);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}

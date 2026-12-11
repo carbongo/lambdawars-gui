@@ -1,10 +1,13 @@
-import { Check, Heart, Search, Users } from 'lucide-react'
+import { Check, Download, Heart, Search, Users } from 'lucide-react'
 import { useMemo, useState, type CSSProperties } from 'react'
 import { KeyArt } from '../../components/layout/KeyArt'
 import { Avatar } from '../../components/ui/Avatar'
 import { Button } from '../../components/ui/Button'
 import { Segmented } from '../../components/ui/Segmented'
 import { colourHex, mapById, maps, modeById, modes, type ModeId } from '../../data/game'
+import { itemForMap } from '../../data/workshop'
+import { toast } from '../../components/ui/toast'
+import { isAdded, workshop } from '../workshop/store'
 import { friendNames, openLobbies } from '../../data/lobbies'
 import { cx } from '../../lib/cx'
 import { occupants, type Lobby } from '../lobby/model'
@@ -12,6 +15,13 @@ import styles from './BrowseScreen.module.css'
 
 const fill = (l: Lobby) => occupants(l).length
 const full = (l: Lobby) => fill(l) === l.slots.length
+function getMap(mapId: string) {
+  const item = itemForMap(mapId)
+  if (!item || isAdded(mapId)) return
+  workshop.toggle(item.id)
+  toast(`${item.title} added`, { image: item.preview, text: `A map by ${item.author}, now in your maps.` })
+}
+
 const friendsIn = (l: Lobby) => occupants(l).filter(o => friendNames.has(o.name)).map(o => o.name)
 const label = (l: Lobby) => (l.setup === 'FFA' ? (modeById(l.mode).teams ? 'Free for all' : 'Co-op') : l.setup)
 
@@ -107,6 +117,12 @@ export function BrowseScreen({ onJoin }: { onJoin: (id: string) => void }) {
           <p className={styles.detailSub}>
             {modeById(selected.mode).name} · {label(selected)} · {mapById(selected.map).name}
           </p>
+          {mapById(selected.map).author && !isAdded(selected.map) && (
+            <p className={styles.note}>
+              <Download size={16} aria-hidden />
+              {mapById(selected.map).name} is made by {mapById(selected.map).author}. We’ll get it for you when you join.
+            </p>
+          )}
           <ul className={styles.people}>
             {occupants(selected).map(o => (
               <li key={o.id} style={{ '--colour': colourHex(o.colour) } as CSSProperties}>
@@ -120,7 +136,7 @@ export function BrowseScreen({ onJoin }: { onJoin: (id: string) => void }) {
             variant="cta"
             icon={full(selected) ? undefined : Users}
             label={full(selected) ? 'Watch' : 'Join game'}
-            onClick={() => onJoin(selected.id)}
+            onClick={() => (getMap(selected.map), onJoin(selected.id))}
           />
         </aside>
       )}

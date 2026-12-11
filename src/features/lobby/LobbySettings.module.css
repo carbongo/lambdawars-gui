@@ -184,3 +184,19 @@
   color: var(--fg-dim);
   font-size: 16px;
 }
+
+.mapGroup {
+  grid-column: 1 / -1;
+  margin: 8px 4px 0;
+  color: var(--fg-faint);
+  font: 600 13px var(--font);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mapAuthor {
+  margin-top: -4px;
+  color: var(--fg-faint);
+  font-size: 13px;
+  font-style: normal;
+}

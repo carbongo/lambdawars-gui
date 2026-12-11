@@ -1,5 +1,5 @@
 // Headless screenshots of routes at 4:3, 16:9 and 16:10.
-// node scripts/shots.mjs [--url http://localhost:5173] [--out .shots] [--frames 8 --every 120] [--eval "js"] [--wait 900] route...
+// node scripts/shots.mjs [--url http://localhost:5173] [--out .shots] [--sizes 4x3,16x9,16x10] [--frames 8 --every 120] [--eval "js" --after 700] [--wait 900] route...
 import { chromium } from 'playwright-core'
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, rmSync } from 'node:fs'
@@ -15,6 +15,7 @@ const frames = Number(opt('frames', 0))
 const every = Number(opt('every', 120))
 const wait = Number(opt('wait', 900))
 const script = opt('eval', '')
+const after = Number(opt('after', 700))
 const only = opt('sizes', '')
 const routes = args.length ? args : ['home']
 
@@ -36,7 +37,7 @@ for (const size of sizes) {
     await page.waitForTimeout(wait)
     if (script) await page.evaluate(script)
     if (!frames) {
-      await page.waitForTimeout(script ? 700 : 0)
+      await page.waitForTimeout(script ? after : 0)
       await page.screenshot({ path: `${file}.png` })
       console.log(`${file}.png`)
       continue

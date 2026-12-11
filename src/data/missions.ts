@@ -1,5 +1,6 @@
 import * as art from './art'
 import type { Difficulty } from './game'
+import { workshopItems, type WorkshopItem } from './workshop'
 
 export interface Mission {
   id: string
@@ -9,6 +10,7 @@ export interface Mission {
   goals: string[]
   minutes: number
   progress?: { done: number; total: number; difficulty: Difficulty }
+  author?: string
 }
 
 export const missions: Mission[] = [
@@ -53,4 +55,17 @@ export const missions: Mission[] = [
   },
 ]
 
-export const missionById = (id: string) => missions.find(m => m.id === id) ?? missions[0]
+export const communityMission = (i: WorkshopItem): Mission => ({
+  id: i.map.id,
+  name: i.title,
+  image: i.preview,
+  story: [i.description],
+  goals: [],
+  minutes: 30,
+  author: i.author,
+})
+
+export const missionById = (id: string) => {
+  const item = workshopItems.find(i => i.kind === 'mission' && i.map.id === id)
+  return missions.find(m => m.id === id) ?? (item ? communityMission(item) : missions[0])
+}

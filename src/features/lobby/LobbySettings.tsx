@@ -2,7 +2,8 @@ import { ChevronDown, Users } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Picker, PickerOption } from '../../components/ui/Picker'
 import { Segmented } from '../../components/ui/Segmented'
-import { access, mapById, maps, modeById, modes, type Rule } from '../../data/game'
+import { access, communityMaps, mapById, maps, modeById, modes, type GameMap, type Rule } from '../../data/game'
+import { isAdded, useWorkshop } from '../workshop/store'
 import { cx } from '../../lib/cx'
 import type { Action, Lobby } from './model'
 import styles from './LobbySettings.module.css'
@@ -13,6 +14,8 @@ type Props = { lobby: Lobby; dispatch: (a: Action) => void; editable: boolean }
 
 export function LobbySettings({ lobby, dispatch, editable }: Props) {
   const [more, setMore] = useState(false)
+  useWorkshop()
+  const community = communityMaps.filter(m => mode.maps(m) && isAdded(m.id))
   const mode = modeById(lobby.mode)
   const map = mapById(lobby.map)
   const essential = mode.rules.filter(r => !r.more)
@@ -35,6 +38,24 @@ export function LobbySettings({ lobby, dispatch, editable }: Props) {
         <Segmented options={r.options.map(o => ({ id: o.value, label: o.label }))} value={lobby.rules[r.id]} onChange={setRule(r.id)} />
       )}
     </Field>
+  )
+
+  const mapOption = (close: () => void) => (m: GameMap) => (
+    <button
+      key={m.id}
+      type="button"
+      className={cx(styles.mapOption, m.id === map.id && styles.mapCurrent)}
+      onClick={() => (dispatch({ type: 'map', map: m.id }), close())}
+    >
+      <img src={m.image} alt="" loading="lazy" />
+      <span>
+        {m.name}
+        <small>
+          <Users size={12} aria-hidden /> {m.spots.length}
+        </small>
+      </span>
+      {m.author && <em className={styles.mapAuthor}>by {m.author}</em>}
+    </button>
   )
 
   return (
@@ -78,22 +99,9 @@ export function LobbySettings({ lobby, dispatch, editable }: Props) {
         >
           {close => (
             <div className={styles.mapGrid}>
-              {maps.filter(mode.maps).map(m => (
-                <button
-                  key={m.id}
-                  type="button"
-                  className={cx(styles.mapOption, m.id === map.id && styles.mapCurrent)}
-                  onClick={() => (dispatch({ type: 'map', map: m.id }), close())}
-                >
-                  <img src={m.image} alt="" loading="lazy" />
-                  <span>
-                    {m.name}
-                    <small>
-                      <Users size={12} aria-hidden /> {m.spots.length}
-                    </small>
-                  </span>
-                </button>
-              ))}
+              {maps.filter(mode.maps).map(mapOption(close))}
+              {community.length > 0 && <span className={styles.mapGroup}>Added from the Workshop</span>}
+              {community.map(mapOption(close))}
             </div>
           )}
         </Picker>

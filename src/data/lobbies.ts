@@ -1,6 +1,7 @@
 import { buildSlots, initialRules, largestSetup, type Lobby, type Occupant } from '../features/lobby/model'
 import { colours, type FactionId, type ModeId } from './game'
 import { friends, player } from './mock'
+import './workshop'
 
 export const me = { id: 'me', name: player.name, avatar: player.avatar }
 
@@ -24,8 +25,9 @@ function lobby(id: string, name: string, host: string, mode: ModeId, people: (Oc
 }
 
 export function hostLobby(kind: string): Lobby {
-  const [type, mode] = kind.split('-') as ['host' | 'offline' | 'ai', ModeId]
-  const base = lobby('mine', `${me.name}'s game`, me.id, mode, [you()])
+  const [setup, mapId] = kind.split('@')
+  const [type, mode] = setup.split('-') as ['host' | 'offline' | 'ai', ModeId]
+  const base = lobby('mine', `${me.name}'s game`, me.id, mode, [you()], mapId)
   if (type === 'host') return { ...base, access: 'friends' }
   const half = base.slots.length / 2
   const people = base.slots.map((_, i) => (i === 0 ? you() : mode === 'annihilation' && i >= half ? ai(i) : undefined))
@@ -47,7 +49,7 @@ export const openLobbies: Lobby[] = [
     undefined,
   ]),
   lobby('l5', 'Destroy HQ rush', 'p-Cubbage', 'destroyhq', [person('Cubbage', 11, 'combine'), person('Leon', 1, 'rebels')], 'hlw_waste', '1v1'),
-  lobby('l6', 'New players, I teach', 'p-Kleiner', 'annihilation', [person('Kleiner', 7, 'rebels'), undefined], 'hlw_woodland', '1v1'),
+  lobby('l6', 'New players, I teach', 'p-Kleiner', 'annihilation', [person('Kleiner', 7, 'rebels'), undefined], 'hlw_quarry', '1v1'),
   lobby('l7', 'Sandbox fun', 'p-Grigori', 'sandbox', [person('Grigori', 5, 'rebels'), person('Rubenstein', 3, 'combine'), undefined, undefined, undefined, undefined, undefined, undefined], 'hlw_abandoned'),
   lobby('l8', 'FFA mayhem', 'p-Mossman', 'annihilation', [person('Mossman', 4, 'combine'), person('Eli', 2, 'rebels'), person('Gman', 1, 'combine'), undefined], 'hlw_metro', '1v1v1v1'),
 ]

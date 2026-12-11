@@ -270,3 +270,21 @@
 .heart {
   color: var(--status-playing);
 }
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--control-radius);
+  background: rgb(79 180 255 / 0.12);
+  color: var(--fg-dim);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--status-playing);
+}

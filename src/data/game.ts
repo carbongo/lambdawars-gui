@@ -34,6 +34,7 @@ export interface GameMap {
   image: string
   spots: Spot[]
   setups: string[]
+  author?: string
 }
 
 export interface RuleOption {
@@ -178,7 +179,7 @@ function setupsFor(spots: Spot[]) {
   return ['FFA', ...(groups >= 2 ? sizes.map(n => vs(n, 2)) : []), ...(groups === 4 ? sizes.map(n => vs(n, 4)) : [])]
 }
 
-const map = (id: string, name: string, image: string, spots: [number, number, number][]): GameMap => {
+export const map = (id: string, name: string, image: string, spots: [number, number, number][]): GameMap => {
   const s = spots.map(([x, y, group]) => ({ x, y, group }))
   return { id, name, image, spots: s, setups: setupsFor(s) }
 }
@@ -205,5 +206,7 @@ export const maps: GameMap[] = [
 ]
 
 export const modeById = (id: ModeId) => modes.find(m => m.id === id)!
-export const mapById = (id: string) => maps.find(m => m.id === id)!
+/** Maps made by players; the workshop fills it. */
+export const communityMaps: GameMap[] = []
+export const mapById = (id: string) => maps.find(m => m.id === id) ?? communityMaps.find(m => m.id === id) ?? maps[0]
 export const colourHex = (id: ColourId) => colours.find(c => c.id === id)!.hex

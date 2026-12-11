@@ -4,7 +4,8 @@ import { KeyArt } from '../../components/layout/KeyArt'
 import { Button } from '../../components/ui/Button'
 import { Segmented } from '../../components/ui/Segmented'
 import { difficulties, type Difficulty } from '../../data/game'
-import { missionById, missions } from '../../data/missions'
+import { communityMission, missionById, missions } from '../../data/missions'
+import { useWorkshop } from '../workshop/store'
 import { cx } from '../../lib/cx'
 import styles from './MissionScreen.module.css'
 
@@ -17,18 +18,20 @@ const feel: Record<Difficulty, string> = {
 type MissionScreenProps = { arg: string; onPick: (id: string) => void; onStart: (id: string) => void; onMore: () => void }
 
 export function MissionScreen({ arg, onPick, onStart, onMore }: MissionScreenProps) {
+  const { items, added } = useWorkshop()
+  const community = items.filter(i => i.kind === 'mission' && added.has(i.id)).map(communityMission)
   const mission = missionById(arg)
-  const index = missions.indexOf(mission)
+  const index = missions.findIndex(m => m.id === mission.id)
   const [difficulty, setDifficulty] = useState<Difficulty>(mission.progress?.difficulty ?? 'normal')
   const progress = mission.progress
 
   return (
     <section className={styles.mission}>
-      <KeyArt images={missions.map(m => m.image)} index={index} />
+      <KeyArt images={[...missions, ...community].map(m => m.image)} index={index < 0 ? missions.length + community.findIndex(m => m.id === mission.id) : index} />
 
       <nav className={styles.list}>
         {missions.map((m, i) => (
-          <button key={m.id} type="button" className={cx(styles.pick, m === mission && styles.current)} onClick={() => onPick(m.id)}>
+          <button key={m.id} type="button" className={cx(styles.pick, m.id === mission.id && styles.current)} onClick={() => onPick(m.id)}>
             <span className={styles.thumb} style={{ backgroundImage: `url(${m.image})` }} />
             <span>
               <small>Mission {i + 1}</small>
@@ -37,14 +40,24 @@ export function MissionScreen({ arg, onPick, onStart, onMore }: MissionScreenPro
             </span>
           </button>
         ))}
+        {community.length > 0 && <span className={styles.group}>Made by players</span>}
+        {community.map(m => (
+          <button key={m.id} type="button" className={cx(styles.pick, m.id === mission.id && styles.current)} onClick={() => onPick(m.id)}>
+            <span className={styles.thumb} style={{ backgroundImage: `url(${m.image})` }} />
+            <span>
+              <small>by {m.author}</small>
+              <b>{m.name}</b>
+            </span>
+          </button>
+        ))}
         <button type="button" className={styles.find} onClick={onMore}>
           <Puzzle size={20} aria-hidden />
-          Missions made by players
+          Find more missions
         </button>
       </nav>
 
       <article key={mission.id} className={styles.brief}>
-        <span className={styles.eyebrow}>Campaign · Mission {index + 1}</span>
+        <span className={styles.eyebrow}>{mission.author ? `Made by ${mission.author}` : `Campaign · Mission ${index + 1}`}</span>
         <h1 className={styles.title}>{mission.name}</h1>
         <div className={styles.story}>
           {mission.story.map(p => (
@@ -52,7 +65,7 @@ export function MissionScreen({ arg, onPick, onStart, onMore }: MissionScreenPro
           ))}
         </div>
 
-        <h3 className={styles.label}>Your goals</h3>
+        {mission.goals.length > 0 && <h3 className={styles.label}>Your goals</h3>}
         <ul className={styles.goals}>
           {mission.goals.map((g, i) => {
             const done = progress && i < progress.done

@@ -1,0 +1,147 @@
+.card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 4 / 3;
+  clip-path: inset(0 round var(--card-radius));
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  background: var(--panel-solid);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+  transition:
+    transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+  animation: rise 0.45s var(--ease) both;
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-3px);
+}
+
+.selected,
+.selected:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent), 0 14px 34px rgb(255 90 31 / 0.25);
+}
+
+.still {
+  animation: none;
+}
+
+.still:hover {
+  transform: none;
+}
+
+.open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  filter: var(--card-art-filter);
+  transition: scale 0.6s var(--ease);
+}
+
+.art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, rgb(0 0 0 / 0.9));
+}
+
+.card:hover .art {
+  scale: 1.05;
+}
+
+.kind {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: #f2c14e;
+  color: #1f1500;
+  font: 800 11px var(--font);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.add {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 16px;
+  background: rgb(0 0 0 / 0.65);
+  color: var(--fg);
+  font: 700 13px var(--font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.add:hover {
+  background: var(--accent);
+  color: var(--accent-fg);
+  transform: scale(1.05);
+}
+
+.added {
+  background: var(--status-online);
+  color: #04180b;
+}
+
+.text {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--fg);
+  pointer-events: none;
+}
+
+.text b {
+  overflow: hidden;
+  font: 700 19px var(--font);
+  letter-spacing: var(--tracking);
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.text small {
+  color: var(--fg-dim);
+  font-size: 14px;
+}
+
+.meta {
+  display: flex;
+  gap: 14px;
+  margin-top: 4px;
+  color: var(--fg-dim);
+  font-size: 14px;
+}
+
+.meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
