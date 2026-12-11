@@ -18,6 +18,8 @@ import { LoadingScreen } from './features/match/LoadingScreen'
 import { ProfileScreen } from './features/profile/ProfileScreen'
 import { ResultsScreen } from './features/results/ResultsScreen'
 import { SavesScreen } from './features/saves/SavesScreen'
+import { MissionScreen } from './features/campaign/MissionScreen'
+import { UnitGuideScreen } from './features/units/UnitGuideScreen'
 import { PlayScreen } from './features/play/PlayScreen'
 import { SettingsScreen } from './features/settings/SettingsScreen'
 import { SocialPanel } from './features/social/SocialPanel'
@@ -63,11 +65,13 @@ export function App() {
   const screens: Partial<Record<Route, ReactNode>> = {
     home: <HomeScreen spotlights={spotlights} onNavigate={go} />,
     play: <PlayScreen onOpen={to => (location.hash = `/${to}`)} />,
-    lobby: <LobbyScreen key={arg} arg={arg} onLeave={back} onInvite={() => social.show('friends')} onStart={lobby => (startLobby(lobby), go('loading', `lobby-${arg}`, { replace: true }))} />,
+    lobby: <LobbyScreen key={arg} arg={arg} onLeave={back} onInvite={() => social.show('friends')} onStart={lobby => (startLobby(`lobby-${arg}`, lobby), go('loading', `lobby-${arg}`, { replace: true }))} />,
     browse: <BrowseScreen onJoin={id => go('lobby', `join-${id}`)} />,
     factions: <FactionsScreen onPlay={() => go('play')} />,
     settings: <SettingsScreen key={arg} initialTab={arg} />,
     saves: <SavesScreen onLoad={launch} />,
+    mission: <MissionScreen arg={arg} onPick={id => go('mission', id, { replace: true })} onStart={id => launch(`mission-${id}`)} onMore={() => go('workshop', 'missions')} />,
+    units: <UnitGuideScreen arg={arg} onPick={id => go('units', id, { replace: true })} />,
     profile: <ProfileScreen onMatch={id => go('results', id)} />,
     results: (
       <ResultsScreen

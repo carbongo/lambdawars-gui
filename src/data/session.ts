@@ -3,7 +3,6 @@ import { resolveLobby } from './lobbies'
 import { missionById } from './missions'
 import { mapById, modeById } from './game'
 import * as art from './art'
-import swarmKeeper from '../assets/art/swarm-keeper.jpg'
 
 export interface Session {
   title: string
@@ -14,9 +13,9 @@ export interface Session {
   host: boolean
 }
 
-let lobbyInPlay: Lobby | undefined
+let started: { arg: string; lobby: Lobby } | undefined
 
-export const startLobby = (lobby: Lobby) => void (lobbyInPlay = lobby)
+export const startLobby = (arg: string, lobby: Lobby) => void (started = { arg, lobby })
 
 /** What the loading screen and the game are running: `lobby-<lobby arg>`, `mission-<id>`, `tutorial` or `keeper`. */
 export function sessionFor(arg: string): Session {
@@ -25,8 +24,8 @@ export function sessionFor(arg: string): Session {
     return { title: m.name, detail: 'Campaign', image: m.image, online: false, host: true }
   }
   if (arg === 'tutorial') return { title: 'Tutorial', detail: 'Learn to build, gather and command', image: art.rebelOutpost, online: false, host: true }
-  if (arg === 'keeper') return { title: 'Swarm Keeper', detail: 'Bonus game', image: swarmKeeper, online: false, host: true }
-  const lobby = lobbyInPlay ?? resolveLobby(arg.replace(/^lobby-/, ''))
+  if (arg === 'keeper') return { title: 'Swarm Keeper', detail: 'Bonus game', image: art.antlion, online: false, host: true }
+  const lobby = started?.arg === arg ? started.lobby : resolveLobby(arg.replace(/^lobby-/, ''))
   const map = mapById(lobby.map)
   return {
     title: map.name,

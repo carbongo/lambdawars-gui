@@ -2,6 +2,7 @@ import { Bot, GraduationCap, Map, Swords, Users } from 'lucide-react'
 import type { Icon } from '../../components/ui/icon'
 import * as art from '../../data/art'
 import { friends, liveStats } from '../../data/mock'
+import { saves } from '../../data/saves'
 import type { Mode } from '../../data/types'
 
 export interface PlayCategory {
@@ -46,8 +47,9 @@ export const categories: PlayCategory[] = [
     image: art.battleDesert,
     modes: [
       { id: 'skirmish', to: 'lobby/offline-annihilation', eyebrow: 'Easy – Brutal', title: 'Annihilation vs AI', summary: 'Practise against computer opponents at your own pace.', image: art.battleDesert },
-      { id: 'overrun-solo', to: 'lobby/offline-overrun', eyebrow: 'Solo', title: 'Overrun', summary: 'Survive the waves on your own.', image: art.combineInterior },
-      { id: 'sandbox', to: 'lobby/offline-sandbox', eyebrow: 'No rules', title: 'Sandbox', summary: 'Spawn any unit and try ideas freely.', image: art.antlion },
+      { id: 'overrun-solo', to: 'lobby/offline-overrun', eyebrow: 'Solo', title: 'Overrun', summary: 'Survive the waves on your own.', image: art.overrun },
+      { id: 'sandbox', to: 'lobby/offline-sandbox', eyebrow: 'No rules', title: 'Sandbox', summary: 'Spawn any unit and try ideas freely.', image: art.combineInterior },
+      { id: 'keeper', to: 'loading/keeper', eyebrow: 'Bonus game', title: 'Swarm Keeper', summary: 'Dig out a lair, build rooms and cast spells.', image: art.antlion },
     ],
   },
   {
@@ -56,10 +58,11 @@ export const categories: PlayCategory[] = [
     icon: Map,
     image: art.missionRadioTower,
     modes: [
-      { id: 'radio-tower', eyebrow: 'In progress · 2 of 3', title: 'Radio Tower', summary: 'Hold the tower until the signal goes out.', image: art.missionRadioTower },
-      { id: 'abandoned', eyebrow: 'Mission', title: 'Abandoned', summary: 'Scout a deserted outpost.', image: art.missionAbandoned },
-      { id: 'valley', eyebrow: 'Mission', title: 'Valley', summary: 'Push through the valley defences.', image: art.missionValley },
-      { id: 'waste', eyebrow: 'Mission', title: 'Waste', summary: 'Survive the wastelands.', image: art.missionWaste },
+      { id: 'radio-tower', to: 'mission/sp_radio_tower', eyebrow: 'In progress · 2 of 3', title: 'Radio Tower', summary: 'Rebuild the tower and warn White Forest.', image: art.missionRadioTower },
+      { id: 'abandoned', to: 'mission/sp_abandoned', eyebrow: 'Mission', title: 'Abandoned', summary: 'Destroy the headcrab launchers in a ruined forest.', image: art.missionAbandoned },
+      { id: 'valley', to: 'mission/sp_valley', eyebrow: 'Mission', title: 'Valley', summary: 'Get the refugees to safety.', image: art.missionValley },
+      { id: 'waste', to: 'mission/sp_waste', eyebrow: 'Mission', title: 'Waste', summary: 'Free the labour camp and rescue Dr. Hilbert.', image: art.missionWaste },
+      { id: 'saves', to: 'saves', eyebrow: `${saves.length} saved`, title: 'Saved games', summary: 'Pick up where you left off.', image: art.rebelVillage },
     ],
   },
   {
@@ -68,9 +71,9 @@ export const categories: PlayCategory[] = [
     icon: GraduationCap,
     image: art.rebelOutpost,
     modes: [
-      { id: 'tutorial', eyebrow: 'Start here · 15 min', title: 'Tutorial', summary: 'Learn to build, gather and command step by step.', image: art.rebelOutpost },
-      { id: 'units', eyebrow: 'Rebels & Combine', title: 'Unit guide', summary: 'Every unit, what it beats and what beats it.', image: art.combineBase },
-      { id: 'practice', eyebrow: 'Solo', title: 'Free practice', summary: 'An easy AI on a small map to try things out.', image: art.rebelVillage },
+      { id: 'tutorial', to: 'loading/tutorial', eyebrow: 'Start here · 15 min', title: 'Tutorial', summary: 'Learn to build, gather and command step by step.', image: art.rebelOutpost },
+      { id: 'units', to: 'units', eyebrow: 'Rebels & Combine', title: 'Unit guide', summary: 'Every unit, what it beats and what beats it.', image: art.combineBase },
+      { id: 'practice', to: 'lobby/offline-annihilation', eyebrow: 'Solo', title: 'Free practice', summary: 'An easy AI on a small map to try things out.', image: art.rebelVillage },
     ],
   },
 ]

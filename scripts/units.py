@@ -2,7 +2,7 @@
 """Extract Rebel and Combine unit data and portraits from an installed Lambda Wars.
 
 Usage: python scripts/units.py <game folder (the one holding pak01_dir.vpk)>
-Writes src/data/units.ts, src/assets/units/<id>.png and src/assets/art/swarm-keeper.jpg.
+Writes src/data/units.ts, and src/assets/units/<id>.png.
 """
 import ast
 import io
@@ -18,8 +18,6 @@ from srctools.vtf import VTF
 ROOT = Path(__file__).resolve().parent.parent
 OUT_TS = ROOT / 'src/data/units.ts'
 OUT_IMG = ROOT / 'src/assets/units'
-OUT_KEEPER = ROOT / 'src/assets/art/swarm-keeper.jpg'
-KEEPER_PREVIEW = 'materials/vgui/keepermaps/testmap2.vtf'
 PORTRAIT_MAX = 256
 PNG_BUDGET = 40_000
 
@@ -366,8 +364,6 @@ def main():
         u['strongAgainst'] = [e['id'] for e in good if matchup_score(attack_attrs, e['armour'], mods) > 0.5][:3]
         u['weakAgainst'] = [e['id'] for e in bad if matchup_score(
             {a for atk in e['attacks'] for a in atk['attributes']}, u['armour'], mods) > 0.5][:3]
-    keeper = VTF.read(io.BytesIO(pak.get_file(KEEPER_PREVIEW).read())).get().to_PIL().convert('RGB')
-    keeper.save(OUT_KEEPER, quality=82, optimize=True)
 
     hand = []
     for u in units:
