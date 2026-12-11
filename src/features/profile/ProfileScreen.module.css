@@ -122,7 +122,6 @@
 
 .match:hover {
   border-color: var(--fg);
-  transform: translateY(-4px);
 }
 
 .art {
@@ -142,10 +141,6 @@
 
 .loss .art {
   filter: var(--card-art-filter) grayscale(0.7) brightness(0.8);
-}
-
-.match:hover .art {
-  scale: 1.06;
 }
 
 .ribbon {

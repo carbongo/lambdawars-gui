@@ -19,7 +19,6 @@
     background var(--dur) var(--ease);
 }
 
-.interactive:hover,
 .interactive:focus-visible {
   transform: translateY(-4px);
   border-color: var(--accent-line);

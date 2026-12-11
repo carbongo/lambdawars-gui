@@ -96,7 +96,6 @@
 }
 
 .tile:hover {
-  transform: translateY(-3px);
   color: var(--fg);
 }
 

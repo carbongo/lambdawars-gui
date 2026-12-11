@@ -5,10 +5,10 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Barlow (Fontsourc
 | Path | Holds |
 |---|---|
 | `src/components/ui` | generic pieces: Logo (shapes from `scripts/logo.mjs`), ArtCard, Panel, Button, Dialog, Picker (popover), Segmented, Toggle, Slider, Toasts (`toast()` in `toast.ts`), Avatar, PersonRow, Tabs, KeyHint |
-| `src/components/layout` | TopNav, HintBar, KeyArt (crossfading parallax backdrop), Fx (embers, heat flash) |
+| `src/components/layout` | TopNav, HintBar, KeyArt (crossfading backdrop), Fx (embers, heat flash) |
 | `src/features/<area>` | one folder per screen: home, play, factions, social, lobby, browse, campaign (missions), units, saves, match (loading, game with pause menu), results, profile, events, workshop (browse, publish), settings |
 | `src/data` | mocks and the seam the game bridge replaces: `game.ts` (modes, rules, factions, maps with start spots, community maps), `lobbies.ts`, `missions.ts`, `units.ts`, `tips.ts`, `matches.ts`, `saves.ts`, `session.ts` (what is being loaded or played), `workshop.ts`, `events.json`, `art.ts`, `music.ts` |
-| `src/hooks` | useHashRoute, useMusic, useUiSounds, useUiScale, usePointerParallax, useHotkeys |
+| `src/hooks` | useHashRoute, useMusic, useUiSounds, useUiScale, useHotkeys, useArrowNavigation, useIdle, usePageActive |
 | `src/styles/tokens.css` | design tokens (Ember look) and shared keyframes |
 | `public/music`, `public/sfx` | the game's menu playlist and menu sounds |
 
@@ -39,5 +39,5 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Barlow (Fontsourc
 - Screens other than Home load on demand (`lib/screen.tsx`) and are preloaded when the browser is idle.
 - Key art is graded (and blurred, at low resolution) once into a bitmap by `lib/gradeArt.ts`; no live CSS filters on full-screen layers.
 - No `backdrop-filter` on screen panels; no infinite animations of paint properties (shadows, filters); idle screens run no animations except Home's embers.
-- Parallax writes one element's transform, only on unblurred art.
+- The pointer moves nothing: no parallax, no hover lift, zoom, glare or sound; hover only changes colours and borders, or links related things (a lobby player and their map spot).
 - Screen view transitions run only between routes, not on arg changes.

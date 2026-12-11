@@ -8,7 +8,6 @@ export function useUiSounds() {
   useEffect(() => {
     let ctx: AudioContext | undefined
     const buffers = new Map<keyof typeof SOUNDS, AudioBuffer>()
-    let hovered: Element | null = null
 
     const unlock = () => {
       if (ctx) return void ctx.resume()
@@ -31,21 +30,17 @@ export function useUiSounds() {
       source.start()
     }
 
-    const over = (e: PointerEvent) => {
-      const target = (e.target as Element).closest(TARGET)
-      if (target && target !== hovered) play('hover')
-      hovered = target
-    }
+    const focus = (e: FocusEvent) => (e.target as Element).matches(`:focus-visible:is(${TARGET})`) && play('hover')
     const click = (e: MouseEvent) => (e.target as Element).closest(TARGET) && play('click')
 
     addEventListener('pointerdown', unlock)
     addEventListener('keydown', unlock)
-    addEventListener('pointerover', over)
+    addEventListener('focusin', focus)
     addEventListener('click', click)
     return () => {
       removeEventListener('pointerdown', unlock)
       removeEventListener('keydown', unlock)
-      removeEventListener('pointerover', over)
+      removeEventListener('focusin', focus)
       removeEventListener('click', click)
       void ctx?.close()
     }

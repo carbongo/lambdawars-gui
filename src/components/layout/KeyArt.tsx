@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { gradeArt } from '../../lib/gradeArt'
-import { usePointerParallax } from '../../hooks/usePointerParallax'
 import { cx } from '../../lib/cx'
 import { Fx } from './Fx'
 import styles from './KeyArt.module.css'
@@ -8,15 +7,13 @@ import styles from './KeyArt.module.css'
 type KeyArtProps = { images: string[]; index: number; blurred?: boolean }
 
 export function KeyArt({ images, index, blurred = false }: KeyArtProps) {
-  const layer = useRef<HTMLDivElement>(null)
   const src = images[index]
   const [shown, setShown] = useState([src])
   if (shown.at(-1) !== src) setShown([...shown.filter(s => s !== src).slice(-1), src])
-  usePointerParallax(layer, !blurred)
 
   return (
     <div className={cx(styles.art, blurred && styles.blurred)} aria-hidden>
-      <div ref={layer} className={styles.layer}>
+      <div className={styles.layer}>
         {shown.map(s => (
           <Slide key={s} src={s} blurred={blurred} active={s === src} />
         ))}

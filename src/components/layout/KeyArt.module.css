@@ -9,7 +9,6 @@
 .layer {
   position: absolute;
   inset: -40px;
-  transition: transform 1.2s var(--ease);
 }
 
 .slide {

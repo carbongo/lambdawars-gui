@@ -57,10 +57,6 @@
   background: linear-gradient(90deg, rgb(10 3 0 / 0.92), rgb(10 3 0 / 0.4) 55%, transparent), linear-gradient(transparent 50%, rgb(10 3 0 / 0.7));
 }
 
-.hero:hover .heroArt {
-  scale: 1.04;
-}
-
 .heroText {
   position: relative;
   display: grid;
@@ -133,7 +129,6 @@
 
 .card:hover {
   border-color: var(--line-strong);
-  transform: translateY(-2px);
 }
 
 .current {

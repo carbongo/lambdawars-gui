@@ -74,7 +74,6 @@
   border-color: var(--fg);
 }
 
-.card:hover .art,
 .card:focus-visible .art {
   scale: 1.06;
 }
@@ -85,7 +84,6 @@
   transform: skewX(var(--skew));
 }
 
-.tile:hover,
 .tile:focus-visible {
   transform: skewX(var(--skew)) translateY(-6px);
 }
@@ -185,7 +183,6 @@
   font-size: 17px;
 }
 
-.card:not(.tile, .tab):hover,
 .card:not(.tile, .tab):focus-visible {
   border-color: var(--accent);
   box-shadow:
@@ -210,7 +207,6 @@
   pointer-events: none;
 }
 
-.card:hover .glare,
 .card:focus-visible .glare,
 .selected .glare {
   animation: shine 0.9s var(--ease) both;

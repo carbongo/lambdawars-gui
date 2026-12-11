@@ -31,7 +31,6 @@
 
 .pick:hover {
   border-color: var(--line-strong);
-  transform: translateX(4px);
 }
 
 .current {

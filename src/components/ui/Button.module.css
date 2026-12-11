@@ -53,8 +53,6 @@
 
 .accent:hover {
   color: var(--accent-fg);
-  transform: translateY(-2px);
-  filter: brightness(1.12);
 }
 
 .badge {
@@ -90,7 +88,6 @@
 .cta:hover {
   color: var(--cta-fg);
   background: var(--cta-bg-hover);
-  transform: translateY(-2px);
 }
 
 .outline {

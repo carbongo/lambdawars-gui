@@ -16,7 +16,6 @@
 
 .card:hover {
   border-color: var(--line-strong);
-  transform: translateY(-3px);
 }
 
 .selected,
@@ -27,10 +26,6 @@
 
 .still {
   animation: none;
-}
-
-.still:hover {
-  transform: none;
 }
 
 .open {
@@ -55,10 +50,6 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(transparent 35%, rgb(0 0 0 / 0.9));
-}
-
-.card:hover .art {
-  scale: 1.05;
 }
 
 .kind {
@@ -100,7 +91,6 @@
 .add:hover {
   background: var(--accent);
   color: var(--accent-fg);
-  transform: scale(1.05);
 }
 
 .added {

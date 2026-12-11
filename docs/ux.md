@@ -29,7 +29,7 @@ Category tabs: Multiplayer, Co-op, Versus AI, Campaign, Training. Each shows a g
 
 ## Factions (`#/factions`)
 
-Rebels and Combine split diagonally over the key art with a glowing seam; hovering a side widens it. Each side: tagline, name, pitch, three play-style traits, "Learn more" (unit guide on that faction).
+Rebels and Combine split diagonally over the key art with a glowing seam. Each side: tagline, name, pitch, three play-style traits, "Learn more" (unit guide on that faction).
 
 Mouse first; keyboard: arrows move focus to the nearest control in that direction (inside an open dialog or picker if there is one), Space or Enter selects, Esc goes back. `prefers-reduced-motion` respected.
 

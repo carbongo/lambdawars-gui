@@ -29,7 +29,6 @@
 .card:nth-child(4) { animation-delay: 120ms; }
 .card:nth-child(n + 5) { animation-delay: 160ms; }
 
-.card:hover,
 .card:focus-visible {
   border-color: var(--fg);
   transform: translateY(-4px);
@@ -48,10 +47,6 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(transparent 35%, rgb(0 0 0 / 0.88));
-}
-
-.card:hover .art {
-  scale: 1.06;
 }
 
 .text {
@@ -115,8 +110,4 @@
   box-shadow: 0 0 30px rgb(255 90 31 / 0.5);
   translate: -50% -50%;
   transition: scale var(--dur) var(--ease);
-}
-
-.new:hover .plus {
-  scale: 1.1;
 }
