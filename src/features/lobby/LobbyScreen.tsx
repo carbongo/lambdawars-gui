@@ -1,5 +1,5 @@
 import { ArrowLeft, Eye, LoaderCircle, UserPlus } from 'lucide-react'
-import { useEffect, useReducer, useState } from 'react'
+import { useEffect, useEffectEvent, useReducer, useState } from 'react'
 import { KeyArt } from '../../components/layout/KeyArt'
 import { Button } from '../../components/ui/Button'
 import { mapById, maps, modeById } from '../../data/game'
@@ -11,7 +11,7 @@ import { occupants, reduce, type Lobby } from './model'
 import { SlotList } from './SlotList'
 import styles from './LobbyScreen.module.css'
 
-type LobbyScreenProps = { arg: string; onLeave: () => void; onInvite: () => void }
+type LobbyScreenProps = { arg: string; onLeave: () => void; onInvite: () => void; onStart: (lobby: Lobby) => void }
 
 const names = (list: string[]) => (list.length > 2 ? `${list.length} players` : list.join(' and '))
 
@@ -26,7 +26,7 @@ function status(lobby: Lobby) {
   return { text: open && !lobby.offline ? `Everyone's ready · ${open} open` : "Everyone's ready", canStart: true }
 }
 
-export function LobbyScreen({ arg, onLeave, onInvite }: LobbyScreenProps) {
+export function LobbyScreen({ arg, onLeave, onInvite, onStart }: LobbyScreenProps) {
   const [lobby, dispatch] = useReducer(reduce, arg, resolveLobby)
   const [hovered, setHovered] = useState<string | null>(null)
   const countdown = useCountdown(lobby.starting)
@@ -36,6 +36,13 @@ export function LobbyScreen({ arg, onLeave, onInvite }: LobbyScreenProps) {
   const mode = modeById(lobby.mode)
   const { text, canStart } = status(lobby)
   const loading = lobby.starting && countdown === 0
+  const start = useEffectEvent(() => onStart(lobby))
+
+  useEffect(() => {
+    if (!loading) return
+    const id = setTimeout(start, 900)
+    return () => clearTimeout(id)
+  }, [loading])
 
   return (
     <section className={styles.lobby}>

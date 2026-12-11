@@ -1,0 +1,56 @@
+.chart {
+  display: grid;
+  gap: 12px;
+}
+
+.chart svg {
+  width: 100%;
+  height: clamp(200px, 30vh, 340px);
+  overflow: visible;
+}
+
+.grid {
+  stroke: rgb(255 255 255 / 0.08);
+  vector-effect: non-scaling-stroke;
+}
+
+.tick {
+  fill: var(--fg-faint);
+  font: 500 13px var(--font);
+}
+
+.line {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 6px rgb(0 0 0 / 0.6));
+  animation: draw 1.4s var(--ease) both;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  color: var(--fg-dim);
+  font-size: 15px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend span {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

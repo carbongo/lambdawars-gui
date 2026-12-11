@@ -19,9 +19,10 @@ type TopNavProps = {
   friendsOnline: number
   onFriends: () => void
   onExit: () => void
+  onProfile: () => void
 }
 
-export function TopNav({ route, onNavigate, player, stats, friendsOnline, onFriends, onExit }: TopNavProps) {
+export function TopNav({ route, onNavigate, player, stats, friendsOnline, onFriends, onExit, onProfile }: TopNavProps) {
   const inPlay = route === 'play' || route === 'lobby' || route === 'browse'
   return (
     <header className={styles.nav}>
@@ -56,7 +57,7 @@ export function TopNav({ route, onNavigate, player, stats, friendsOnline, onFrie
           <LiveDot /> <b>{format(stats.playersOnline)}</b> <span className={styles.liveLabel}>playing</span>
         </span>
         <Button icon={Users} label="Friends" badge={friendsOnline} onClick={onFriends} />
-        <button type="button" className={styles.profile} title={player.name}>
+        <button type="button" className={cx(styles.profile, route === 'profile' && styles.on)} title={player.name} onClick={onProfile}>
           <Avatar name={player.name} src={player.avatar} size={40} />
         </button>
         <Button icon={Settings} label="Settings" className={cx(route === 'settings' && styles.on)} onClick={() => onNavigate('settings')} />

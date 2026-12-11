@@ -13,15 +13,22 @@ import { FactionsScreen } from './features/factions/FactionsScreen'
 import { BrowseScreen } from './features/browse/BrowseScreen'
 import { HomeScreen } from './features/home/HomeScreen'
 import { LobbyScreen } from './features/lobby/LobbyScreen'
+import { GameScreen } from './features/match/GameScreen'
+import { LoadingScreen } from './features/match/LoadingScreen'
+import { ProfileScreen } from './features/profile/ProfileScreen'
+import { ResultsScreen } from './features/results/ResultsScreen'
+import { SavesScreen } from './features/saves/SavesScreen'
 import { PlayScreen } from './features/play/PlayScreen'
 import { SettingsScreen } from './features/settings/SettingsScreen'
 import { SocialPanel } from './features/social/SocialPanel'
 import { useSocial } from './features/social/useSocial'
+import { startLobby } from './data/session'
 import { useHashRoute, type Route } from './hooks/useHashRoute'
 import { useHotkeys } from './hooks/useHotkeys'
 import { useMusic } from './hooks/useMusic'
 import { useUiScale } from './hooks/useUiScale'
 import { useUiSounds } from './hooks/useUiSounds'
+import { cx } from './lib/cx'
 import styles from './App.module.css'
 
 export function App() {
@@ -32,10 +39,16 @@ export function App() {
   useUiScale()
   useUiSounds()
   const friendsOnline = friends.filter(f => f.presence !== 'offline').length
+  const immersive = route === 'loading' || route === 'game'
+  const launch = (start: string) => go('loading', start)
 
   useHotkeys({
     Enter: e => e.target === document.body && social.show('chat'),
-    Escape: () => (social.tab ? social.close() : document.querySelector(':popover-open, dialog[open]') ? undefined : back()),
+    Escape: () => {
+      if (immersive || document.querySelector(':popover-open, dialog[open]')) return
+      if (social.tab) return social.close()
+      back()
+    },
   })
 
   const left: Hint[] = [
@@ -50,14 +63,35 @@ export function App() {
   const screens: Partial<Record<Route, ReactNode>> = {
     home: <HomeScreen spotlights={spotlights} onNavigate={go} />,
     play: <PlayScreen onOpen={to => (location.hash = `/${to}`)} />,
-    lobby: <LobbyScreen key={arg} arg={arg} onLeave={back} onInvite={() => social.show('friends')} />,
+    lobby: <LobbyScreen key={arg} arg={arg} onLeave={back} onInvite={() => social.show('friends')} onStart={lobby => (startLobby(lobby), go('loading', `lobby-${arg}`, { replace: true }))} />,
     browse: <BrowseScreen onJoin={id => go('lobby', `join-${id}`)} />,
     factions: <FactionsScreen onPlay={() => go('play')} />,
     settings: <SettingsScreen key={arg} initialTab={arg} />,
+    saves: <SavesScreen onLoad={launch} />,
+    profile: <ProfileScreen onMatch={id => go('results', id)} />,
+    results: (
+      <ResultsScreen
+        key={arg}
+        arg={arg}
+        onDone={() => (arg.startsWith('now') ? go('play', undefined, { replace: true }) : back())}
+        onPlayAgain={m => go('lobby', `host-${m.mode}`)}
+      />
+    ),
+    loading: <LoadingScreen key={arg} arg={arg} onReady={() => go('game', arg, { replace: true })} />,
+    game: (
+      <GameScreen
+        key={arg}
+        arg={arg}
+        onSettings={() => go('settings')}
+        onLoad={start => go('loading', start, { replace: true })}
+        onResults={id => go('results', id, { replace: true })}
+        onQuit={() => go('play', undefined, { replace: true })}
+      />
+    ),
   }
 
   return (
-    <div className={styles.app}>
+    <div className={cx(styles.app, immersive && styles.immersive)}>
       <TopNav
         route={route}
         onNavigate={go}
@@ -66,6 +100,7 @@ export function App() {
         friendsOnline={friendsOnline}
         onFriends={() => social.show('friends')}
         onExit={() => setQuitting(true)}
+        onProfile={() => go('profile')}
       />
       <main className={styles.main}>{screens[route] ?? screens.home}</main>
       <HintBar left={left} right={right} />

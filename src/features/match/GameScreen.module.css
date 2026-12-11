@@ -1,0 +1,239 @@
+.game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.world {
+  position: absolute;
+  inset: -20px;
+  background: center / cover no-repeat;
+  filter: saturate(1.05);
+  animation: world 30s linear infinite alternate;
+  transition:
+    filter 0.6s var(--ease),
+    scale 0.6s var(--ease-apple);
+}
+
+.paused .world {
+  filter: blur(10px) saturate(0.6) brightness(0.45);
+  scale: 1.04;
+}
+
+.menuHint {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: rgb(0 0 0 / 0.55);
+  color: var(--fg);
+  font: 600 15px var(--font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  animation: rise 0.5s var(--ease) both;
+}
+
+kbd {
+  padding: 3px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font: 700 12px var(--font);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 30% 50%, rgb(60 18 4 / 0.55), transparent 70%);
+  animation: fade 0.35s ease both;
+}
+
+.panel {
+  display: grid;
+  gap: 24px;
+  width: min(1100px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: clamp(24px, 4vw, 56px);
+}
+
+.head {
+  display: grid;
+  gap: 4px;
+  animation: rise 0.5s var(--ease) both;
+}
+
+.head span {
+  color: var(--accent);
+  font: 700 15px var(--font);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.head h1 {
+  margin: 0;
+  font: 800 clamp(40px, 5vw, 76px)/1 var(--font);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+
+.head p {
+  color: var(--fg-dim);
+  font-size: 17px;
+}
+
+.items {
+  display: grid;
+  gap: 4px;
+  width: min(520px, 100%);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: none;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+  animation: slide 0.45s var(--ease-apple) both;
+  transition:
+    background var(--dur) var(--ease),
+    padding var(--dur) var(--ease);
+}
+
+.item:nth-child(2) { animation-delay: 40ms; }
+.item:nth-child(3) { animation-delay: 80ms; }
+.item:nth-child(4) { animation-delay: 120ms; }
+.item:nth-child(5) { animation-delay: 160ms; }
+.item:nth-child(6) { animation-delay: 200ms; }
+
+.item span {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.item b {
+  font: 700 24px var(--font);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+
+.item small {
+  color: var(--fg-faint);
+  font-size: 15px;
+}
+
+.item svg {
+  color: var(--fg-dim);
+}
+
+.item:hover {
+  padding-left: 26px;
+  background: linear-gradient(90deg, rgb(255 90 31 / 0.22), transparent);
+}
+
+.item:hover svg {
+  color: var(--accent);
+}
+
+.primary {
+  background: linear-gradient(90deg, rgb(255 90 31 / 0.3), transparent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.primary svg {
+  color: var(--accent);
+}
+
+.saves {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.saves > :last-child {
+  width: 100%;
+}
+
+.victory {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 28px;
+  background: radial-gradient(ellipse at center, rgb(255 110 30 / 0.35), rgb(0 0 0 / 0.55) 70%);
+  animation: fade 0.6s ease both;
+}
+
+.victory h1 {
+  margin: 0;
+  color: #fff;
+  font: 900 clamp(64px, 10vw, 180px)/1 var(--font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 0 40px rgb(255 120 40 / 0.9), 0 8px 40px rgb(0 0 0 / 0.7);
+  animation: slam 0.9s var(--ease-apple) both;
+}
+
+.victory > button {
+  animation: rise 0.6s 0.8s var(--ease) both;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  pointer-events: none;
+  animation: flash 0.8s ease-out both;
+}
+
+@keyframes world {
+  to {
+    transform: translate(-1.5%, -1%) scale(1.04);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes slam {
+  from {
+    opacity: 0;
+    transform: scale(1.8);
+    letter-spacing: 0.4em;
+  }
+}
+
+@keyframes flash {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+  }
+}

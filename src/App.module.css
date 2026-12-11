@@ -11,6 +11,15 @@
   min-height: 0;
 }
 
+.immersive > header,
+.immersive > footer {
+  display: none;
+}
+
+.immersive > .main {
+  grid-row: 1 / -1;
+}
+
 .app > header {
   view-transition-name: nav;
 }

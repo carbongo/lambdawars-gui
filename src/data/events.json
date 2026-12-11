@@ -1,0 +1,5842 @@
+[
+ {
+  "id": "704412637438410778",
+  "kind": "news",
+  "title": "A short announcement",
+  "subtitle": "A short announcement in regards to an s&box project",
+  "summary": "Lambda Wars: Uprising is not a project developed by our team, and has no relation to us, aside from the name Lambda Wars in it.",
+  "date": "2026-12-02T02:27:00.000Z",
+  "image": "https://clan.akamai.steamstatic.com/images/6801321/da02013fcb9880e044de78b290254ddb4a098417.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/704412637438410778",
+  "body": [
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/7b0904e5b17106b1a203bf54ec421d4562813130.png"
+   },
+   {
+    "t": "p",
+    "text": "Hello! Quick announcement."
+   },
+   {
+    "t": "p",
+    "text": "In regards to a new project in s&box using same IP in relation to the name as ours, Lambda Wars: Uprising, people have actively started to ask us about this project, and others have been asking qestions around on the web."
+   },
+   {
+    "t": "p",
+    "text": "This project is NOT related to us!!!"
+   },
+   {
+    "t": "p",
+    "text": "Everything related to our project will be announced on Steam news, or on Discord server's channels announcements-news or in ⁠announcements-updates when new stuff is being released to the existing project."
+   },
+   {
+    "t": "p",
+    "text": "That's all."
+   },
+   {
+    "t": "p",
+    "text": "— Mr. Darkness"
+   }
+  ]
+ },
+ {
+  "id": "583905832606893043",
+  "kind": "update",
+  "title": "Lambda Wars patch (unversioned)",
+  "subtitle": "",
+  "summary": "Fixes and 2 new maps",
+  "date": "2025-11-09T16:29:00.000Z",
+  "image": "https://clan.akamai.steamstatic.com/images/6801321/7877772eba3f1c213c68b3c21dd9512943d4926a.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/583905832606893043",
+  "body": [
+   {
+    "t": "p",
+    "text": "Hey everyone! Long time."
+   },
+   {
+    "t": "p",
+    "text": "We've released a small patch that removes the hosting banner that was seemingly taken over due to Lambdawars.com host shutdown long ago."
+   },
+   {
+    "t": "p",
+    "text": "We've also added two new maps!"
+   },
+   {
+    "t": "p",
+    "text": "hlw_chemiсal_plant (by overdose) https://discord.com/channels/267398998506209280/1358161719452631141/1358870754648920377"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/7877772eba3f1c213c68b3c21dd9512943d4926a.png"
+   },
+   {
+    "t": "p",
+    "text": "hlw_darkenergy (by fofanchik_xxx) https://discord.com/channels/267398998506209280/1358161719452631141/1359270355814055997"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/dea5b566219eb139cc7a7c48274c6125a04b62f1.png"
+   }
+  ]
+ },
+ {
+  "id": "3062982687983541582",
+  "kind": "update",
+  "title": "Lambda Wars Patch 4th March 2021 (1.1)",
+  "subtitle": "New Rebel Unit, Bugfixes and Balance",
+  "summary": "Its been just over two weeks since we released Lambda Wars, and wow, what a response! The playerbase saw a huge increase in size. We've seen a very large amount of articles in the games media. Thank you for all the kind messages and for playing the game!",
+  "date": "2021-03-07T15:54:00.000Z",
+  "image": "https://clan.akamai.steamstatic.com/images/6801321/0be7e92c497c120cec93e7916472d75aa64a7c3e.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/3062982687983541582",
+  "body": [
+   {
+    "t": "p",
+    "text": "Its been just over two weeks since we released Lambda Wars, and wow, what a response! The playerbase saw a huge increase in size. We've seen a very large amount of articles in the games media. Thank you for all the kind messages and for playing the game!"
+   },
+   {
+    "t": "p",
+    "text": "The release patch saw a large amount of new combine units which had shifted the balance into the Combine's favor. In 1.1 we're addressing this issue and we're introducing the latest unit: Rebel with Tau Cannon."
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/78c12ee90c629f4d38565b80f3c56ff5d07d8ecb.png"
+   },
+   {
+    "t": "h",
+    "text": "Full Changelog"
+   },
+   {
+    "t": "h",
+    "text": "UI"
+   },
+   {
+    "t": "p",
+    "text": "Online Lobby Browser:"
+   },
+   {
+    "t": "p",
+    "text": "- Fixed list lobby list overflow not being hidden in the lobby browser"
+   },
+   {
+    "t": "h",
+    "text": "Game"
+   },
+   {
+    "t": "p",
+    "text": "- Fixed mortar synth upgrade name description."
+   },
+   {
+    "t": "h",
+    "text": "Balance"
+   },
+   {
+    "t": "p",
+    "text": "- Only two workers can build a building at the same time."
+   },
+   {
+    "t": "p",
+    "text": "- Second worker gives 25% boost to construction process."
+   },
+   {
+    "t": "h",
+    "text": "Rebels"
+   },
+   {
+    "t": "p",
+    "text": "- Added new unit: rebel with tau cannon."
+   },
+   {
+    "t": "p",
+    "text": "Hopper-mine upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Research time reduced from 60 sec. to 30."
+   },
+   {
+    "t": "p",
+    "text": "C4 upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Research time reduced from 55 to 24."
+   },
+   {
+    "t": "p",
+    "text": "- Price reduced from 20/40 to 20/20."
+   },
+   {
+    "t": "p",
+    "text": "Explosive bolt upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Moved back into munition depot."
+   },
+   {
+    "t": "p",
+    "text": "Scout:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 11 sec. to 15."
+   },
+   {
+    "t": "p",
+    "text": "Vort:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased initial energy from 80 to 160."
+   },
+   {
+    "t": "p",
+    "text": "- Attack cost increased from 4 energy to 18."
+   },
+   {
+    "t": "p",
+    "text": "- Vort can now detect invisible units."
+   },
+   {
+    "t": "p",
+    "text": "- Decreased stun duration on attack from 2.1 sec. to 1.05."
+   },
+   {
+    "t": "p",
+    "text": "- Antlion recall ability cooldown reduced from 22 sec. to 20."
+   },
+   {
+    "t": "p",
+    "text": "Special Ops:"
+   },
+   {
+    "t": "p",
+    "text": "- Added new unit with tau weapon."
+   },
+   {
+    "t": "p",
+    "text": "- Price reduced from 60/40 to 50/30."
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 54 to 44."
+   },
+   {
+    "t": "p",
+    "text": "Tech. center:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 35/50 to 40/40."
+   },
+   {
+    "t": "p",
+    "text": "- Requires now special ops."
+   },
+   {
+    "t": "p",
+    "text": "RPG:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 38 sec. to 30."
+   },
+   {
+    "t": "p",
+    "text": "- Requires now tech. center."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against heavy units increased from 20 to 35."
+   },
+   {
+    "t": "p",
+    "text": "Flamer:"
+   },
+   {
+    "t": "p",
+    "text": "* Attack speed reduced from 0.10 to 1.13."
+   },
+   {
+    "t": "p",
+    "text": "Rebel Heavy:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 30 to 28."
+   },
+   {
+    "t": "p",
+    "text": "- Attack speed increased from 0.09 sec. to 0.075."
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 260 to 280."
+   },
+   {
+    "t": "p",
+    "text": "- Price reduced from 45/30 to 40/25."
+   },
+   {
+    "t": "p",
+    "text": "Dog:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage increased from 45 to 50."
+   },
+   {
+    "t": "p",
+    "text": "- Can be repaired now by engineers."
+   },
+   {
+    "t": "p",
+    "text": "- Slam animation slowed down by 50%."
+   },
+   {
+    "t": "p",
+    "text": "Barracks:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 45 sec. to 38."
+   },
+   {
+    "t": "p",
+    "text": "Partisan with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 12 to 15."
+   },
+   {
+    "t": "p",
+    "text": "Junkyard:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased interval for scrap generation from 8 sec to 10."
+   },
+   {
+    "t": "p",
+    "text": "- Each junkyard can now generate scrap."
+   },
+   {
+    "t": "p",
+    "text": "Teleporter:"
+   },
+   {
+    "t": "p",
+    "text": "- Teleport ability doesn't take any requisition on use."
+   },
+   {
+    "t": "p",
+    "text": "- Building price changed from 0/60 to 60/60."
+   },
+   {
+    "t": "p",
+    "text": "- Ability cooldown increased from 16 to 40."
+   },
+   {
+    "t": "p",
+    "text": "Radio Tower:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased ability range from 6144 to 8192."
+   },
+   {
+    "t": "h",
+    "text": "Combine"
+   },
+   {
+    "t": "p",
+    "text": "Synth attribute:"
+   },
+   {
+    "t": "p",
+    "text": "- Removed all bonus damage."
+   },
+   {
+    "t": "p",
+    "text": "Loyal:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 6 sec. to 8."
+   },
+   {
+    "t": "p",
+    "text": "Crab Synth:"
+   },
+   {
+    "t": "p",
+    "text": "- Removed \"large\" and \"pulse\" attributes"
+   },
+   {
+    "t": "p",
+    "text": "- Increased damage from 4 to 14."
+   },
+   {
+    "t": "p",
+    "text": "Strider:"
+   },
+   {
+    "t": "p",
+    "text": "- Removed \"tech center\" requirement."
+   },
+   {
+    "t": "p",
+    "text": "- Added \"Pulse Cannon\" attribute: 4 damage against medium units, 3 damage against heavy units."
+   },
+   {
+    "t": "p",
+    "text": "Claw scanner:"
+   },
+   {
+    "t": "p",
+    "text": "- Can detect now invisible units."
+   },
+   {
+    "t": "p",
+    "text": "- Cost reduced from 20/30 to 20/15."
+   },
+   {
+    "t": "p",
+    "text": "Combine heavy:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased move speed from 192 to 224."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced hp from 300 to 250."
+   },
+   {
+    "t": "p",
+    "text": "Hunter:"
+   },
+   {
+    "t": "p",
+    "text": "- Splash damage radius increased from 48 to 64."
+   },
+   {
+    "t": "p",
+    "text": "Rollermine:"
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 155 to 115."
+   },
+   {
+    "t": "p",
+    "text": "Mortar Synth:"
+   },
+   {
+    "t": "p",
+    "text": "- Removed global sound on attack."
+   },
+   {
+    "t": "p",
+    "text": "Metro riot:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 15 sec. to 10."
+   },
+   {
+    "t": "p",
+    "text": "Sniper:"
+   },
+   {
+    "t": "p",
+    "text": "- Max energy reduced from 80 to 60."
+   },
+   {
+    "t": "p",
+    "text": "- Steady position time increased from 3.51 to 4.67"
+   },
+   {
+    "t": "p",
+    "text": "Special Ops:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased cost from 60/30 to 60/40."
+   },
+   {
+    "t": "p",
+    "text": "Energyball:"
+   },
+   {
+    "t": "p",
+    "text": "- Life time reduced from 1.34 sec to 1."
+   },
+   {
+    "t": "p",
+    "text": "Floor turret:"
+   },
+   {
+    "t": "p",
+    "text": "- Research time reduced from 30 to 25."
+   },
+   {
+    "t": "p",
+    "text": "- Upgrade price reduced from 30/35 to 20/20."
+   },
+   {
+    "t": "p",
+    "text": "- Price to set up a turret reduced from 20/25 to 15/20."
+   },
+   {
+    "t": "p",
+    "text": "- Attack range reduced from 704 to 640."
+   },
+   {
+    "t": "p",
+    "text": "* Headcrab canisters:"
+   },
+   {
+    "t": "p",
+    "text": "- Empty canister: range reduced from 16000 to 7680."
+   },
+   {
+    "t": "p",
+    "text": "- Poison headcrab canister: range reduced from 6512 to 5120."
+   },
+   {
+    "t": "p",
+    "text": "- Fast headcrab canister: range reduced from 4480 to 5120."
+   },
+   {
+    "t": "p",
+    "text": "- Regular headcrab canister: range increased from 4480 to 5120."
+   },
+   {
+    "t": "p",
+    "text": "* Tech. center:"
+   },
+   {
+    "t": "p",
+    "text": "- Cost increased from 60/40 to 60/50."
+   }
+  ]
+ },
+ {
+  "id": "3067485017407852715",
+  "kind": "release",
+  "title": "Lambda Wars has been released!",
+  "subtitle": "Time for 1.0",
+  "summary": "Lambda Wars release 1.0 is here! Take a look at the various new units and buildings such as the Heavy Rebel and Heavy Combine!",
+  "date": "2021-02-20T19:49:00.000Z",
+  "image": "https://clan.akamai.steamstatic.com/images/6801321/c7951f58489ef1c15dd59ccb283a0e5ab064210e.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/3067485017407852715",
+  "body": [
+   {
+    "t": "p",
+    "text": "After all these years of development Lambda Wars has finally left beta! The project started way back in 2007 and has seen huge amounts of progress since then. Over the years Lambda Wars progressed from a proof of concept into a fully fledged assymetrical RTS game with Singleplayer, Co-op and Multiplayer gamemodes."
+   },
+   {
+    "t": "p",
+    "text": "Today's update includes 4 new units, two new buildings, building remodels and a heap of bugfixed/balance tweaks. We can't wait to see your try out all of these changes, be sure to share your experiences with Lambda Wars 1.0! We'll be excitedly reading all your discussions about the update."
+   },
+   {
+    "t": "h",
+    "text": "New Units"
+   },
+   {
+    "t": "p",
+    "text": "Heavy Rebel"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/700f92750fc41358be20d330878d0625664a1042.jpg"
+   },
+   {
+    "t": "p",
+    "text": "Heavy Combine"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/3c0e4279b3f954e397c8009f681ddefc7728a604.jpg"
+   },
+   {
+    "t": "p",
+    "text": "Crab Synth"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/fb66ceab2b86ba386db989cb10eadbb89df19f9b.jpg"
+   },
+   {
+    "t": "p",
+    "text": "Mortar Synth"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/12097d345540c8b11bae0877f75dc5ecf1ae4717.jpg"
+   },
+   {
+    "t": "h",
+    "text": "New Buildings"
+   },
+   {
+    "t": "p",
+    "text": "Rebel Tech Center"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/d350e8e8caa4d07c86fc17ebdab275f38c93fb3a.jpg"
+   },
+   {
+    "t": "p",
+    "text": "Combine Tech Center"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/dc063ad4868621a44b8dabcc103cd1b0749e994c.jpg"
+   },
+   {
+    "t": "h",
+    "text": "Updated Models"
+   },
+   {
+    "t": "p",
+    "text": "Rebel Spec Ops"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/ac13e2c02fcfda8fdbd41e492de350094b88107c.jpg"
+   },
+   {
+    "t": "p",
+    "text": "Rebel Triage Center"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/d2758292991c1daa938e88e80ea18de78051bd76.jpg"
+   },
+   {
+    "t": "p",
+    "text": "Combine Garrison"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/9b72a64b67000e14a7f28f76d472565a2ffaacdd.jpg"
+   },
+   {
+    "t": "p",
+    "text": "Combine Mech Factory"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/ef32eba30f59663c8dd254d22113fe6081f365f3.jpg"
+   },
+   {
+    "t": "p",
+    "text": "Combine Mortar"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/518d16f143854194a3703b48e5f007cf004948b4.jpg"
+   },
+   {
+    "t": "h",
+    "text": "Full Changelog"
+   },
+   {
+    "t": "h",
+    "text": "Game"
+   },
+   {
+    "t": "p",
+    "text": "- Added new models for rebel special ops, triage center."
+   },
+   {
+    "t": "p",
+    "text": "- Added new models for comb. garrison, mech center, mortar."
+   },
+   {
+    "t": "p",
+    "text": "- Added game timer. It starts after preparing screen."
+   },
+   {
+    "t": "p",
+    "text": "- Added production sounds for the buildings: Vort. Den, Combine Special Ops."
+   },
+   {
+    "t": "p",
+    "text": "- Added new event notification voice lines for both the combine and rebels, voiced by Kungfoocheese, BlitherPaladin."
+   },
+   {
+    "t": "p",
+    "text": "- Rollermines now become red on death."
+   },
+   {
+    "t": "p",
+    "text": "- Stalker can't be turned into zombie now."
+   },
+   {
+    "t": "p",
+    "text": "- Dropships now have idle animations."
+   },
+   {
+    "t": "p",
+    "text": "- Updated Korean localization."
+   },
+   {
+    "t": "p",
+    "text": "- Updated Russian localization."
+   },
+   {
+    "t": "h",
+    "text": "Fixes"
+   },
+   {
+    "t": "p",
+    "text": "- Scanners and Clawscanners now have selection sounds."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed frag grenade bug when unit could ignore ability cooldown."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed patrol command."
+   },
+   {
+    "t": "p",
+    "text": "- An attempt to fix metro riot and hunter game crashes."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed grenade price when sometimes units could get grenades for free."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed falling animations for stalkers and zombines."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed flamethrowers and molotovs couldn't attack when inside bunkers."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed error in overrun gamemode when comb. bunker required garrison. Now bunker requires tech. level 2."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed vort. antlions when they could sometimes stuck underground."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed scout infiltrate sound, which could play when you don't have energy to use ability."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed Rebel Medic healing ability, which had broken cooldown."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed dog's slam ability which could be used while unit is moving."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed shield gen. connections."
+   },
+   {
+    "t": "h",
+    "text": "Maps"
+   },
+   {
+    "t": "p",
+    "text": "hlw_uzvara:"
+   },
+   {
+    "t": "p",
+    "text": "- Updated map design;"
+   },
+   {
+    "t": "p",
+    "text": "- Added two new ways, which are blocked by destructible walls."
+   },
+   {
+    "t": "p",
+    "text": "- Minor bug fixes."
+   },
+   {
+    "t": "h",
+    "text": "Balance"
+   },
+   {
+    "t": "p",
+    "text": "Control points:"
+   },
+   {
+    "t": "p",
+    "text": "- Lvl 2 now gives 60 req.(76 req. before) per 1 min. as HQ does."
+   },
+   {
+    "t": "p",
+    "text": "- Lvl 1 cost reduced from 30/15 to 25/15."
+   },
+   {
+    "t": "p",
+    "text": "- Lvl 2 cost reduced from 40/30 to 35/30."
+   },
+   {
+    "t": "p",
+    "text": "Mount. turrets now require Armory/Munition Depot."
+   },
+   {
+    "t": "p",
+    "text": "Added new attribute 'large' for Dogs and Striders."
+   },
+   {
+    "t": "p",
+    "text": "Grenades:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage radius reduced from 320 to 256."
+   },
+   {
+    "t": "p",
+    "text": "Pulse attribute:"
+   },
+   {
+    "t": "p",
+    "text": "- Removed bonus damage against metal units."
+   },
+   {
+    "t": "p",
+    "text": "Metal attribute:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage from 'plasma' reduced by 50%."
+   },
+   {
+    "t": "p",
+    "text": "AR2:"
+   },
+   {
+    "t": "p",
+    "text": "- Attack speed changed from 0.09 sec to 0.08."
+   },
+   {
+    "t": "p",
+    "text": "- Reload speed changed from 0.04-0.05 to 0.03-0.04."
+   },
+   {
+    "t": "h",
+    "text": "Rebels"
+   },
+   {
+    "t": "p",
+    "text": "- Added new unit at Special Ops building - Heavy Rebel."
+   },
+   {
+    "t": "p",
+    "text": "Tech Center:"
+   },
+   {
+    "t": "p",
+    "text": "- Added new building - Tech. Center(Made by Spok)"
+   },
+   {
+    "t": "p",
+    "text": "- Explosive bolts moved to the new building from munition depot."
+   },
+   {
+    "t": "p",
+    "text": "- C4 upgrade moved to the new building from munition depot."
+   },
+   {
+    "t": "p",
+    "text": "- Hopper Mines."
+   },
+   {
+    "t": "p",
+    "text": "Partisan with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 19 sec. to 12."
+   },
+   {
+    "t": "p",
+    "text": "Partisan with molotov:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 17 sec. to 14."
+   },
+   {
+    "t": "p",
+    "text": "Stink-bomb:"
+   },
+   {
+    "t": "p",
+    "text": "- Cooldown increased from 1.82 to 6."
+   },
+   {
+    "t": "p",
+    "text": "- Stink bomb duration increased from 1.32 to 3."
+   },
+   {
+    "t": "p",
+    "text": "Partisans:"
+   },
+   {
+    "t": "p",
+    "text": "- Move speed increased from 208 to 224."
+   },
+   {
+    "t": "p",
+    "text": "Dog:"
+   },
+   {
+    "t": "p",
+    "text": "- Jump and slam damage reduced from 230 to 180."
+   },
+   {
+    "t": "p",
+    "text": "- Added bonus damage to jump and slam abilities: +50 against light and meduim units."
+   },
+   {
+    "t": "p",
+    "text": "- Increased bonus damage for jump and slam abilities from 150 to 200 against synth units."
+   },
+   {
+    "t": "p",
+    "text": "RPG:"
+   },
+   {
+    "t": "p",
+    "text": "- Base damage reduced from 35 to 25."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against heavy units reduced from 35 to 20."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against synth/metal units increased from 90 to 100."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against buildings increased from 70 to 80."
+   },
+   {
+    "t": "p",
+    "text": "Munition Depot:"
+   },
+   {
+    "t": "p",
+    "text": "-Health increased from 500 to 750."
+   },
+   {
+    "t": "p",
+    "text": "-Explosive bolt upgrade: now requires special ops."
+   },
+   {
+    "t": "p",
+    "text": "-C4 upgrade: requires now special ops."
+   },
+   {
+    "t": "p",
+    "text": "-Hopper Mines upgrade: requires now special ops."
+   },
+   {
+    "t": "p",
+    "text": "Vortigaunt:"
+   },
+   {
+    "t": "p",
+    "text": "- Price reduced from 60/55 to 40/50."
+   },
+   {
+    "t": "p",
+    "text": "Vortigaunt Den:"
+   },
+   {
+    "t": "p",
+    "text": "- Price reduced from 50/70 to 50/50."
+   },
+   {
+    "t": "p",
+    "text": "- Has now 100% chance to stun a target."
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 500 to 800."
+   },
+   {
+    "t": "p",
+    "text": "Triage center:"
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 500 to 600."
+   },
+   {
+    "t": "p",
+    "text": "Teleporter:"
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 500 to 600."
+   },
+   {
+    "t": "p",
+    "text": "Spec. Ops:"
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 600 to 800."
+   },
+   {
+    "t": "p",
+    "text": "Barracks:"
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 600 to 700."
+   },
+   {
+    "t": "p",
+    "text": "Radio Tower:"
+   },
+   {
+    "t": "p",
+    "text": "- Scan doesn't have now global range, now it's 6144 range."
+   },
+   {
+    "t": "h",
+    "text": "Combine"
+   },
+   {
+    "t": "p",
+    "text": "- Added new units at Synth Factory - Mortar Synth and Crab Synth."
+   },
+   {
+    "t": "p",
+    "text": "- Added new unit at Special Ops building - Combine Heavy."
+   },
+   {
+    "t": "p",
+    "text": "Tech Center:"
+   },
+   {
+    "t": "p",
+    "text": "- Added new building - Tech. Center (Made by Spok), which has new upgrades for units:"
+   },
+   {
+    "t": "p",
+    "text": "- Added new upgrade, which makes clawscanner's hopper-mines invisible for enemies."
+   },
+   {
+    "t": "p",
+    "text": "- Added move and attack upgrade for Mortar Synth unit: increases move speed by 25% and increases attack speed by 1 second."
+   },
+   {
+    "t": "p",
+    "text": "- Strider cannon upgrade moved into this building."
+   },
+   {
+    "t": "p",
+    "text": "- Population upgrade takes 0 seconds again."
+   },
+   {
+    "t": "p",
+    "text": "Metrocop with Pistol:"
+   },
+   {
+    "t": "p",
+    "text": "- Builtime reduced from 19 sec. to 15."
+   },
+   {
+    "t": "p",
+    "text": "Metro riot:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 17 to 15."
+   },
+   {
+    "t": "p",
+    "text": "Combine Elite:"
+   },
+   {
+    "t": "p",
+    "text": "- Price reduced back to 50/20 from 50/30."
+   },
+   {
+    "t": "p",
+    "text": "- Energyball costs 10 energy again."
+   },
+   {
+    "t": "p",
+    "text": "Sniper:"
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against medium units increased from 10 to 100."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against heavy units increased from 20 to 60."
+   },
+   {
+    "t": "p",
+    "text": "- Attack range reduced from 1280 to 1152."
+   },
+   {
+    "t": "p",
+    "text": "Manhack:"
+   },
+   {
+    "t": "p",
+    "text": "- Added 'metal' attribute."
+   },
+   {
+    "t": "p",
+    "text": "Scanner:"
+   },
+   {
+    "t": "p",
+    "text": "- Added 'metal' attribute."
+   },
+   {
+    "t": "p",
+    "text": "Hunter:"
+   },
+   {
+    "t": "p",
+    "text": "- Added new attribute: 'flechette', gives 7 extra damage against units, which have 'large' attribute."
+   },
+   {
+    "t": "p",
+    "text": "Rollermine:"
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 115 to 155."
+   },
+   {
+    "t": "p",
+    "text": "Energy cell:"
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 200 to 250."
+   },
+   {
+    "t": "p",
+    "text": "Mech. Factory:"
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 450 to 500."
+   },
+   {
+    "t": "p",
+    "text": "- Requires now garrison again."
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 45 sec. to 23."
+   },
+   {
+    "t": "p",
+    "text": "Armory:"
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 500 to 750."
+   },
+   {
+    "t": "p",
+    "text": "Scanner:"
+   },
+   {
+    "t": "p",
+    "text": "- Added metal attribute."
+   },
+   {
+    "t": "p",
+    "text": "- Flash radius increased from 512 to 640."
+   },
+   {
+    "t": "p",
+    "text": "Regeneration post:"
+   },
+   {
+    "t": "p",
+    "text": "- Requires now Armory."
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 300 to 250."
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 896 to 640."
+   },
+   {
+    "t": "p",
+    "text": "Power generator:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 12 sec. to 17."
+   },
+   {
+    "t": "p",
+    "text": "- HP increased from 220 to 250."
+   },
+   {
+    "t": "p",
+    "text": "Garrison:"
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 600 to 700."
+   },
+   {
+    "t": "p",
+    "text": "Spec. Ops:"
+   },
+   {
+    "t": "p",
+    "text": "- Health increased increased from 500 to 750."
+   },
+   {
+    "t": "p",
+    "text": "Synth factory:"
+   },
+   {
+    "t": "p",
+    "text": "-Health increased from 800 to 1100."
+   },
+   {
+    "t": "p",
+    "text": "Combine Elite:"
+   },
+   {
+    "t": "p",
+    "text": "- Move speed increased from 192 to 208."
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 300 to 250."
+   },
+   {
+    "t": "p",
+    "text": "Metropolice with pistol:"
+   },
+   {
+    "t": "p",
+    "text": "- Move speed changed from 216 to 232."
+   },
+   {
+    "t": "p",
+    "text": "Metropolice with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Move speed changed from 208 to 224."
+   },
+   {
+    "t": "p",
+    "text": "* Strider max energy upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Research time changed from 90 sec. to 56."
+   }
+  ]
+ },
+ {
+  "id": "2921102810952525900",
+  "kind": "update",
+  "title": "Lambda Wars Patch 30 August 2020 (3.17a)",
+  "subtitle": "",
+  "summary": "Fixes:",
+  "date": "2020-09-02T16:37:00.000Z",
+  "image": null,
+  "url": "https://store.steampowered.com/news/app/270370/view/2921102810952525900",
+  "body": [
+   {
+    "t": "p",
+    "text": "Fixes:"
+   },
+   {
+    "t": "p",
+    "text": "- Security fixes to client/server file transfers."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed \"Out of thread ids\" error when launching Alien Swarm on a computer with 32 or more logical processors ."
+   },
+   {
+    "t": "p",
+    "text": "Balance:"
+   },
+   {
+    "t": "p",
+    "text": "Units with AR2:"
+   },
+   {
+    "t": "p",
+    "text": "- Attack speed increased from 0.11 to 0.09."
+   },
+   {
+    "t": "p",
+    "text": "Rebels:"
+   },
+   {
+    "t": "p",
+    "text": "Flamethrower:"
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 350 to 270."
+   },
+   {
+    "t": "p",
+    "text": "- Attack range increased from 320 to 384."
+   },
+   {
+    "t": "p",
+    "text": "- Can attack while moving."
+   },
+   {
+    "t": "p",
+    "text": "Mount. turret:"
+   },
+   {
+    "t": "p",
+    "text": "- Cost changed from 17/10 to 27/0."
+   },
+   {
+    "t": "p",
+    "text": "Combine:"
+   },
+   {
+    "t": "p",
+    "text": "Mount. turret:"
+   },
+   {
+    "t": "p",
+    "text": "- Cost changed from 15/8 to 23/0."
+   },
+   {
+    "t": "p",
+    "text": "Combine Elite:"
+   },
+   {
+    "t": "p",
+    "text": "- Energyball recharge increased from 20 sec. to 50."
+   },
+   {
+    "t": "p",
+    "text": "- Energyball lifetime reduced from 2.67 to 1.34."
+   },
+   {
+    "t": "p",
+    "text": "Energy ball:"
+   },
+   {
+    "t": "p",
+    "text": "- Ability cost changed from 30/15 to 30/30."
+   },
+   {
+    "t": "p",
+    "text": "- Research time increased from 38 sec. to 67."
+   }
+  ]
+ },
+ {
+  "id": "2418943841676248993",
+  "kind": "update",
+  "title": "Lambda Wars Patch June 10th, 2020 - 3.16a",
+  "subtitle": "Time for a new 1v1 map!",
+  "summary": "1v1 fans rejoice, because we have a new map ready to be played! hlw_ruins is the latest addition to our roster of multiplayer maps. The map takes you to a war ridden city which is in ruins, hence the name. It has 6 capture points and various locations to gather scrap.",
+  "date": "2020-06-10T15:28:00.000Z",
+  "image": "https://clan.akamai.steamstatic.com/images/6801321/64f5271ebf1ac820635b9d8474f42960255e3015.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/2418943841676248993",
+  "body": [
+   {
+    "t": "p",
+    "text": "1v1 fans rejoice, because we have a new map ready to be played! hlw_ruins is the latest addition to our roster of multiplayer maps. The map takes you to a war ridden city which is in ruins, hence the name. It has 6 capture points and various locations to gather scrap."
+   },
+   {
+    "t": "p",
+    "text": "This patch shifts the balance quite a bit again with various changes. These changes can be seen below in the patch notes. Be sure to give us your feedback about the new map, balance tweaks and changes!"
+   },
+   {
+    "t": "p",
+    "text": "hlw_ruins screenshots"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/67bdbea5c400de2a44822314a4e6d7f0478e296a.png"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/1a2f665f023992d26e65728621b0060bf226882a.png"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/6c2e59b7b0707ac52f3ebc25b92b369d6c504779.png"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/849fbdf690287e028b43da38c7cccd63484944e5.png"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/fb4988ffd27d08b0bc376a9aed72c38af75314dc.png"
+   },
+   {
+    "t": "h",
+    "text": "Patch Notes"
+   },
+   {
+    "t": "h",
+    "text": "Maps:"
+   },
+   {
+    "t": "p",
+    "text": "- Added new 1v1 map: hlw_ruins."
+   },
+   {
+    "t": "p",
+    "text": "- Updated or_desert."
+   },
+   {
+    "t": "h",
+    "text": "Balance:"
+   },
+   {
+    "t": "p",
+    "text": "Upgrades:"
+   },
+   {
+    "t": "p",
+    "text": "Rebel AR2 weapon upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 20/35 to 20/25."
+   },
+   {
+    "t": "p",
+    "text": "Rebel SG weapon upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 25/25 to 25/15."
+   },
+   {
+    "t": "p",
+    "text": "Combine SG weapon upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 25/15 to 25/10."
+   },
+   {
+    "t": "p",
+    "text": "Combine AR2 weapon upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 20/30 to 20/20."
+   },
+   {
+    "t": "p",
+    "text": "Explosive bolt upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Price reduced from 30/20 to 25/20."
+   },
+   {
+    "t": "p",
+    "text": "Medic SMG upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Price reduce from 30/20 to 20/15."
+   },
+   {
+    "t": "p",
+    "text": "Smoke grenade:"
+   },
+   {
+    "t": "p",
+    "text": "- Recharge time reduced from 30 sec. to 20."
+   },
+   {
+    "t": "p",
+    "text": "- Throw range reduced from 1000 to 896."
+   },
+   {
+    "t": "p",
+    "text": "- Removed cost to use smoke grenade."
+   },
+   {
+    "t": "p",
+    "text": "Units with SG:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage reduced from 50 to 40."
+   },
+   {
+    "t": "p",
+    "text": "- Amount of bullets reduced from 10 to 8."
+   },
+   {
+    "t": "p",
+    "text": "Synth attribute:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage from 'bullet' and 'ar2' reduced from 0.5 to 0.25."
+   },
+   {
+    "t": "p",
+    "text": "Rebels:"
+   },
+   {
+    "t": "p",
+    "text": "Partisan with molotov:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 16 sec. to 17."
+   },
+   {
+    "t": "p",
+    "text": "Partisan with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 15 sec. to 19."
+   },
+   {
+    "t": "p",
+    "text": "Rebel with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 24 sec. to 22."
+   },
+   {
+    "t": "p",
+    "text": "Rebel with SG:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 30/5 to 35/5."
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 22 sec. to 24."
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 832 to 768."
+   },
+   {
+    "t": "p",
+    "text": "Rebel with AR2:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 26 sec. to 24."
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 896 to 832."
+   },
+   {
+    "t": "p",
+    "text": "Rebel Medic:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 15/20 to 30/10."
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 24 sec. to 22."
+   },
+   {
+    "t": "p",
+    "text": "Rebel Veteran:"
+   },
+   {
+    "t": "p",
+    "text": "- Attack distance reduced from 1216 to 1157."
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 960 to 896."
+   },
+   {
+    "t": "p",
+    "text": "- Damage reduced from 55 to 50."
+   },
+   {
+    "t": "p",
+    "text": "- Removed bonus damage against heavy units(elites flamers)."
+   },
+   {
+    "t": "p",
+    "text": "- Removed cost to launch explosive bolt."
+   },
+   {
+    "t": "p",
+    "text": "- Explosive bolt recharge reduced from 30 sec. to 18."
+   },
+   {
+    "t": "p",
+    "text": "- Explosive bolt damage reduced from 200 to 150."
+   },
+   {
+    "t": "p",
+    "text": "Rebel Saboteur:"
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 960 to 896."
+   },
+   {
+    "t": "p",
+    "text": "Rebel Flamer:"
+   },
+   {
+    "t": "p",
+    "text": "- Removed bonus damage against buildings."
+   },
+   {
+    "t": "p",
+    "text": "Combine:"
+   },
+   {
+    "t": "p",
+    "text": "Metro riot:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 15 sec. to 17."
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 832 to 768."
+   },
+   {
+    "t": "p",
+    "text": "Metrocop with pistol:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 17 sec. to 19."
+   },
+   {
+    "t": "p",
+    "text": "Metrocop with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 17 sec. to 21."
+   },
+   {
+    "t": "p",
+    "text": "Floor turret:"
+   },
+   {
+    "t": "p",
+    "text": "- Removed 'building' attribute."
+   },
+   {
+    "t": "p",
+    "text": "- Added 'defence' attribute."
+   },
+   {
+    "t": "p",
+    "text": "- Added 'pulse' attribute."
+   },
+   {
+    "t": "p",
+    "text": "Combine with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 25 sec. to 23."
+   },
+   {
+    "t": "p",
+    "text": "Combine with SG:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 40/10 to 45/7."
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 23 sec. to 25."
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 832 to 768."
+   },
+   {
+    "t": "p",
+    "text": "Combine with AR2:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 45/15 to 45/12"
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 26 sec. to 25."
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 896 to 832."
+   },
+   {
+    "t": "p",
+    "text": "Sniper:"
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 160 to 190."
+   },
+   {
+    "t": "p",
+    "text": "- Change attack speed from 3.2 to 2.23."
+   },
+   {
+    "t": "p",
+    "text": "- Damage reduced from 80 to 70."
+   },
+   {
+    "t": "p",
+    "text": "- Removed damage against light units."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against medium units reduced from 20 to 10."
+   },
+   {
+    "t": "p",
+    "text": "- Damage against heavy units changed from 40 to 20."
+   },
+   {
+    "t": "p",
+    "text": "Combine Elite:"
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 960 to 896."
+   },
+   {
+    "t": "p",
+    "text": "- Cost increased from 50/20 to 50/30."
+   },
+   {
+    "t": "p",
+    "text": "- Removed cost to launch energyball."
+   },
+   {
+    "t": "p",
+    "text": "- Increased energy ball speed from 1000 to 1500."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced ball life time from 4 sec. to 2.67."
+   },
+   {
+    "t": "p",
+    "text": "Hunter:"
+   },
+   {
+    "t": "p",
+    "text": "- Jump recharge increased from 3.5 sec. to 6."
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 400 to 300."
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 1024 to 896."
+   },
+   {
+    "t": "p",
+    "text": "Strider:"
+   },
+   {
+    "t": "p",
+    "text": "- View distance increased from 832 to 896."
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 1250 to 1125."
+   },
+   {
+    "t": "p",
+    "text": "- Cannon ability: damage radius reduced from 192 to 128."
+   },
+   {
+    "t": "p",
+    "text": "- Cannon ability: damage increased from 325 to 350."
+   },
+   {
+    "t": "p",
+    "text": "- Cannon ability: range reduced from 1152 to 1024."
+   },
+   {
+    "t": "p",
+    "text": "Buildings:"
+   },
+   {
+    "t": "p",
+    "text": "Barrel Trap:"
+   },
+   {
+    "t": "p",
+    "text": "- Ability recharge changed from 8 sec. to 12"
+   },
+   {
+    "t": "p",
+    "text": "- Removed launch cost."
+   },
+   {
+    "t": "p",
+    "text": "Mortar:"
+   },
+   {
+    "t": "p",
+    "text": "- View distance increased from 640 to 768."
+   },
+   {
+    "t": "p",
+    "text": "- Attack distance reduced from 1792 to 1280."
+   },
+   {
+    "t": "p",
+    "text": "- Initial amount of energy increased from 30 energy to 35."
+   },
+   {
+    "t": "p",
+    "text": "- Ability cost increased from 35 energy to 40."
+   },
+   {
+    "t": "p",
+    "text": "Combine mount. turret:"
+   },
+   {
+    "t": "p",
+    "text": "- Priced reduced from 20/8 to 15/8."
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 12 sec. to 9."
+   },
+   {
+    "t": "p",
+    "text": "Rebel mount. turret:"
+   },
+   {
+    "t": "p",
+    "text": "- Price reduced from 25/10 to 17/10."
+   },
+   {
+    "t": "h",
+    "text": "Misc:"
+   },
+   {
+    "t": "p",
+    "text": "- Added death sound to mortar."
+   }
+  ]
+ },
+ {
+  "id": "2221909455000734620",
+  "kind": "update",
+  "title": "Lambda Wars Patch May 26th, 2020 - 3.15a",
+  "subtitle": "New Community Overrun map and Fixes",
+  "summary": "Patch 3.15a brings a new map for the overrun fans, rebel tutorial fix, various bugfixes and balance tweaks!",
+  "date": "2020-05-26T20:07:00.000Z",
+  "image": "https://clan.akamai.steamstatic.com/images/6801321/5c9674f9ee99353c89c763a84a7f4845acdded38.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/2221909455000734620",
+  "body": [
+   {
+    "t": "p",
+    "text": "Patch 3.15a brings a new map for the overrun fans, rebel tutorial fix, various bugfixes and balance tweaks. Be sure to take a look at the patchnotes below!"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/1da58112327139157bf73ebe00aff356acd954f6.png"
+   },
+   {
+    "t": "p",
+    "text": "or_desert (by Akos223)"
+   },
+   {
+    "t": "h",
+    "text": "Patch notes"
+   },
+   {
+    "t": "h",
+    "text": "Maps"
+   },
+   {
+    "t": "p",
+    "text": "- Added new community map called or_desert (Made by Akos223)."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed rebel level turorial."
+   },
+   {
+    "t": "p",
+    "text": "- Updated: hlw_skyfight, or_hot_sand."
+   },
+   {
+    "t": "p",
+    "text": "hlw_uzvara:"
+   },
+   {
+    "t": "p",
+    "text": "- Added a little detail."
+   },
+   {
+    "t": "p",
+    "text": "- Added new lighting."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed minor bugs."
+   },
+   {
+    "t": "h",
+    "text": "Balance"
+   },
+   {
+    "t": "p",
+    "text": "- Removed view distance for combine dropships."
+   },
+   {
+    "t": "p",
+    "text": "- Reb. Barracks now requires billet instead of junkyard."
+   },
+   {
+    "t": "p",
+    "text": "Medic: Heal ability can no longer be used on the unit itself."
+   },
+   {
+    "t": "p",
+    "text": "Acid antlion: Attack range reduced from 750 to 704."
+   },
+   {
+    "t": "p",
+    "text": "Vort: Dispel range increased from 448 to 512.(More chances now to stun units with SG)."
+   },
+   {
+    "t": "p",
+    "text": "barricade: added \"defense\" attribute."
+   },
+   {
+    "t": "p",
+    "text": "Metropolice: price for weapon switch from pistol to SMG changed from 15/7 to 12/0."
+   },
+   {
+    "t": "h",
+    "text": "Misc"
+   },
+   {
+    "t": "p",
+    "text": "- Fixed lag spike when attacking certain units or buildings, or when ordering constructors to repair a building."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed Rebel veteran not being able to switch enemy targets while in steady position as well as not being able to shoot from garrisoned buildings."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed various units not waiting for their attack animations to finish before switching orders."
+   },
+   {
+    "t": "p",
+    "text": "- Added death sounds to shield generator."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed cancel ability on multiple buildings being constructed only canceling half due the units list being modified during the loop."
+   },
+   {
+    "t": "p",
+    "text": "- The burning effect on the molotov in air no longer causes damage to units. Damage is only caused when burning on the ground."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed molotovs not doing any damage against buildings."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed: unable to move Vortigaunt when doing dispel ability during attack animation."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed glow effects not directly disappearing when a Vortigaunt is killed."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed: units could attack not fortified control points."
+   },
+   {
+    "t": "p",
+    "text": "Localization:"
+   },
+   {
+    "t": "p",
+    "text": "- Updated Czech translations, provided by Lukyn150."
+   },
+   {
+    "t": "p",
+    "text": "- Updated Russian localization."
+   },
+   {
+    "t": "p",
+    "text": "(These notes also include changes from Patch 3.15b)"
+   }
+  ]
+ },
+ {
+  "id": "3363571429856795387",
+  "kind": "update",
+  "title": "Lambda Wars Patch May 16th, 2020 - 3.14a",
+  "subtitle": "The Patch that delivers the new Combine Spec Ops Model",
+  "summary": "Patch 3.14a brings the new animated Combine Spec Ops model, some map changes and a heap of balance changes.",
+  "date": "2020-05-16T18:27:00.000Z",
+  "image": "https://clan.akamai.steamstatic.com/images/6801321/8ba53df5356cf8a468e76d1619f07f629aab3115.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/3363571429856795387",
+  "body": [
+   {
+    "t": "p",
+    "text": "We've been hard at work on patch 3.14a. The most notable change is the rework of the Combine Spec Ops Model, we feel like it oozes the Combine menacing design. Maps such as city16, skyfight and uzvara have seen some changes and optimizations. And lastly this patch introduces a heap of rebalances and bugfixes. Feel free to check out the Full patchnotes below."
+   },
+   {
+    "t": "p",
+    "text": "The New Combine Spec Ops Model"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/6fe23b927e1ec30dc80e27426f57dd4a50c7c707.png"
+   },
+   {
+    "t": "p",
+    "text": "(Made by Spok)"
+   },
+   {
+    "t": "h",
+    "text": "Maps"
+   },
+   {
+    "t": "p",
+    "text": "hlw_city16:"
+   },
+   {
+    "t": "p",
+    "text": "- Added Combine and Rebel roadblocks"
+   },
+   {
+    "t": "p",
+    "text": "- Added cover points"
+   },
+   {
+    "t": "p",
+    "text": "hlw_skyfight:"
+   },
+   {
+    "t": "p",
+    "text": "- Optimizations"
+   },
+   {
+    "t": "p",
+    "text": "hlw_uzvara."
+   },
+   {
+    "t": "h",
+    "text": "Models"
+   },
+   {
+    "t": "p",
+    "text": "- Updated combine garrison model."
+   },
+   {
+    "t": "p",
+    "text": "- New combine model with animations for special ops. building (Made by Spok)."
+   },
+   {
+    "t": "h",
+    "text": "Balance"
+   },
+   {
+    "t": "p",
+    "text": "Control points:"
+   },
+   {
+    "t": "p",
+    "text": "- Level 1 now gives you 2 requisition again instead 1."
+   },
+   {
+    "t": "p",
+    "text": "Upgrades:"
+   },
+   {
+    "t": "p",
+    "text": "AR2 Upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Research time reduced from 82 to 72."
+   },
+   {
+    "t": "p",
+    "text": "Medic healrate upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Research time reduced from 80 sec. to 35."
+   },
+   {
+    "t": "p",
+    "text": "- Price reduced from 50/0 to 25/10."
+   },
+   {
+    "t": "p",
+    "text": "Medic regenerate upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Research time reduced from 80 sec. to 35."
+   },
+   {
+    "t": "p",
+    "text": "- Price reduced from 50/0 to 25/10."
+   },
+   {
+    "t": "p",
+    "text": "Medic maxenergy upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Research time reduced from 80 sec. to 35."
+   },
+   {
+    "t": "p",
+    "text": "- Price reduced from 50/0 to 25/10."
+   },
+   {
+    "t": "p",
+    "text": "New Medic upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Rebel Medic SMG1 upgrade."
+   },
+   {
+    "t": "p",
+    "text": "Combine Pop. Upgrade:"
+   },
+   {
+    "t": "p",
+    "text": "- Level 1 price reduced from 50 to 40."
+   },
+   {
+    "t": "p",
+    "text": "- Level 1 now will take 10 seconds to be researched."
+   },
+   {
+    "t": "p",
+    "text": "- Level 2 price reduced from 100 to 70."
+   },
+   {
+    "t": "p",
+    "text": "- Level 2 now will take 12 seconds to be researched."
+   },
+   {
+    "t": "p",
+    "text": "- Level 3 price reduced from 200 to 125."
+   },
+   {
+    "t": "p",
+    "text": "- Level 3 now will take 15 seconds to be researched."
+   },
+   {
+    "t": "p",
+    "text": "- Level 4 price reduced from 200 to 125."
+   },
+   {
+    "t": "p",
+    "text": "- Level 4 now will take 19 seconds to be researched."
+   },
+   {
+    "t": "p",
+    "text": "Attributes:"
+   },
+   {
+    "t": "p",
+    "text": "metal(dog, rollermines): removed bonus damage against light units."
+   },
+   {
+    "t": "p",
+    "text": "plasma(snipers, veterans): reduced damage against meduim unitsfrom 35 to 20; reduced damage against heavy units from 25 to 20."
+   },
+   {
+    "t": "h",
+    "text": "Units"
+   },
+   {
+    "t": "p",
+    "text": "Units with SG:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage increased from 40 to 50."
+   },
+   {
+    "t": "p",
+    "text": "Units with AR2:"
+   },
+   {
+    "t": "p",
+    "text": "- Attack speed reduced from 0.1 to 0.11."
+   },
+   {
+    "t": "p",
+    "text": "- Units with ar2 make now 3 shots."
+   },
+   {
+    "t": "p",
+    "text": "Rebels:"
+   },
+   {
+    "t": "p",
+    "text": "Partisans:"
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 70 to 50."
+   },
+   {
+    "t": "p",
+    "text": "Partisan with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 12/3 to 12/0."
+   },
+   {
+    "t": "p",
+    "text": "Partisan with molotov:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 10/2 to 10/0."
+   },
+   {
+    "t": "p",
+    "text": "Medic:"
+   },
+   {
+    "t": "p",
+    "text": "- Unit build time increased from 23 sec. to 24."
+   },
+   {
+    "t": "p",
+    "text": "- Unit view distance reduced from 896 to 768."
+   },
+   {
+    "t": "p",
+    "text": "- Can now research an SMG1 in Triage Center."
+   },
+   {
+    "t": "p",
+    "text": "Veteran:"
+   },
+   {
+    "t": "p",
+    "text": "- Pop. cap. reduced from 3 to 2."
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 150 to 180."
+   },
+   {
+    "t": "p",
+    "text": "- Preparation time before unit can attack reduced from 3.51 sec. to 1.8 sec."
+   },
+   {
+    "t": "p",
+    "text": "- Doesn't now require triage center."
+   },
+   {
+    "t": "p",
+    "text": "- Explosive Bolt price reduced from 6 scrap to 5."
+   },
+   {
+    "t": "p",
+    "text": "- Explosive bolt damage reduced from 240 to 200."
+   },
+   {
+    "t": "p",
+    "text": "- Explosive bolt now requires to be researched in munition depot."
+   },
+   {
+    "t": "p",
+    "text": "RPG:"
+   },
+   {
+    "t": "p",
+    "text": "- Unit price reduced from 40/40 to 40/30."
+   },
+   {
+    "t": "p",
+    "text": "Dog:"
+   },
+   {
+    "t": "p",
+    "text": "- Moved from Vort. den to junkyard."
+   },
+   {
+    "t": "p",
+    "text": "- Requires now Vort. den."
+   },
+   {
+    "t": "p",
+    "text": "- Price reduced from 80/100 to 80/80"
+   },
+   {
+    "t": "p",
+    "text": "- Damage insreased from 35 to 45."
+   },
+   {
+    "t": "p",
+    "text": "- Removed bonus damage against light units."
+   },
+   {
+    "t": "p",
+    "text": "Combine:"
+   },
+   {
+    "t": "p",
+    "text": "Metropolice with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Deploy manhack ability: reduced recharge time from 120 sec. to 30."
+   },
+   {
+    "t": "p",
+    "text": "- Prica changed from 25/5 to 20/0."
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 20 sec. to 17."
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 160 to 140"
+   },
+   {
+    "t": "p",
+    "text": "Metropolice with pistol:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 18/1 to 15/0."
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 832 to 768."
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 20 sec. to 17."
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 160 to 140"
+   },
+   {
+    "t": "p",
+    "text": "Hopper mine:"
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 100 to 90."
+   },
+   {
+    "t": "p",
+    "text": "Roller mine:"
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 135 to 115."
+   },
+   {
+    "t": "p",
+    "text": "Manhack:"
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 30 to 35."
+   },
+   {
+    "t": "p",
+    "text": "ClawScanner:"
+   },
+   {
+    "t": "p",
+    "text": "- View distance increased from 1152 to 1280."
+   },
+   {
+    "t": "p",
+    "text": "Elite combine:"
+   },
+   {
+    "t": "p",
+    "text": "- Cost reduced from 60/20 to 50/20."
+   },
+   {
+    "t": "p",
+    "text": "- Doesn't require now SG unlock."
+   },
+   {
+    "t": "p",
+    "text": "- Weapon switch time reduced from 2 sec. to 1 sec."
+   },
+   {
+    "t": "p",
+    "text": "- Energy sphere now requires to be researched in munition depot."
+   },
+   {
+    "t": "p",
+    "text": "Sniper:"
+   },
+   {
+    "t": "p",
+    "text": "- Preparation time before unit can attack reduced from 4.98 sec. to 3.51 sec."
+   },
+   {
+    "t": "p",
+    "text": "- Attack speed increased from 2.75 sec. to 2.63 sec."
+   },
+   {
+    "t": "p",
+    "text": "Strider:"
+   },
+   {
+    "t": "p",
+    "text": "- Unit price reduced from 100/100 to 100/80."
+   },
+   {
+    "t": "h",
+    "text": "Buildings"
+   },
+   {
+    "t": "p",
+    "text": "Rebels:"
+   },
+   {
+    "t": "p",
+    "text": "Junkyard:"
+   },
+   {
+    "t": "p",
+    "text": "- Scrap generation interval increased from 5 sec. to 8."
+   },
+   {
+    "t": "p",
+    "text": "Munition Depot:"
+   },
+   {
+    "t": "p",
+    "text": "- Added new ability upgrade: explosive bolt for veterans. It takes 44 seconds to be researched; 30/20 upgrade price."
+   },
+   {
+    "t": "p",
+    "text": "Radio Tower:"
+   },
+   {
+    "t": "p",
+    "text": "- Auto-detection range increased from 192 to 256."
+   },
+   {
+    "t": "p",
+    "text": "Rebel barracks:"
+   },
+   {
+    "t": "p",
+    "text": "- Now requires junkyard."
+   },
+   {
+    "t": "p",
+    "text": "Barrel Trap Tower:"
+   },
+   {
+    "t": "p",
+    "text": "- Range increased from 1152 to 1408."
+   },
+   {
+    "t": "p",
+    "text": "Triage Center:"
+   },
+   {
+    "t": "p",
+    "text": "- New research ability - equip SMG1."
+   },
+   {
+    "t": "p",
+    "text": "Combine:"
+   },
+   {
+    "t": "p",
+    "text": "Combine armory:"
+   },
+   {
+    "t": "p",
+    "text": "- Added new ability upgrade: energy sphere for elite soldiers. It takes 38 seconds to be researched; 30/15 upgrade price."
+   },
+   {
+    "t": "p",
+    "text": "- Energy ball requires special ops to be researched."
+   },
+   {
+    "t": "p",
+    "text": "Mortar:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage against light units increased from 150 to 180."
+   },
+   {
+    "t": "p",
+    "text": "- Damage against medium units increased from 180 to 240."
+   },
+   {
+    "t": "p",
+    "text": "- Damage against heavy units increased from 200 to 280."
+   },
+   {
+    "t": "h",
+    "text": "Misc"
+   },
+   {
+    "t": "p",
+    "text": "- Fixed junkyard hp difference in annihilation and destroyHQ modes."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed model collisions for some buildings."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed population check for deploying manhacks by the metropolice."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed c4explosive ability not placing at target entity position when targeting an unit."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed population check for deploying manhacks by the metropolice."
+   },
+   {
+    "t": "p",
+    "text": "- When a player loses, they can no longer abuse the reconnection issue that allowed them to continue playing in DestroyHQ/Competitive mode"
+   },
+   {
+    "t": "p",
+    "text": "- When a player loses, their buildings no longer become neutral."
+   },
+   {
+    "t": "p",
+    "text": "- Some units didn't die after player loss. This has been fixed."
+   },
+   {
+    "t": "p",
+    "text": "- The units now respond more actively to the game mechanic that could be abused with units by running around other units. The reaction speed was increased from 1/10 to 1/20."
+   },
+   {
+    "t": "p",
+    "text": "- Stunned units won't be able to use their abilities."
+   },
+   {
+    "t": "p",
+    "text": "Localization:"
+   },
+   {
+    "t": "p",
+    "text": "- Updated Czech translations. Provided by Lukyn150."
+   },
+   {
+    "t": "p",
+    "text": "- Added Latin America Spanish support Provided by Vorticiano and Senor Erns."
+   }
+  ]
+ },
+ {
+  "id": "2237669519668548744",
+  "kind": "news",
+  "title": "Upcoming Content For Lambda Wars",
+  "subtitle": "A detailed look at the future of Lambda Wars",
+  "summary": "We’d like to take a moment to update you on the game’s upcoming content inside this post.\n",
+  "date": "2020-04-25T17:57:00.000Z",
+  "image": "https://clan.akamai.steamstatic.com/images/6801321/77313613a5503293166e6c1b9f4fb899be0c7b57.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/2237669519668548744",
+  "body": [
+   {
+    "t": "h",
+    "text": "Playerbase Growth"
+   },
+   {
+    "t": "p",
+    "text": "We are very excited by the recent growth in playerbase which has more than doubled the past week (Thank you STALKEROS). In order to share our excitement with the community we’d like to take a moment to update you on the game’s upcoming content."
+   },
+   {
+    "t": "h",
+    "text": "New Models"
+   },
+   {
+    "t": "p",
+    "text": "Some of our original models are over 6 years old and we found that they could use some touch ups. The Garrison was the first to get a makeover and has been usable since update 3.13c, the Spec Ops is next in line for a remodel. Pouchyboy and Spok have been hard at work on both of these models."
+   },
+   {
+    "t": "h",
+    "text": "Garrison"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/d22e3fb9e5ff6667763012b4bf13bc64b0055b7f.png"
+   },
+   {
+    "t": "p",
+    "text": "Model by PouchyBoi (Jason Havens) and Textured by Spok."
+   },
+   {
+    "t": "h",
+    "text": "New Maps"
+   },
+   {
+    "t": "p",
+    "text": "Throughout the game’s lifecycle we have continued designing and building a varied portfolio of maps. The vast majority have been multiplayer focussed, but we know many of you would like to see more focus on singleplayer. We’re happy to share that we have multiple singleplayer maps in production."
+   },
+   {
+    "t": "h",
+    "text": "Eradicate"
+   },
+   {
+    "t": "p",
+    "text": "Intel has shown that the rebels are hiding somewhere in this sector. It's time for the Combine forces to find better intel on the rebel base location and eradicate them. This will be the game's first mission with the Combine as the playable faction."
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/e556a8345c0220c14dd4c43228abed6eb97176ad.png"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/445e236a0428ffd45b82ae7f222e880377c023af.png"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/add38163d964c128a57138c758735059d2441543.png"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/65f635839edd870744d49b38ccc47a59d0efd3e0.png"
+   },
+   {
+    "t": "p",
+    "text": "Being made by Pandango"
+   },
+   {
+    "t": "h",
+    "text": "Episodes of the Truth"
+   },
+   {
+    "t": "p",
+    "text": "Young Alice is on a very important mission: What has happened to the Rebel headquarters? The truth might be worse than she imagined. As the title suggests this will be the game's first multi level mini-campaign."
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/05928f2f5ab4e5882c8e9ef2d726fa939f36d150.png"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/f5d91daa146765ec497961cfbd827125c8ad0c9e.png"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/544287637b153dec895a13a442dafa3d12801c53.png"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/49b46b81084886e18ef42b46d928252d9102205c.png"
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/862899f6fcc079645c00f69c8e7c43a4fa8732df.png"
+   },
+   {
+    "t": "p",
+    "text": "Being made by BarraBarraTiger"
+   },
+   {
+    "t": "h",
+    "text": "Loading Screen Images"
+   },
+   {
+    "t": "p",
+    "text": "There are currently numerous community loading screen background images being used. We'd like to expand that collection of images. Please contact us through Discord if you want to help extend the collection."
+   },
+   {
+    "t": "h",
+    "text": "Tournament"
+   },
+   {
+    "t": "p",
+    "text": "The team is looking at organizing another tournament. It’s a perfect opportunity for the best players to show their true potential, plus we get more data on balance at high level play. You can expect another post that goes into more detail about this in the future."
+   },
+   {
+    "t": "h",
+    "text": "Balance Tweaks and Bugfixes"
+   },
+   {
+    "t": "p",
+    "text": "One thing that will always change and shift is the balance. A very specific process where one minor change here impacts the effectiveness elsewhere. Bugs are another thing that can have a heavy impact on the gameplay. In order to make the game as enjoyable and fair as possible we will continue to fix bugs and tweak the balance."
+   },
+   {
+    "t": "h",
+    "text": "Want To Join the Team?"
+   },
+   {
+    "t": "p",
+    "text": "Are you a motivated developer looking for an environment where you can develop your skills while receiving feedback from a dedicated playerbase? We’re currently looking for the following positions:"
+   },
+   {
+    "t": "p",
+    "text": "- 3D Modelers"
+   },
+   {
+    "t": "p",
+    "text": "- 3D Animators"
+   },
+   {
+    "t": "p",
+    "text": "- 2D Texture Artists"
+   },
+   {
+    "t": "p",
+    "text": "- Concept Artists"
+   },
+   {
+    "t": "p",
+    "text": "- Level Designer (Hammer)"
+   },
+   {
+    "t": "p",
+    "text": "Don’t hesitate to contact us via the official Discord! If your profession isn't listed and think you can help the project feel free to still contact us."
+   },
+   {
+    "t": "h",
+    "text": "Feedback"
+   },
+   {
+    "t": "p",
+    "text": "Be sure to give us your feedback on the new models, maps and the rest! We learn a lot from reading your thoughts."
+   }
+  ]
+ },
+ {
+  "id": "2237669519668280033",
+  "kind": "update",
+  "title": "Lambda Wars Patch April 24th, 2020 - 3.13c",
+  "subtitle": "The Garrison Patch",
+  "summary": "This patch features a new Garrison model and balance tweaks for Radio Towers, RPG and Rollermines.",
+  "date": "2020-04-24T13:32:00.000Z",
+  "image": "https://clan.akamai.steamstatic.com/images/6801321/ca4aa5e85162490057d32aafbeb1d98c9841123d.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/2237669519668280033",
+  "body": [
+   {
+    "t": "p",
+    "text": "This patch features a new Garrison model and balance tweaks for Radio Towers, RPG, shotguns, mortars and Rollermines. You can find detailed patchnotes below."
+   },
+   {
+    "t": "h",
+    "text": "The Garrison"
+   },
+   {
+    "t": "p",
+    "text": "After many years of use the garrison has received a remodel."
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/d22e3fb9e5ff6667763012b4bf13bc64b0055b7f.png"
+   },
+   {
+    "t": "p",
+    "text": "Model by PouchyBoi (Jason Havens) and Textured by Spok."
+   },
+   {
+    "t": "h",
+    "text": "Patch Notes"
+   },
+   {
+    "t": "p",
+    "text": "Colors:"
+   },
+   {
+    "t": "p",
+    "text": "- Replaced skyblue with cyan."
+   },
+   {
+    "t": "p",
+    "text": "Radio Tower:"
+   },
+   {
+    "t": "p",
+    "text": "- Added auto-detection with 192 range."
+   },
+   {
+    "t": "p",
+    "text": "Combine and Rebel shotgun:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage reduced from 50 to 40."
+   },
+   {
+    "t": "p",
+    "text": "- Amount of bullets reduced from 10 to 8."
+   },
+   {
+    "t": "p",
+    "text": "Rebel RPG:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased damage from 20 to 35."
+   },
+   {
+    "t": "p",
+    "text": "- Min. attack range reduced from 228 to 128."
+   },
+   {
+    "t": "p",
+    "text": "- Attack range reduced from 1088 to 1024."
+   },
+   {
+    "t": "p",
+    "text": "- Removed bonus damage against \"creature\" units(vort, zombies, antlions)."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced bonus damage against heavy units(flamer, elits) from 60 to 35."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced bonus damage against synth units from 100 to 90."
+   },
+   {
+    "t": "p",
+    "text": "Rollermine:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased population cost from 1 to 2."
+   },
+   {
+    "t": "p",
+    "text": "- Increased stun duration from 0.89 to 1.34"
+   },
+   {
+    "t": "p",
+    "text": "Mortar:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased damage against light units from 100 to 150."
+   },
+   {
+    "t": "p",
+    "text": "- Increased damage against medium units from 150 to 180."
+   },
+   {
+    "t": "p",
+    "text": "- Increased damage against heavy units from 180 to 200."
+   },
+   {
+    "t": "p",
+    "text": "Garrison:"
+   },
+   {
+    "t": "p",
+    "text": "- New model by PouchyBoi (Jason Havens) and textures by Spok"
+   }
+  ]
+ },
+ {
+  "id": "2117196326629463948",
+  "kind": "update",
+  "title": "Lambda Wars Update April, 4th 2020 - 3.13a",
+  "subtitle": "",
+  "summary": "Balance changes and a new overrun map. One more map WIP.",
+  "date": "2020-04-04T12:10:00.000Z",
+  "image": "https://clan.akamai.steamstatic.com/images/6801321/ca4aa5e85162490057d32aafbeb1d98c9841123d.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/2117196326629463948",
+  "body": [
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/51d1a03777a5b02f2ce7641d1e690443def47516.png"
+   },
+   {
+    "t": "p",
+    "text": "As the time passes, it becomes harded to work on the mod as it used to be. We have our own lives to take care of, and sadly it's not so easy to work so actively on this. I hope you guys can understand!"
+   },
+   {
+    "t": "p",
+    "text": "None the less though, to me, personally, Half-Life: Alyx was like a breath of fresh air, perhaps I'll work on Lambda Wars again once I have the proper hardware and time. Besides, we still have Mr. Lazy who's actively trying to change the game. This and some previous updates were published thanks to him. Here's the changelog:"
+   },
+   {
+    "t": "p",
+    "text": "Fixed:"
+   },
+   {
+    "t": "p",
+    "text": "- Veteran could not attack property."
+   },
+   {
+    "t": "p",
+    "text": "- Combine mine's attribute didn't work property."
+   },
+   {
+    "t": "p",
+    "text": "- Mines didn't take resources on its use."
+   },
+   {
+    "t": "p",
+    "text": "Updated team colors."
+   },
+   {
+    "t": "p",
+    "text": "- Updated hl2 orange, purple colors."
+   },
+   {
+    "t": "p",
+    "text": "- Dark cyan replaced with teal."
+   },
+   {
+    "t": "p",
+    "text": "- Red color replaced with dark red."
+   },
+   {
+    "t": "p",
+    "text": "- Violet replaced with brown."
+   },
+   {
+    "t": "p",
+    "text": "- Orange replaced with sky blue/white."
+   },
+   {
+    "t": "p",
+    "text": "Other improvements:"
+   },
+   {
+    "t": "p",
+    "text": "- Removed unit avatar window from the hud."
+   },
+   {
+    "t": "p",
+    "text": "Maps:"
+   },
+   {
+    "t": "p",
+    "text": "- Added new maps: or_village."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed hlw_fortress: players couldn't build strutures at one part of the map."
+   },
+   {
+    "t": "p",
+    "text": "- hlw_city16, hlw_outland: added ambient sounds."
+   },
+   {
+    "t": "p",
+    "text": "- hlw_canals: updated map clipping."
+   },
+   {
+    "t": "p",
+    "text": "hlw_breakout:"
+   },
+   {
+    "t": "p",
+    "text": "- Updated map boundary."
+   },
+   {
+    "t": "p",
+    "text": "hlw_antartica, hlw_city16:"
+   },
+   {
+    "t": "p",
+    "text": "- Fixed scrap areas."
+   },
+   {
+    "t": "p",
+    "text": "hlw_bridge:"
+   },
+   {
+    "t": "p",
+    "text": "- Optimization."
+   },
+   {
+    "t": "p",
+    "text": "or_bridge:"
+   },
+   {
+    "t": "p",
+    "text": "- Optimization."
+   },
+   {
+    "t": "p",
+    "text": "- Changed map center."
+   },
+   {
+    "t": "h",
+    "text": "Balance:"
+   },
+   {
+    "t": "p",
+    "text": "Flags:"
+   },
+   {
+    "t": "p",
+    "text": "- Imporved abilities to upgrade flag, now you see only one, price depends on you race."
+   },
+   {
+    "t": "p",
+    "text": "- 1st level:"
+   },
+   {
+    "t": "p",
+    "text": "* Cost reduced from 30/30 for rebels to 30/20."
+   },
+   {
+    "t": "p",
+    "text": "* Cost reduced from 30/25 for combine to 30/15."
+   },
+   {
+    "t": "p",
+    "text": "* Amount of req. reduced from 2 to 1."
+   },
+   {
+    "t": "p",
+    "text": "Attibutes:"
+   },
+   {
+    "t": "p",
+    "text": "Pulse(AR2):"
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against light units is now 4."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against medium units increased from 4 to 5."
+   },
+   {
+    "t": "p",
+    "text": "Metal units:"
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against medium units reduced from 15 to 8."
+   },
+   {
+    "t": "p",
+    "text": "Fast zombie:"
+   },
+   {
+    "t": "p",
+    "text": "- Added creature attribute."
+   },
+   {
+    "t": "p",
+    "text": "- Removed slash attribute."
+   },
+   {
+    "t": "p",
+    "text": "Zombie Boss:"
+   },
+   {
+    "t": "p",
+    "text": "- Added creature attribute."
+   },
+   {
+    "t": "p",
+    "text": "- Removed slash attribute."
+   },
+   {
+    "t": "p",
+    "text": "Frag grenade:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage radius reduced from 350 to 320."
+   },
+   {
+    "t": "p",
+    "text": "- Damage reduced from 200 to 100."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against light units increased from 30 to 100."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against medium units increased from 15 to 130."
+   },
+   {
+    "t": "p",
+    "text": "- Added bonus damage against heavy units: 100."
+   },
+   {
+    "t": "h",
+    "text": "Rebels:"
+   },
+   {
+    "t": "p",
+    "text": "Partisan with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 75 to 70."
+   },
+   {
+    "t": "p",
+    "text": "Partisan with molotov:"
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 75 to 70."
+   },
+   {
+    "t": "p",
+    "text": "- Increased unit price from 10/1 to 10/2."
+   },
+   {
+    "t": "p",
+    "text": "- Stink bomb effect duration increased from 1.0 sec. to 1.32."
+   },
+   {
+    "t": "p",
+    "text": "- Stink bomb cooldown increased from 0.5 sec to 1.82."
+   },
+   {
+    "t": "p",
+    "text": "Vortigaunt:"
+   },
+   {
+    "t": "p",
+    "text": "- Antlion recall time increased from 1 sec. to 22."
+   },
+   {
+    "t": "p",
+    "text": "- Bugbait cooldown increased from 1 sec. to 6."
+   },
+   {
+    "t": "p",
+    "text": "- Unit speed reduced from 248 to 216."
+   },
+   {
+    "t": "p",
+    "text": "- Dispel damage reduced from 200 to 125."
+   },
+   {
+    "t": "p",
+    "text": "- Damage reduced from 30 to 26."
+   },
+   {
+    "t": "p",
+    "text": "- Price reduced from 70/55 to 60/55."
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 320 to 280."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed attack range."
+   },
+   {
+    "t": "p",
+    "text": "Rebel Flamer:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage increased from 2 to 3."
+   },
+   {
+    "t": "p",
+    "text": "- Will not die when shoting his back."
+   },
+   {
+    "t": "p",
+    "text": "- Damage against light, medium, heavy units is now +11."
+   },
+   {
+    "t": "p",
+    "text": "- Added bonus damage against creature units (vort, zombies, antlions): +6."
+   },
+   {
+    "t": "p",
+    "text": "Dog:"
+   },
+   {
+    "t": "p",
+    "text": "- Removed bonus damage from mortar."
+   },
+   {
+    "t": "p",
+    "text": "Saboteur:"
+   },
+   {
+    "t": "p",
+    "text": "- Time to sabotage building increased from 12 sec. to 14."
+   },
+   {
+    "t": "p",
+    "text": "- C4 cost reduced from 15 scrap to 10."
+   },
+   {
+    "t": "p",
+    "text": "- C4 damage reduced from 400 to 190."
+   },
+   {
+    "t": "p",
+    "text": "- C4 cooldown reduced from 10 sec. to 7."
+   },
+   {
+    "t": "p",
+    "text": "RPG:"
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against synth units increased from 90 to 100."
+   },
+   {
+    "t": "p",
+    "text": "- Added bonus damage against vort: 80."
+   },
+   {
+    "t": "h",
+    "text": "Combine:"
+   },
+   {
+    "t": "p",
+    "text": "Combine elite:"
+   },
+   {
+    "t": "p",
+    "text": "- Removed 'pulse_elite' as it doesn't work."
+   },
+   {
+    "t": "p",
+    "text": "Metropolice:"
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 180 to 160."
+   },
+   {
+    "t": "p",
+    "text": "Metro riot:"
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 210 to 200."
+   },
+   {
+    "t": "p",
+    "text": "Combine mine:"
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 415.5 to 384."
+   },
+   {
+    "t": "p",
+    "text": "- Detonation radius changed from 100 to 96."
+   },
+   {
+    "t": "p",
+    "text": "- Warn radius changed from 200 to 192."
+   },
+   {
+    "t": "p",
+    "text": "- Damage reduced from 150 to 100."
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage against buildings, now it deals full damage."
+   },
+   {
+    "t": "p",
+    "text": "Hunter:"
+   },
+   {
+    "t": "p",
+    "text": "- If jump range is too large then hunter will go to closest position to jump."
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 450 to 400."
+   },
+   {
+    "t": "p",
+    "text": "Rollermine:"
+   },
+   {
+    "t": "p",
+    "text": "- Stun chance is now 100%."
+   },
+   {
+    "t": "p",
+    "text": "- Stun effect duration changed from 4.0 sec. to 0.89."
+   },
+   {
+    "t": "p",
+    "text": "Manhack:"
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against medium reduced from 7 to 5."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against light units increased from 18 to 19."
+   },
+   {
+    "t": "h",
+    "text": "Buildings:"
+   },
+   {
+    "t": "h",
+    "text": "Rebels:"
+   },
+   {
+    "t": "p",
+    "text": "Reb. barricade:"
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 200 to 125."
+   },
+   {
+    "t": "p",
+    "text": "Reb. mountable turret:"
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 400 to 175."
+   },
+   {
+    "t": "p",
+    "text": "Reb. Bunker:"
+   },
+   {
+    "t": "p",
+    "text": "- Units inside bunkers will get +192 attack range."
+   },
+   {
+    "t": "p",
+    "text": "- Health reduced from 1900 to 800."
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 60 sec. to 46."
+   },
+   {
+    "t": "p",
+    "text": "- Sense distance reduced from 1500 to 1280."
+   },
+   {
+    "t": "p",
+    "text": "Barrel trap:"
+   },
+   {
+    "t": "p",
+    "text": "- Ability recharge changed from 5 sec. to 8"
+   },
+   {
+    "t": "p",
+    "text": "- Attack range reduced from 2176 to 1152."
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 1024 to 896."
+   },
+   {
+    "t": "h",
+    "text": "Combine:"
+   },
+   {
+    "t": "p",
+    "text": "Mortar:"
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage replaced with scale damage."
+   },
+   {
+    "t": "p",
+    "text": "- Attack range reduced from 2176 to 1280."
+   },
+   {
+    "t": "p",
+    "text": "- Damage reduced from 500 to 100."
+   },
+   {
+    "t": "p",
+    "text": "- Added bonus damage against light units: 100."
+   },
+   {
+    "t": "p",
+    "text": "- Added bonus damage against medium units: 150."
+   },
+   {
+    "t": "p",
+    "text": "- Added bonus damage against heavy units: 180."
+   },
+   {
+    "t": "p",
+    "text": "- Added bonus damage against metal units: 250."
+   },
+   {
+    "t": "p",
+    "text": "- Added bonus damage against synth units : 250."
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage against buildings, now it will deal full damage."
+   },
+   {
+    "t": "p",
+    "text": "Comb. shield gen:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 30/15 to 15/15."
+   },
+   {
+    "t": "p",
+    "text": "- Damage on touch increased from 1 to 12."
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 1024 to 640."
+   },
+   {
+    "t": "p",
+    "text": "- Overrun: view distance reduced from 1024 to 896."
+   },
+   {
+    "t": "p",
+    "text": "Comb. barricade:"
+   },
+   {
+    "t": "p",
+    "text": "- Health changed from 400 to 150."
+   },
+   {
+    "t": "p",
+    "text": "Comb. mountable turret:"
+   },
+   {
+    "t": "p",
+    "text": "- Health changed from 400 to 200."
+   },
+   {
+    "t": "p",
+    "text": "Comb. Bunker:"
+   },
+   {
+    "t": "p",
+    "text": "- Units inside bunkers will get +192 attack range."
+   },
+   {
+    "t": "p",
+    "text": "- Health changed from 1800 to 1000."
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 60 sec. to 46."
+   },
+   {
+    "t": "p",
+    "text": "- Sense distance changed from 1500 to 1280."
+   },
+   {
+    "t": "p",
+    "text": "Power generator:"
+   },
+   {
+    "t": "p",
+    "text": "- Power range increased from 720 to 768."
+   },
+   {
+    "t": "p",
+    "text": "Headcrab canister:"
+   },
+   {
+    "t": "p",
+    "text": "- Building price changed from 40/50 to 40/65."
+   },
+   {
+    "t": "p",
+    "text": "- Headcrab canister range reduced from 4500 to 4480."
+   },
+   {
+    "t": "p",
+    "text": "- Fast headcrab canister range reduced from 4500 to 4480."
+   },
+   {
+    "t": "p",
+    "text": "- Poison headcrab canister range increased from 6500 to 6528."
+   },
+   {
+    "t": "p",
+    "text": "- Price for canister with headcrabs changed from 25/35 to 30/25."
+   },
+   {
+    "t": "p",
+    "text": "- Price for canister with fast headcrabs changed from 40/40 to 40/25."
+   },
+   {
+    "t": "p",
+    "text": "- Price for canister with posion headcrabs changed from 25/35 to 25/25."
+   },
+   {
+    "t": "p",
+    "text": "- Empty canister recharge increased from 8 sec. to 12."
+   },
+   {
+    "t": "h",
+    "text": "Overrun:"
+   },
+   {
+    "t": "h",
+    "text": "Combine:"
+   },
+   {
+    "t": "p",
+    "text": "Sniper:"
+   },
+   {
+    "t": "p",
+    "text": "- Price reduced from 5 req. to 4."
+   }
+  ]
+ },
+ {
+  "id": "1577875050253437193",
+  "kind": "update",
+  "title": "Lambda Wars Patch October 20, 2019 - 3.12d",
+  "subtitle": "",
+  "summary": "Balance:",
+  "date": "2019-10-22T14:58:00.000Z",
+  "image": "https://clan.akamai.steamstatic.com/images/6801321/51d1a03777a5b02f2ce7641d1e690443def47516.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/1577875050253437193",
+  "body": [
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/51d1a03777a5b02f2ce7641d1e690443def47516.png"
+   },
+   {
+    "t": "p",
+    "text": "Balance:"
+   },
+   {
+    "t": "p",
+    "text": "Attributes:"
+   },
+   {
+    "t": "p",
+    "text": "Slash:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage against medium units reduced from 10 to 7."
+   },
+   {
+    "t": "p",
+    "text": "Units:"
+   },
+   {
+    "t": "p",
+    "text": "Rebels:"
+   },
+   {
+    "t": "p",
+    "text": "Engineer:"
+   },
+   {
+    "t": "p",
+    "text": "- Salvage now takes 8.25(11 sec. before) seconds and returns 2(3 before) scrap per collection."
+   },
+   {
+    "t": "p",
+    "text": "Scout:"
+   },
+   {
+    "t": "p",
+    "text": "- Max energy reduced from 50 to 30."
+   },
+   {
+    "t": "p",
+    "text": "- Start energy increased from 0 to 5."
+   },
+   {
+    "t": "p",
+    "text": "- Infiltrate ability cost changed from 20 to 10."
+   },
+   {
+    "t": "p",
+    "text": "Vortigaunt:"
+   },
+   {
+    "t": "p",
+    "text": "- Antlion cost reduced from 40 energy to 30."
+   },
+   {
+    "t": "p",
+    "text": "- Max energy changed from 200 to 160."
+   },
+   {
+    "t": "p",
+    "text": "- Start energy changed from 100 to 80."
+   },
+   {
+    "t": "p",
+    "text": "- Attack cost reduced from 5 energy to 4."
+   },
+   {
+    "t": "p",
+    "text": "- Energy regeneration changed from 4 to 3."
+   },
+   {
+    "t": "p",
+    "text": "- Energy regeneration in battle changed from 2 to 1."
+   },
+   {
+    "t": "p",
+    "text": "- \"Dispel\" will stun units with 100% chance and effect will last 2.1 sec.(3 before)"
+   },
+   {
+    "t": "p",
+    "text": "- \"Dispel\" ability cost changed from 30 energy to 80."
+   },
+   {
+    "t": "p",
+    "text": "- \"Dispel\" ability radius reduced from 900 to 448."
+   },
+   {
+    "t": "p",
+    "text": "Small Antlion:"
+   },
+   {
+    "t": "p",
+    "text": "- HP reduced from 90 to 70."
+   },
+   {
+    "t": "p",
+    "text": "Combine:"
+   },
+   {
+    "t": "p",
+    "text": "Metro Riot:"
+   },
+   {
+    "t": "p",
+    "text": "- Changed price from 20/0 to 15/0."
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 20 sec. to 15."
+   },
+   {
+    "t": "p",
+    "text": "Manhack:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time changed from 8 sec. to 12."
+   },
+   {
+    "t": "p",
+    "text": "- Price increased from 10/2 to 12/3."
+   },
+   {
+    "t": "p",
+    "text": "Floor turret:"
+   },
+   {
+    "t": "p",
+    "text": "- Health changed from 85 to 100."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced research time from 40 sec. to 30."
+   },
+   {
+    "t": "p",
+    "text": "- Attack range reduced from 832 to 704."
+   },
+   {
+    "t": "p",
+    "text": "- View distance reduced from 896 to 768."
+   },
+   {
+    "t": "p",
+    "text": "- Removed \"pulse\" attribute."
+   },
+   {
+    "t": "p",
+    "text": "Sniper:"
+   },
+   {
+    "t": "p",
+    "text": "- Infiltrate ability cost changed from 20 to 25."
+   },
+   {
+    "t": "p",
+    "text": "Buildings:"
+   },
+   {
+    "t": "p",
+    "text": "Vort. den:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 50 sec. to 54."
+   },
+   {
+    "t": "p",
+    "text": "Mech. factory:"
+   },
+   {
+    "t": "p",
+    "text": "- Doesn't require garrison."
+   },
+   {
+    "t": "p",
+    "text": "- Buld time reduced from 38 sec. to 28."
+   }
+  ]
+ },
+ {
+  "id": "3031411293979844504",
+  "kind": "update",
+  "title": "Lambda Wars Patch October 14, 2019 - 3.12c",
+  "subtitle": "",
+  "summary": "A few balance adjustments, map changes and bugfixes.",
+  "date": "2019-10-14T19:23:00.000Z",
+  "image": null,
+  "url": "https://store.steampowered.com/news/app/270370/view/3031411293979844504",
+  "body": [
+   {
+    "t": "p",
+    "text": "We have released a small update."
+   },
+   {
+    "t": "p",
+    "text": "Maps:"
+   },
+   {
+    "t": "p",
+    "text": "Rebel turorial:"
+   },
+   {
+    "t": "p",
+    "text": "- Fixed the problem when you couldn't fortify first control point."
+   },
+   {
+    "t": "p",
+    "text": "Sp_valley:"
+   },
+   {
+    "t": "p",
+    "text": "- Some more optimization."
+   },
+   {
+    "t": "p",
+    "text": "- Now you won't lose if you have lost one billet."
+   },
+   {
+    "t": "p",
+    "text": "Weapons:"
+   },
+   {
+    "t": "p",
+    "text": "SMG: Difference between shots (delay min. max.) is now 25%."
+   },
+   {
+    "t": "p",
+    "text": "AR2: Difference between shots (delay min. max.) is now 25%."
+   },
+   {
+    "t": "p",
+    "text": "RPG: Attack speed changed from 3.15 sec. to 2.99."
+   },
+   {
+    "t": "p",
+    "text": "Control points:"
+   },
+   {
+    "t": "p",
+    "text": "- 1 lvl: interval of req. changed from 5.62 sec. to 5.63."
+   },
+   {
+    "t": "p",
+    "text": "- 2 lvl: Interval of req. changed from 3.09 sec. to 3.10."
+   },
+   {
+    "t": "p",
+    "text": "- 1 lvl: upgrade time reduced from 32 sec. to 27."
+   },
+   {
+    "t": "p",
+    "text": "- 2 lvl: upgrade price changed:"
+   },
+   {
+    "t": "p",
+    "text": "Reb. - from 40/45 to 40/55."
+   },
+   {
+    "t": "p",
+    "text": "Comb. - from 40/35 to 40/50."
+   },
+   {
+    "t": "p",
+    "text": "Attibutes:"
+   },
+   {
+    "t": "p",
+    "text": "Metal:"
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage from \"plasma\" units."
+   },
+   {
+    "t": "p",
+    "text": "- Damage against light units is now 5."
+   },
+   {
+    "t": "p",
+    "text": "- Damage against medium units is now 15."
+   },
+   {
+    "t": "p",
+    "text": "Plasma:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased damage against light units from 35 to 40."
+   },
+   {
+    "t": "p",
+    "text": "- Increased damage against medium units from 20 to 35."
+   },
+   {
+    "t": "p",
+    "text": "- Increased damage against heavy units from 20 to 25."
+   },
+   {
+    "t": "p",
+    "text": "- Scale damage against \"defence\" is now 1.5."
+   },
+   {
+    "t": "p",
+    "text": "RPG:"
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against synth increased from 75 to 90."
+   },
+   {
+    "t": "p",
+    "text": "Synth:"
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against medium units reduced from 5 to 4."
+   },
+   {
+    "t": "p",
+    "text": "Units:"
+   },
+   {
+    "t": "p",
+    "text": "Rebels:"
+   },
+   {
+    "t": "p",
+    "text": "Partisan with molotov:"
+   },
+   {
+    "t": "p",
+    "text": "- Stink bomb doesn't affect ally units."
+   },
+   {
+    "t": "p",
+    "text": "Partisan:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 12/3 to 14/3."
+   },
+   {
+    "t": "p",
+    "text": "Veteran:"
+   },
+   {
+    "t": "p",
+    "text": "- Changed attack speed from 2.46 to 2.34."
+   },
+   {
+    "t": "p",
+    "text": "- Preparation time changed from 3 sec. to 3.51."
+   },
+   {
+    "t": "p",
+    "text": "Flamer:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 38 sec. to 32."
+   },
+   {
+    "t": "p",
+    "text": "Dog:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage reduced from 45 to 35."
+   },
+   {
+    "t": "p",
+    "text": "- Jump range changed from 960 to 896."
+   },
+   {
+    "t": "p",
+    "text": "- Start energy reduced from 100 to 50."
+   },
+   {
+    "t": "p",
+    "text": "- Slam cost changed from 15 to 25 energy."
+   },
+   {
+    "t": "p",
+    "text": "- Slam cooldown changed from 3 sec. to 4.5."
+   },
+   {
+    "t": "p",
+    "text": "- Slam damage radius changed from 200 to 192."
+   },
+   {
+    "t": "p",
+    "text": "Combine:"
+   },
+   {
+    "t": "p",
+    "text": "Rollermine:"
+   },
+   {
+    "t": "p",
+    "text": "- Health increased from 120 to 135."
+   },
+   {
+    "t": "p",
+    "text": "Hunter:"
+   },
+   {
+    "t": "p",
+    "text": "- Jump range changed from 1024 to 768."
+   },
+   {
+    "t": "p",
+    "text": "- Health changed from 525 to 450."
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 50 sec. to 43."
+   },
+   {
+    "t": "p",
+    "text": "- Radius for splash damage increased from 64 to 96."
+   },
+   {
+    "t": "p",
+    "text": "- Pop. cap increased from 3 to 4."
+   },
+   {
+    "t": "p",
+    "text": "Strider:"
+   },
+   {
+    "t": "p",
+    "text": "- Now has 12 bullets."
+   },
+   {
+    "t": "p",
+    "text": "- Reload will last ~1.4 sec."
+   },
+   {
+    "t": "p",
+    "text": "Sniper:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage changed from 75 to 80."
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 45 sec. to 38."
+   },
+   {
+    "t": "p",
+    "text": "- Changed attack speed from 2.89 to 3.32."
+   },
+   {
+    "t": "p",
+    "text": "- Preparation time changed from 3 sec. to 4.98."
+   },
+   {
+    "t": "p",
+    "text": "Elite Combine:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time reduced from 38 sec. to 35."
+   }
+  ]
+ },
+ {
+  "id": "3031411293971369038",
+  "kind": "update",
+  "title": "Lambda Wars Patch - October 10, 2019 (3.12b, rev. 6730)",
+  "subtitle": "",
+  "summary": "",
+  "date": "2019-10-12T11:13:00.000Z",
+  "image": "https://clan.akamai.steamstatic.com/images/6801321/ca4aa5e85162490057d32aafbeb1d98c9841123d.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/3031411293971369038",
+  "body": [
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/51d1a03777a5b02f2ce7641d1e690443def47516.png"
+   },
+   {
+    "t": "p",
+    "text": "A regular Lambda Wars balance update has been released. Apologies for the 2-day delay."
+   },
+   {
+    "t": "p",
+    "text": "Maps:"
+   },
+   {
+    "t": "p",
+    "text": "- Some fixes."
+   },
+   {
+    "t": "p",
+    "text": "Balance:"
+   },
+   {
+    "t": "p",
+    "text": "- Players now will start with 100 req. (150 before)."
+   },
+   {
+    "t": "p",
+    "text": "Control points:"
+   },
+   {
+    "t": "p",
+    "text": "- Lvl 0: Amount of req. changed from 0.2 to 1.0."
+   },
+   {
+    "t": "p",
+    "text": "- Lvl 0: Interval of req. changed from 1.5 sec. to 7.5 sec."
+   },
+   {
+    "t": "p",
+    "text": "- Lvl 1: Amount of req. changed from 1.5 to 2.0."
+   },
+   {
+    "t": "p",
+    "text": "- Lvl 1: Interval of req. changed from 1.5 sec. to 5.62 sec."
+   },
+   {
+    "t": "p",
+    "text": "- Lvl 2: Amount of req. changed from 1.5 to 4.0."
+   },
+   {
+    "t": "p",
+    "text": "- Lvl 2: Interval of req. changed from 1.5 sec. to 3.09 sec."
+   },
+   {
+    "t": "p",
+    "text": "- First lvl upgrade time changed from 45 sec. to 32."
+   },
+   {
+    "t": "p",
+    "text": "- Second lvl upgrade time changed from 30 sec. to 44."
+   },
+   {
+    "t": "p",
+    "text": "- Now cost req. AND Power/Scrap:"
+   },
+   {
+    "t": "p",
+    "text": "ReB 1 lvl - 30/30."
+   },
+   {
+    "t": "p",
+    "text": "Reb 2 lvl - 40/45."
+   },
+   {
+    "t": "p",
+    "text": "Comb 1 lvl - 30/25."
+   },
+   {
+    "t": "p",
+    "text": "Comb 2 lvl - 40/40."
+   },
+   {
+    "t": "p",
+    "text": "Attributes:"
+   },
+   {
+    "t": "p",
+    "text": "BuiLding:"
+   },
+   {
+    "t": "p",
+    "text": "- Removed damage scAle from RPG."
+   },
+   {
+    "t": "p",
+    "text": "- Damage from \"synth\" units reduced to 0.5."
+   },
+   {
+    "t": "p",
+    "text": "RPG:"
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against buildings changed to 60."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against heavy changed to 60."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against synth changed to 75."
+   },
+   {
+    "t": "p",
+    "text": "- Removed sCale damage against \"light\"."
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage against \"medium\"."
+   },
+   {
+    "t": "p",
+    "text": "Slash:"
+   },
+   {
+    "t": "p",
+    "text": "- Changed bonus damage from against light units from 30 to 18."
+   },
+   {
+    "t": "p",
+    "text": "Light:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased attacK against light from 2 to 3."
+   },
+   {
+    "t": "p",
+    "text": "Synth:"
+   },
+   {
+    "t": "p",
+    "text": "- BonuS damage against medium units is now 5."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage againsT heavy units is now 3."
+   },
+   {
+    "t": "p",
+    "text": "- Scale damage from \"bullet\" set to 0.5."
+   },
+   {
+    "t": "p",
+    "text": "- Scale damage from \"pulse\" set to 0.5."
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage from \"pulse\"."
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage from \"pulse_elite\"."
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage from \"plasma\"."
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage from \"explosive\"."
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage from \"slash\"."
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage from \"bite\"."
+   },
+   {
+    "t": "p",
+    "text": "Metal:"
+   },
+   {
+    "t": "p",
+    "text": "- Scale damage from \"bullet\" changed from 0.4 to 0.5."
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage from \"explosive\"."
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage from \"fire\"."
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage from \"slash\"."
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage from \"bite\"."
+   },
+   {
+    "t": "p",
+    "text": "Pulse:"
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against medium units is now 4."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against metal units is now 3."
+   },
+   {
+    "t": "p",
+    "text": "- Removed bonus damage against light units."
+   },
+   {
+    "t": "p",
+    "text": "Plasma:"
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against light units is now 35."
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against medium units is now 20."
+   },
+   {
+    "t": "p",
+    "text": "- Scale damage against building changed from 0.1 to 0.2."
+   },
+   {
+    "t": "p",
+    "text": "- Removed scale damage against defence."
+   },
+   {
+    "t": "p",
+    "text": "Weapons:"
+   },
+   {
+    "t": "p",
+    "text": "- AR2 attack range Reduced from 832 to 768."
+   },
+   {
+    "t": "p",
+    "text": "- Pistol attack speed changed from 0.5 to 0.59."
+   },
+   {
+    "t": "p",
+    "text": "CombIne and rebel with AR2:"
+   },
+   {
+    "t": "p",
+    "text": "- Sense Distance set to 960."
+   },
+   {
+    "t": "p",
+    "text": "Upgrades:"
+   },
+   {
+    "t": "p",
+    "text": "Rebel AR2: changed price from 10/30 to 20/35."
+   },
+   {
+    "t": "p",
+    "text": "Rebel SG: changed price from 10/15 to 25/25."
+   },
+   {
+    "t": "p",
+    "text": "Combine AR2: changed price from 10/30 to 20/30."
+   },
+   {
+    "t": "p",
+    "text": "Combine SG: changed price from 10/15 to 25/20."
+   },
+   {
+    "t": "p",
+    "text": "Units:"
+   },
+   {
+    "t": "p",
+    "text": "- Disabled tiers for all units."
+   },
+   {
+    "t": "p",
+    "text": "Rebels:"
+   },
+   {
+    "t": "p",
+    "text": "Scout:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage Reduced from 4 to 3."
+   },
+   {
+    "t": "p",
+    "text": "Partisan with molotov:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time changed from 12 sec. to 14 sec."
+   },
+   {
+    "t": "p",
+    "text": "Partisan:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time changed from 12 sec. to 14 sec."
+   },
+   {
+    "t": "p",
+    "text": "Rebel with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 22 sec. to 24 sec."
+   },
+   {
+    "t": "p",
+    "text": "Rebel with AR2:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 22 sec. to 26 sec."
+   },
+   {
+    "t": "p",
+    "text": "Medic:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 22 sec. to 23 sec."
+   },
+   {
+    "t": "p",
+    "text": "Veteran:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage changed from 160 to 55."
+   },
+   {
+    "t": "p",
+    "text": "- Explosive blot splash damage radius changed from 128 to 64."
+   },
+   {
+    "t": "p",
+    "text": "- Minimum attack range changed from 320 to 128."
+   },
+   {
+    "t": "p",
+    "text": "- Attack speed changed from 2.9 to 2.46."
+   },
+   {
+    "t": "p",
+    "text": "RPG:"
+   },
+   {
+    "t": "p",
+    "text": "- Attack speed changed from 3.5 sec to 3.15."
+   },
+   {
+    "t": "p",
+    "text": "- Bouns damage against \"synth\" units changed from 150 to 80"
+   },
+   {
+    "t": "p",
+    "text": "- Build time decreased from 45 sec. to 38 sec."
+   },
+   {
+    "t": "p",
+    "text": "- Splash damage radius changed from 128 to 96."
+   },
+   {
+    "t": "p",
+    "text": "Dog:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time changed from 90 sec. to 76."
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 90/90 to 80/100."
+   },
+   {
+    "t": "p",
+    "text": "- Health changed from 1600 to 1400."
+   },
+   {
+    "t": "p",
+    "text": "- Attack speed changed from 1.35 to 1.14."
+   },
+   {
+    "t": "p",
+    "text": "Combine:"
+   },
+   {
+    "t": "p",
+    "text": "Metropolice with pistol:"
+   },
+   {
+    "t": "p",
+    "text": "- Damage reduced from 5 to 4."
+   },
+   {
+    "t": "p",
+    "text": "Combine with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 23 sec. to 25 sec."
+   },
+   {
+    "t": "p",
+    "text": "Combine with AR2:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 23 sec. to 26 sec."
+   },
+   {
+    "t": "p",
+    "text": "Manhack:"
+   },
+   {
+    "t": "p",
+    "text": "- Bonus damage against light units reduced from 30 to 18."
+   },
+   {
+    "t": "p",
+    "text": "Sniper:"
+   },
+   {
+    "t": "p",
+    "text": "- Start energy reduced to 30."
+   },
+   {
+    "t": "p",
+    "text": "- Can now take cover positions."
+   },
+   {
+    "t": "p",
+    "text": "- Minimum attack range changed from 500 to 128."
+   },
+   {
+    "t": "p",
+    "text": "- Damage changed from 150 to 75."
+   },
+   {
+    "t": "p",
+    "text": "- Attack speed changed from 3.4 to 2.89."
+   },
+   {
+    "t": "p",
+    "text": "Hunter:"
+   },
+   {
+    "t": "p",
+    "text": "- Added splash damage 64 radius."
+   },
+   {
+    "t": "p",
+    "text": "- Damage reduced from 10 to 7."
+   },
+   {
+    "t": "p",
+    "text": "- Attack range changed from 512 to 640."
+   },
+   {
+    "t": "p",
+    "text": "- Removed \"pulse_elite\" attribute."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced HP from 600 to 525."
+   },
+   {
+    "t": "p",
+    "text": "Strider:"
+   },
+   {
+    "t": "p",
+    "text": "- Build time changed from 90 sec. to 84."
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 90/90 to 100/100."
+   },
+   {
+    "t": "p",
+    "text": "- Removed \"pulse_elite\" attribute."
+   },
+   {
+    "t": "p",
+    "text": "- Attack speed changed from 0.1 to 0.19."
+   },
+   {
+    "t": "p",
+    "text": "- HP changed from 1500 to 1250."
+   },
+   {
+    "t": "p",
+    "text": "- Cannon cost changed from 30 energy to 45."
+   },
+   {
+    "t": "p",
+    "text": "Buildings:"
+   },
+   {
+    "t": "p",
+    "text": "Barracks:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced price from 60/0 to 50/0."
+   },
+   {
+    "t": "p",
+    "text": "Garrison:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced price from 60/0 to 50/0."
+   },
+   {
+    "t": "p",
+    "text": "Floor Turret:"
+   },
+   {
+    "t": "p",
+    "text": "- Cooldown to place floor turret changed from 27 sec. to 36 sec."
+   },
+   {
+    "t": "p",
+    "text": "- Floor turret price changed from 15/25 to 20/25."
+   },
+   {
+    "t": "p",
+    "text": "Mortar:"
+   },
+   {
+    "t": "p",
+    "text": "- Building price changed from 125/0 to 60/50."
+   },
+   {
+    "t": "p",
+    "text": "- Now has energy, 100 max."
+   },
+   {
+    "t": "p",
+    "text": "- Starting energy is 30."
+   },
+   {
+    "t": "p",
+    "text": "- One shot costs 35 energy."
+   },
+   {
+    "t": "p",
+    "text": "- Recharge time reduced from 8 sec. to 6."
+   },
+   {
+    "t": "p",
+    "text": "- Damage radius reduced from 350 to 320."
+   },
+   {
+    "t": "p",
+    "text": "Localization:"
+   },
+   {
+    "t": "p",
+    "text": "- Updated Russian localization."
+   }
+  ]
+ },
+ {
+  "id": "1600391146102098107",
+  "kind": "update",
+  "title": "Lambda Wars Patch - Unversioned, rev. 6697",
+  "subtitle": "",
+  "summary": "A few changes to balance and fixes for maps.",
+  "date": "2019-09-29T18:16:00.000Z",
+  "image": null,
+  "url": "https://store.steampowered.com/news/app/270370/view/1600391146102098107",
+  "body": [
+   {
+    "t": "p",
+    "text": "A small patch has been released. It includes balance and small map changes and fixes."
+   },
+   {
+    "t": "p",
+    "text": "Maps:"
+   },
+   {
+    "t": "p",
+    "text": "hlw_citadel:"
+   },
+   {
+    "t": "p",
+    "text": "- Removed billets at the center of the map."
+   },
+   {
+    "t": "p",
+    "text": "hlw_skyfight, hlw_thicket:"
+   },
+   {
+    "t": "p",
+    "text": "- Fixed sky glitch on high settings."
+   },
+   {
+    "t": "p",
+    "text": "Balance:"
+   },
+   {
+    "t": "p",
+    "text": "Rebels:"
+   },
+   {
+    "t": "p",
+    "text": "Engineer:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced viewdistance from 896 to 768."
+   },
+   {
+    "t": "p",
+    "text": "Scout:"
+   },
+   {
+    "t": "p",
+    "text": "- Vision reduced from 1024 to 960."
+   },
+   {
+    "t": "p",
+    "text": "Rebel with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- SG weapon switch price changed from 15/15 to 10/15."
+   },
+   {
+    "t": "p",
+    "text": "Flamer:"
+   },
+   {
+    "t": "p",
+    "text": "- View distance increased from 704 to 768."
+   },
+   {
+    "t": "p",
+    "text": "Saboteur:"
+   },
+   {
+    "t": "p",
+    "text": "- Can now capture triage center."
+   },
+   {
+    "t": "p",
+    "text": "Radio tower:"
+   },
+   {
+    "t": "p",
+    "text": "- Scan vision increased from 832 to 896."
+   },
+   {
+    "t": "p",
+    "text": "Combine:"
+   },
+   {
+    "t": "p",
+    "text": "Stalker:"
+   },
+   {
+    "t": "p",
+    "text": "- Viewdistance changed from 896 to 832."
+   },
+   {
+    "t": "p",
+    "text": "Loyal:"
+   },
+   {
+    "t": "p",
+    "text": "- Viewdistance changed from 896 to 768."
+   },
+   {
+    "t": "p",
+    "text": "Combine with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- SG weapon switch price changed from 15/20 to 10/20."
+   },
+   {
+    "t": "p",
+    "text": "Localization:"
+   },
+   {
+    "t": "p",
+    "text": "- Updated russian localization."
+   }
+  ]
+ },
+ {
+  "id": "1600391146090371301",
+  "kind": "update",
+  "title": "Lambda Wars Mini-Update - September 26, 2019, Unversioned",
+  "subtitle": "Map changes.",
+  "summary": "A new map - hlw_uzvara, a map without heavy Tier 3 units and flight units.",
+  "date": "2019-09-26T12:23:00.000Z",
+  "image": "https://clan.akamai.steamstatic.com/images/6801321/ac0ab1d47a0f27b772ba16d4c3d7d587e2c8e225.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/1600391146090371301",
+  "body": [
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/ac0ab1d47a0f27b772ba16d4c3d7d587e2c8e225.png"
+   },
+   {
+    "t": "p",
+    "text": "A new promised patch has been released."
+   },
+   {
+    "t": "p",
+    "text": "The patch includes new map changes and a new map - hlw_uzvara by vadimhalo."
+   },
+   {
+    "t": "p",
+    "text": "To be frank, I had to help vadimhalo with the map a ton due to him being new to mapping as a whole. Though the reason I did it is because the map idea is very unique and involves limited ability of units and abilities."
+   },
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/c83578d399f9a946a52e7b20c9550c9200e0ed76.png"
+   },
+   {
+    "t": "p",
+    "text": "Enjoy the new map!"
+   },
+   {
+    "t": "p",
+    "text": "Changelog:"
+   },
+   {
+    "t": "p",
+    "text": "Maps:"
+   },
+   {
+    "t": "p",
+    "text": "hlw_dump:"
+   },
+   {
+    "t": "p",
+    "text": "- More optimization."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed map preview."
+   },
+   {
+    "t": "p",
+    "text": "hlw_thicket:"
+   },
+   {
+    "t": "p",
+    "text": "- Decreased sound level for ambient sounds."
+   },
+   {
+    "t": "p",
+    "text": "- Added missing models."
+   },
+   {
+    "t": "p",
+    "text": "hlw_canals:"
+   },
+   {
+    "t": "p",
+    "text": "- More optimization."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed fence brushes."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed ramp near main spawn, rollermines can now more easily climb it."
+   },
+   {
+    "t": "p",
+    "text": "hlw_skyfight:"
+   },
+   {
+    "t": "p",
+    "text": "- The map was greatly optimized."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed glowing textures for high settings. (very bright floor, glass textures etc)."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed map rendering when big parts of map disappear on high settings."
+   },
+   {
+    "t": "p",
+    "text": "- Fixed the inability to make a 2v2v2v2 game."
+   }
+  ]
+ },
+ {
+  "id": "1598138708034665211",
+  "kind": "update",
+  "title": "Lambda Wars Update - 3.12a",
+  "subtitle": "Rev. 6675",
+  "summary": "New changes, fixes and some mechanics (some of which need to be improved)",
+  "date": "2019-09-23T20:20:00.000Z",
+  "image": "https://clan.akamai.steamstatic.com/images/6801321/124c46eb13815e66938eacaa508365e7f2717104.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/1598138708034665211",
+  "body": [
+   {
+    "t": "img",
+    "src": "https://clan.akamai.steamstatic.com/images/6801321/7b0904e5b17106b1a203bf54ec421d4562813130.png"
+   },
+   {
+    "t": "p",
+    "text": "Hey. It's been a while."
+   },
+   {
+    "t": "p",
+    "text": "Didn't really have much time to work on the game, but I did during these past months. Been a long road. I've even implemented some changes that I had to revert due to some mistakes, work on other changes, then had part-time jobs, etc..."
+   },
+   {
+    "t": "p",
+    "text": "And here we are. An update. Finally."
+   },
+   {
+    "t": "p",
+    "text": "New maps, some new mechanics and more bugfixes."
+   },
+   {
+    "t": "img",
+    "src": "https://sun9-6.userapi.com/c851420/v851420458/1cb97e/0FznXnU2OI0.jpg"
+   },
+   {
+    "t": "p",
+    "text": "Changelog:"
+   },
+   {
+    "t": "p",
+    "text": "Maps:"
+   },
+   {
+    "t": "p",
+    "text": "- Fixed bugs."
+   },
+   {
+    "t": "p",
+    "text": "- New maps:"
+   },
+   {
+    "t": "p",
+    "text": "hlw_skyfight - FFA, 8 players."
+   },
+   {
+    "t": "p",
+    "text": "hlw_dump - 1 vs 1."
+   },
+   {
+    "t": "p",
+    "text": "hlw_thicket - 1 vs 1."
+   },
+   {
+    "t": "p",
+    "text": "hlw_canals - 1 vs 1."
+   },
+   {
+    "t": "p",
+    "text": "- New map by Vadimhalo: hlw_uzvara (Will be released tomorrow in a patch)"
+   },
+   {
+    "t": "p",
+    "text": "hlw_forest, hlw_slums, hlw_city16, hlw_breakout:"
+   },
+   {
+    "t": "p",
+    "text": "- Updated scrap areas."
+   },
+   {
+    "t": "p",
+    "text": "- Added fog of war blockers."
+   },
+   {
+    "t": "p",
+    "text": "Mechanics:"
+   },
+   {
+    "t": "p",
+    "text": "- When a player is defeated, their buildings become neutral and their units die."
+   },
+   {
+    "t": "p",
+    "text": "- Disabled \"kill selected units\" and \"spread selected units\" keyboard commands for Competitive mods"
+   },
+   {
+    "t": "p",
+    "text": "- Canceling construction now returns requisition AND scrap/power."
+   },
+   {
+    "t": "p",
+    "text": "Fixes:"
+   },
+   {
+    "t": "p",
+    "text": "- Rebel mountable turret deal wrong damage."
+   },
+   {
+    "t": "p",
+    "text": "- Turret no longer has infinite range."
+   },
+   {
+    "t": "p",
+    "text": "- Scanner flash no longer affects buildings or control points."
+   },
+   {
+    "t": "p",
+    "text": "Misc:"
+   },
+   {
+    "t": "p",
+    "text": "- Added unassigned functions for selecting economy (engineers/stalkers) units and combat units (Work in Progress)"
+   },
+   {
+    "t": "p",
+    "text": "- Added 'medaid\" attribute for future use with aid stations."
+   },
+   {
+    "t": "p",
+    "text": "- Changed sv_pure settings so players can't start servers with modded games by default."
+   },
+   {
+    "t": "p",
+    "text": "Balance:"
+   },
+   {
+    "t": "p",
+    "text": "General changes:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced Zombie (0.35) and RPG (0.5) damage vs buildings."
+   },
+   {
+    "t": "p",
+    "text": "Control Points:"
+   },
+   {
+    "t": "p",
+    "text": "- Control Point refund modifier now set from 0.65 to 0.75."
+   },
+   {
+    "t": "p",
+    "text": "- Level 0 view distance changed from 700 to 704."
+   },
+   {
+    "t": "p",
+    "text": "- Level 1 view distance changed from 1080 to 1024."
+   },
+   {
+    "t": "p",
+    "text": "- Level 2 view distance changed from 1440 to 1280."
+   },
+   {
+    "t": "p",
+    "text": "Weapons:"
+   },
+   {
+    "t": "p",
+    "text": "- Pistol range attack changed from 750 to 704."
+   },
+   {
+    "t": "p",
+    "text": "- SMG range attack changed from 650 to 640."
+   },
+   {
+    "t": "p",
+    "text": "- SG range attack changed from 500 to 512."
+   },
+   {
+    "t": "p",
+    "text": "- AR2 range attack increased from 800 to 832."
+   },
+   {
+    "t": "p",
+    "text": "Upgrades:"
+   },
+   {
+    "t": "p",
+    "text": "- AR2 research time reduced from 90 sec. to 82 sec."
+   },
+   {
+    "t": "p",
+    "text": "Shared Abilities:"
+   },
+   {
+    "t": "p",
+    "text": "- Frag grenade range changed from 300 to 320."
+   },
+   {
+    "t": "p",
+    "text": "Units:"
+   },
+   {
+    "t": "p",
+    "text": "Engineer:"
+   },
+   {
+    "t": "p",
+    "text": "- Vision reduced from 1024 to 896."
+   },
+   {
+    "t": "p",
+    "text": "Scout:"
+   },
+   {
+    "t": "p",
+    "text": "- Vision reduced from 1300 to 1024."
+   },
+   {
+    "t": "p",
+    "text": "- Speed reduced from 300 to 282."
+   },
+   {
+    "t": "p",
+    "text": "Partisan with molotov:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 800 to 768."
+   },
+   {
+    "t": "p",
+    "text": "- Molotov range changed from 748 to 704."
+   },
+   {
+    "t": "p",
+    "text": "- Stink bomb range changed from 952 to 896."
+   },
+   {
+    "t": "p",
+    "text": "Partisan with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 800 to 768."
+   },
+   {
+    "t": "p",
+    "text": "Rebel:"
+   },
+   {
+    "t": "p",
+    "text": "- SG weapon switch price changed from 15/10 to 15/15."
+   },
+   {
+    "t": "p",
+    "text": "- AR2 weapon switch price changed from 20/20 to 15/20."
+   },
+   {
+    "t": "p",
+    "text": "- Vision reduced from 800 to 768."
+   },
+   {
+    "t": "p",
+    "text": "SG rebel:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased vision from 800 to 832."
+   },
+   {
+    "t": "p",
+    "text": "AR2 rebel:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 1140 to 896."
+   },
+   {
+    "t": "p",
+    "text": "Veteran:"
+   },
+   {
+    "t": "p",
+    "text": "- Changed attack speed from 3.25 to 2.9."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 1000 to 960."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced attack range from 1400 to 1216."
+   },
+   {
+    "t": "p",
+    "text": "- Explosive bolt range changed from 870 to 896."
+   },
+   {
+    "t": "p",
+    "text": "RPG:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced attack range from 1100 to 1088."
+   },
+   {
+    "t": "p",
+    "text": "Flamer:"
+   },
+   {
+    "t": "p",
+    "text": "- Attack range changed from 352 to 320."
+   },
+   {
+    "t": "p",
+    "text": "Saboteur:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 1000 to 960."
+   },
+   {
+    "t": "p",
+    "text": "- Now can capture more buildings:"
+   },
+   {
+    "t": "p",
+    "text": "- Reb/Comb Special ops;"
+   },
+   {
+    "t": "p",
+    "text": "-- Reb - Billet;"
+   },
+   {
+    "t": "p",
+    "text": "-- Reb - Vort. den;"
+   },
+   {
+    "t": "p",
+    "text": "-- Reb - Munitiondepot;"
+   },
+   {
+    "t": "p",
+    "text": "-- Comb - armory;"
+   },
+   {
+    "t": "p",
+    "text": "-- Comb - synth factory."
+   },
+   {
+    "t": "p",
+    "text": "Dog:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced damage attack from 50 to 45."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced HP from 1900 to 1600."
+   },
+   {
+    "t": "p",
+    "text": "- Increased vision from 752 to 832."
+   },
+   {
+    "t": "p",
+    "text": "- Jump range changed from 1000 to 960."
+   },
+   {
+    "t": "p",
+    "text": "Vortigaunt:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 1200 to 960."
+   },
+   {
+    "t": "p",
+    "text": "- Bugbait range reduced from 3000 to 1792."
+   },
+   {
+    "t": "p",
+    "text": "Stalker:"
+   },
+   {
+    "t": "p",
+    "text": "- Vision changed from 1024 to 896."
+   },
+   {
+    "t": "p",
+    "text": "- Attack range changed from 820 to 768."
+   },
+   {
+    "t": "p",
+    "text": "Metrocop with Pistol:"
+   },
+   {
+    "t": "p",
+    "text": "- Cooldown to place floor turret decreased from 120 sec. to 27 sec."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 1005 to 832."
+   },
+   {
+    "t": "p",
+    "text": "Metrocop Riot:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased vision from 800 to 832."
+   },
+   {
+    "t": "p",
+    "text": "Metrocop with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Floor Turret cooldown decreased from 120 sec. to 27 sec."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 824 to 768."
+   },
+   {
+    "t": "p",
+    "text": "Combine with SMG:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 800 to 768."
+   },
+   {
+    "t": "p",
+    "text": "- SG weapon switch price changed from 10/20 to 15/20."
+   },
+   {
+    "t": "p",
+    "text": "- AR2 weapon switch price changed from 15/30 to 15/25."
+   },
+   {
+    "t": "p",
+    "text": "Combine with SG:"
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 35/5 to 35/10."
+   },
+   {
+    "t": "p",
+    "text": "- increased vision from 800 to 832."
+   },
+   {
+    "t": "p",
+    "text": "Sniper:"
+   },
+   {
+    "t": "p",
+    "text": "- Attack speed changed from 3.75 to 3.4."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 950 to 896."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced attack range from 1470 to 1280."
+   },
+   {
+    "t": "p",
+    "text": "- Pop cap reduced from 3 to 2."
+   },
+   {
+    "t": "p",
+    "text": "Combine Elite:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased vision from 900 to 960."
+   },
+   {
+    "t": "p",
+    "text": "- Energy ball range increased from 870 to 896."
+   },
+   {
+    "t": "p",
+    "text": "Rollermine:"
+   },
+   {
+    "t": "p",
+    "text": "- Can no longer capture control points."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced HP from 200 to 120."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 800 to 640."
+   },
+   {
+    "t": "p",
+    "text": "Manhack:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 700 to 640."
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 10/3 to 10/2."
+   },
+   {
+    "t": "p",
+    "text": "Scanner:"
+   },
+   {
+    "t": "p",
+    "text": "- Flash effect duration reduced from 30 sec. to 8 sec."
+   },
+   {
+    "t": "p",
+    "text": "- Flash ability cooldown changed from 25 to 20 sec."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 1250 to 1024."
+   },
+   {
+    "t": "p",
+    "text": "- Price changed from 5/5 to 5/12."
+   },
+   {
+    "t": "p",
+    "text": "- Constr. time changed from 8 sec. to 15 seconds."
+   },
+   {
+    "t": "p",
+    "text": "ClawScanner:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 1250 to 1152."
+   },
+   {
+    "t": "p",
+    "text": "Hunter:"
+   },
+   {
+    "t": "p",
+    "text": "- Reduced vision from 1100 to 1024."
+   },
+   {
+    "t": "p",
+    "text": "- Jump ability range reduced from 1200 to 1024."
+   },
+   {
+    "t": "p",
+    "text": "- Increased attack range from 550 to 576."
+   },
+   {
+    "t": "p",
+    "text": "Strider:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased vision from 780 to 832."
+   },
+   {
+    "t": "p",
+    "text": "- Attack range reduced from 950 to 896."
+   },
+   {
+    "t": "p",
+    "text": "- Cannon ability range reduced from 1300 to 1216."
+   },
+   {
+    "t": "p",
+    "text": "- Cannon damage range changed from 160 to 192."
+   },
+   {
+    "t": "p",
+    "text": "- Cannon damage changed from 400 to 325."
+   },
+   {
+    "t": "p",
+    "text": "- Cannon recharge time changed from 1 sec. to 3.0 sec."
+   },
+   {
+    "t": "p",
+    "text": "- Strider Speed ability now has a crouching animation (still work in progress though)."
+   },
+   {
+    "t": "p",
+    "text": "Buildings:"
+   },
+   {
+    "t": "p",
+    "text": "Barricade:"
+   },
+   {
+    "t": "p",
+    "text": "- Changed view distance from 1024 to 192."
+   },
+   {
+    "t": "p",
+    "text": "Mountable turret:"
+   },
+   {
+    "t": "p",
+    "text": "- Changed view distance from 1024 to 192."
+   },
+   {
+    "t": "p",
+    "text": "Radio Tower:"
+   },
+   {
+    "t": "p",
+    "text": "- Removed auto-detection."
+   },
+   {
+    "t": "p",
+    "text": "- Scan ability price changed from 35 power to 50 power."
+   },
+   {
+    "t": "p",
+    "text": "- Scan ability vision changed from 900 to 832."
+   },
+   {
+    "t": "p",
+    "text": "- Building vision reduced from 1400 to 1280."
+   },
+   {
+    "t": "p",
+    "text": "Barrel Trap:"
+   },
+   {
+    "t": "p",
+    "text": "- Barrels now cost 2 scrap."
+   },
+   {
+    "t": "p",
+    "text": "- Vision changed from 1200 to 1024."
+   },
+   {
+    "t": "p",
+    "text": "- Attack range changed from 2200 to 2176."
+   },
+   {
+    "t": "p",
+    "text": "Billet:"
+   },
+   {
+    "t": "p",
+    "text": "- Building vision reduced from 1024 to 896."
+   },
+   {
+    "t": "p",
+    "text": "- Cost increased from 10 to 15."
+   },
+   {
+    "t": "p",
+    "text": "- Pop. increased from 4 to 5."
+   },
+   {
+    "t": "p",
+    "text": "Floor turret:"
+   },
+   {
+    "t": "p",
+    "text": "- Research price changed from 40/40 to 30/35"
+   },
+   {
+    "t": "p",
+    "text": "- Build time increased from 5 sec. to 11 sec."
+   },
+   {
+    "t": "p",
+    "text": "- Build price changed from 40/20 to 15/25."
+   },
+   {
+    "t": "p",
+    "text": "- Health changed from 100 to 85."
+   },
+   {
+    "t": "p",
+    "text": "- Attack range changed from 800 to 832."
+   },
+   {
+    "t": "p",
+    "text": "- Sense distance changed from 870 to 896."
+   },
+   {
+    "t": "p",
+    "text": "Mountable turret:"
+   },
+   {
+    "t": "p",
+    "text": "- Changed view distance from 1024 to 192."
+   },
+   {
+    "t": "p",
+    "text": "- Changed Combine turret price from 25/10 to 20/8."
+   },
+   {
+    "t": "p",
+    "text": "Heal Station:"
+   },
+   {
+    "t": "p",
+    "text": "- Changed view distance from 1024 to 896"
+   },
+   {
+    "t": "p",
+    "text": "Scrap Generator:"
+   },
+   {
+    "t": "p",
+    "text": "- Changed view distance from 1024 to 896."
+   },
+   {
+    "t": "p",
+    "text": "- Reduced price from 50 to 35."
+   },
+   {
+    "t": "p",
+    "text": "- Increased interval for power from 1.75 to 2.3."
+   },
+   {
+    "t": "p",
+    "text": "Mortar:"
+   },
+   {
+    "t": "p",
+    "text": "- Mortar does no longer deal any damage to units inside bunkers"
+   },
+   {
+    "t": "p",
+    "text": "- View distance changed from 500 to 640."
+   },
+   {
+    "t": "p",
+    "text": "Power generator:"
+   },
+   {
+    "t": "p",
+    "text": "- Increased power generation from 0.2 to 1.00."
+   },
+   {
+    "t": "p",
+    "text": "- Increased interval for power generation from 4 sec. to 20 sec."
+   }
+  ]
+ },
+ {
+  "id": "2921103526306034810",
+  "kind": "news",
+  "title": "The development is currently on a halt",
+  "subtitle": "",
+  "summary": "Hey guys.",
+  "date": "2019-03-16T12:08:43.000Z",
+  "image": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/6801321/7b0904e5b17106b1a203bf54ec421d4562813130.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/2921103526306034810",
+  "body": [
+   {
+    "t": "img",
+    "src": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/6801321/7b0904e5b17106b1a203bf54ec421d4562813130.png"
+   },
+   {
+    "t": "p",
+    "text": "Hey guys."
+   },
+   {
+    "t": "p",
+    "text": "Thank you all very much for playing the game."
+   },
+   {
+    "t": "p",
+    "text": "I wanted to let you guys know that I personally won't be able to work on the game till about May-June for several reasons:"
+   },
+   {
+    "t": "li",
+    "text": "My PC is currently dead (been like this for two months already);"
+   },
+   {
+    "t": "li",
+    "text": "I have to do my thesis;"
+   },
+   {
+    "t": "li",
+    "text": "Work."
+   },
+   {
+    "t": "p",
+    "text": "Sandern is also currently very busy with his other projects, and as you may understand, the mod doesn't provide us anything for a living, so it's a lower priority for us."
+   },
+   {
+    "t": "p",
+    "text": "Still though, I expect to work on it more when I have the time and resources for that. I love the mod and I wouldn't abandon it like that."
+   },
+   {
+    "t": "p",
+    "text": "Also we have the community that keeps making maps (someone like MrLazy who made so many maps already, and some other community members are actually beginning on taking their part in this!)."
+   },
+   {
+    "t": "p",
+    "text": "If you guys would like to chat, feel free to join our Discord channel, I try to be as active as possible there: https://discord.gg/PsQkXv7"
+   },
+   {
+    "t": "p",
+    "text": "So see you there!"
+   },
+   {
+    "t": "p",
+    "text": "UPD: Tyler, thanks a lot! <3"
+   }
+  ]
+ },
+ {
+  "id": "2921103526306034924",
+  "kind": "news",
+  "title": "Lambda Wars mini-patch January 24, 2019 (3.11b, rev. 6577)",
+  "subtitle": "",
+  "summary": "Hey!",
+  "date": "2019-01-23T21:12:38.000Z",
+  "image": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/6801321/ac0ab1d47a0f27b772ba16d4c3d7d587e2c8e225.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/2921103526306034924",
+  "body": [
+   {
+    "t": "img",
+    "src": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/6801321/ac0ab1d47a0f27b772ba16d4c3d7d587e2c8e225.png"
+   },
+   {
+    "t": "p",
+    "text": "Hey!"
+   },
+   {
+    "t": "p",
+    "text": "There has been a lot going on lately in this month, such as hosting a mini-conference (not related to Lambda Wars) in a Russian high school and a tournament with a prize pool for players."
+   },
+   {
+    "t": "p",
+    "text": "For now there's going to be a small patch, next will have an update including MrLazy's new map. For those of you who are curious, feel free to test it on the dev branch!"
+   },
+   {
+    "t": "p",
+    "text": "Changelog:"
+   },
+   {
+    "t": "p",
+    "text": "Balance:"
+   },
+   {
+    "t": "p",
+    "text": "- Changed the prices for control points on Lvl 1 and Lvl 2. Advanced/Professional players requested that the prices are changed for better competitive gameplay."
+   },
+   {
+    "t": "p",
+    "text": "Misc:"
+   },
+   {
+    "t": "p",
+    "text": "- Added badges for tournament players who participated and those who received respective places."
+   },
+   {
+    "t": "p",
+    "text": "I've also included loading screens from 2017 contest, but they currently don't work as Sandern hasn't had time to work on LW yet, so that will be done later."
+   }
+  ]
+ },
+ {
+  "id": "2921103526306035026",
+  "kind": "news",
+  "title": "Hungry for some competition?",
+  "subtitle": "",
+  "summary": "Hello there, strategists!",
+  "date": "2019-01-14T16:15:22.000Z",
+  "image": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/6801321/33505b3b3cd9215a147cacafe9477db8ffc436d4.png",
+  "url": "https://store.steampowered.com/news/app/270370/view/2921103526306035026",
+  "body": [
+   {
+    "t": "img",
+    "src": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/6801321/33505b3b3cd9215a147cacafe9477db8ffc436d4.png"
+   },
+   {
+    "t": "p",
+    "text": "Hello there, strategists!"
+   },
+   {
+    "t": "p",
+    "text": "Two weeks ago, during the New Year, we hosted a tournament with a prize pool that was announced only in Discord. The experiment went well and so now we have a new tournament coming in hosted by one of our community members, Wizard Cat!"
+   },
+   {
+    "t": "p",
+    "text": "Please make sure to join our Discord server so you don't miss such opportunities! In fact, you need to be in our Discord in order to take part in it."
+   },
+   {
+    "t": "p",
+    "text": "Anyway, now to the announcement itself."
+   },
+   {
+    "t": "p",
+    "text": "Feeling thirsty for some more tournaments?"
+   },
+   {
+    "t": "p",
+    "text": "Come play more with Wizard Cat as the host for the upcoming tournament!"
+   },
+   {
+    "t": "p",
+    "text": "Starting this Friday, join a double eliminations tournament (that's 2 brackets: winners and losers)."
+   },
+   {
+    "t": "p",
+    "text": "Rules:"
+   },
+   {
+    "t": "p",
+    "text": "The maps are limited to 4 player maps (for example, base4, mine, city16 and such are allowed)."
+   },
+   {
+    "t": "p",
+    "text": "Mail ttoommeerr123452@gmail.com with the following info:"
+   },
+   {
+    "t": "p",
+    "text": "Title of the mail: \"Tournament applicant\""
+   },
+   {
+    "t": "p",
+    "text": "Contents:"
+   },
+   {
+    "t": "p",
+    "text": "- Discord tag"
+   },
+   {
+    "t": "p",
+    "text": "- Steam profile link"
+   },
+   {
+    "t": "p",
+    "text": "- Time zone"
+   },
+   {
+    "t": "p",
+    "text": "The games will be streamed at https://twitch.tv/goddamnitdarkness and the casters will be:"
+   },
+   {
+    "t": "p",
+    "text": "Wizard cat"
+   },
+   {
+    "t": "p",
+    "text": "jdebrueys987xxx"
+   },
+   {
+    "t": "p",
+    "text": "and me (Mr. Darkness)"
+   },
+   {
+    "t": "p",
+    "text": "If you have any questions, forward them to wizard cat on Discord."
+   }
+  ]
+ }
+]

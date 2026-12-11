@@ -1,0 +1,225 @@
+.loading {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+  height: 100%;
+  padding: clamp(28px, 5vh, 64px) clamp(28px, 6vw, 120px) clamp(24px, 4vh, 48px);
+}
+
+.head {
+  display: grid;
+  gap: 6px;
+  animation: rise 0.7s var(--ease) both;
+}
+
+.detail {
+  color: var(--accent);
+  font: 700 16px var(--font);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font: 800 clamp(44px, 6vw, 96px)/0.95 var(--font);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  text-shadow: 0 6px 30px rgb(0 0 0 / 0.6);
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 96px);
+  min-height: 0;
+}
+
+.picture {
+  position: relative;
+  height: min(100%, 620px);
+  aspect-ratio: 1;
+  border-radius: var(--card-radius);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.6), 0 0 0 1px var(--line);
+  animation: arrive 1.1s var(--ease-apple) both;
+}
+
+.wide {
+  aspect-ratio: 16 / 9;
+}
+
+.picture img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.spot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--colour);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--colour) 35%, transparent), 0 4px 12px rgb(0 0 0 / 0.6);
+  color: #fff;
+  font: 800 15px var(--font);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+  translate: -50% -50%;
+  animation: drop 0.6s var(--ease-apple) both;
+  animation-delay: 0.6s;
+}
+
+.teams {
+  display: grid;
+  gap: 10px;
+  width: min(380px, 34vw);
+}
+
+.team {
+  display: grid;
+  gap: 8px;
+}
+
+.vs {
+  margin: 6px 0;
+  color: var(--fg-faint);
+  font: 800 22px var(--font);
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 10px;
+  border-radius: var(--control-radius);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--colour) 30%, transparent), rgb(20 8 4 / 0.6) 45%);
+  box-shadow: inset 4px 0 0 var(--colour);
+  animation: rise 0.6s var(--ease) both;
+}
+
+.player:nth-child(2) { animation-delay: 0.1s; }
+.player:nth-child(3) { animation-delay: 0.2s; }
+.player:nth-child(4) { animation-delay: 0.3s; }
+.player:nth-child(5) { animation-delay: 0.4s; }
+
+.player b {
+  flex: 1;
+  font: 700 20px var(--font);
+  text-transform: capitalize;
+}
+
+.ai {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.4);
+}
+
+.foot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+.tip {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 14px;
+  max-width: 900px;
+  color: var(--fg);
+  font-size: clamp(17px, 1.3vw, 22px);
+  animation: rise 0.6s var(--ease) both;
+}
+
+.tip svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #b8280a, var(--accent), #ffc08a);
+  box-shadow: 0 0 14px var(--accent);
+  transform-origin: left;
+  animation: load linear both;
+}
+
+.status {
+  color: var(--fg-dim);
+  font: 600 15px var(--font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@keyframes load {
+  from {
+    transform: scaleX(0);
+  }
+  30% {
+    transform: scaleX(0.45);
+  }
+  55% {
+    transform: scaleX(0.52);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(18deg) scale(0.9);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    scale: 2;
+  }
+}
+
+@media (width < 1100px) {
+  .stage {
+    flex-direction: column;
+  }
+
+  .picture {
+    height: auto;
+    width: min(100%, 420px);
+    flex: 1;
+    min-height: 0;
+  }
+
+  .teams {
+    display: flex;
+    width: auto;
+    gap: 16px;
+  }
+
+  .vs {
+    align-self: center;
+  }
+
+  .team {
+    display: flex;
+    align-items: center;
+  }
+}

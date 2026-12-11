@@ -1,0 +1,214 @@
+.profile {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  max-width: 1500px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 32px var(--gutter);
+  overflow-y: auto;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  animation: rise 0.6s var(--ease) both;
+}
+
+.head > span {
+  box-shadow: 0 0 0 3px var(--accent), 0 0 40px rgb(255 90 31 / 0.4);
+}
+
+.head h1 {
+  margin: 0;
+  font: 800 clamp(40px, 4vw, 68px)/1 var(--font);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+
+.head p {
+  margin-top: 6px;
+  color: var(--fg-dim);
+  font-size: 18px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.tile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 16px;
+  padding: 20px 22px;
+  border: var(--panel-border);
+  border-radius: var(--card-radius);
+  background: var(--panel-bg);
+  backdrop-filter: blur(var(--panel-blur));
+  animation: rise 0.6s var(--ease) both;
+}
+
+.tile:nth-child(2) { animation-delay: 60ms; }
+.tile:nth-child(3) { animation-delay: 120ms; }
+.tile:nth-child(4) { animation-delay: 180ms; }
+
+.tile > :first-child {
+  grid-row: span 2;
+  color: var(--accent);
+}
+
+.tile b {
+  font: 800 30px/1.1 var(--font);
+}
+
+.tile small {
+  color: var(--fg-faint);
+  font-size: 15px;
+}
+
+.ring {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgb(30 12 6) 78%, transparent 80%),
+    conic-gradient(var(--accent) var(--rate), rgb(255 255 255 / 0.1) 0);
+  animation: fill 1.2s var(--ease) both;
+}
+
+.label {
+  margin: 8px 0 -8px;
+  color: var(--fg-dim);
+  font: 600 14px var(--font);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.matches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.match {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  padding: 0;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  background: var(--panel-solid);
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+  transition:
+    transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+  animation: rise 0.5s var(--ease) both;
+}
+
+.match:nth-child(2) { animation-delay: 40ms; }
+.match:nth-child(3) { animation-delay: 80ms; }
+.match:nth-child(4) { animation-delay: 120ms; }
+.match:nth-child(n + 5) { animation-delay: 160ms; }
+
+.match:hover {
+  border-color: var(--fg);
+  transform: translateY(-4px);
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  filter: var(--card-art-filter);
+  transition: scale 0.6s var(--ease);
+}
+
+.art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 25%, rgb(0 0 0 / 0.9));
+}
+
+.loss .art {
+  filter: var(--card-art-filter) grayscale(0.7) brightness(0.8);
+}
+
+.match:hover .art {
+  scale: 1.06;
+}
+
+.ribbon {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: 800 13px var(--font);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.loss .ribbon {
+  background: #3a4552;
+  color: #dfe7f0;
+}
+
+.text {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  padding: 14px 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.row b {
+  font: 700 22px var(--font);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+
+.text small {
+  color: var(--fg-dim);
+  font-size: 14px;
+}
+
+.text .when {
+  color: var(--fg-faint);
+}
+
+@keyframes fill {
+  from {
+    --rate: 0%;
+  }
+}
+
+@property --rate {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@media (width < 1100px) {
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
