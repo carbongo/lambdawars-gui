@@ -44,7 +44,7 @@ const out = events.map(e => {
     subtitle: json.localized_subtitle?.[0] ?? '',
     summary: json.localized_summary?.[0] ?? content.find(b => b.t === 'p')?.text ?? '',
     date: new Date(e.rtime32_start_time * 1000).toISOString(),
-    image: capsule ? clanImage(clan, capsule) : content.find(b => b.t === 'img')?.src ?? null,
+    image: capsule ? clanImage(clan, capsule) : null,
     url: `https://store.steampowered.com/news/app/${APP}/view/${e.gid}`,
     body: content,
   }

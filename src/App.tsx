@@ -18,6 +18,7 @@ import { LoadingScreen } from './features/match/LoadingScreen'
 import { ProfileScreen } from './features/profile/ProfileScreen'
 import { ResultsScreen } from './features/results/ResultsScreen'
 import { SavesScreen } from './features/saves/SavesScreen'
+import { EventsScreen } from './features/events/EventsScreen'
 import { MissionScreen } from './features/campaign/MissionScreen'
 import { UnitGuideScreen } from './features/units/UnitGuideScreen'
 import { PlayScreen } from './features/play/PlayScreen'
@@ -71,6 +72,7 @@ export function App() {
     settings: <SettingsScreen key={arg} initialTab={arg} />,
     saves: <SavesScreen onLoad={launch} />,
     mission: <MissionScreen arg={arg} onPick={id => go('mission', id, { replace: true })} onStart={id => launch(`mission-${id}`)} onMore={() => go('workshop', 'missions')} />,
+    events: <EventsScreen arg={arg} onOpen={id => go('events', id, { replace: route === 'events' && !!arg })} onList={() => go('events', undefined, { replace: true })} />,
     units: <UnitGuideScreen arg={arg} onPick={id => go('units', id, { replace: true })} />,
     profile: <ProfileScreen onMatch={id => go('results', id)} />,
     results: (
