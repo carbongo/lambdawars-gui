@@ -182,3 +182,32 @@
   background: none;
   cursor: pointer;
 }
+
+.on {
+  color: var(--accent);
+}
+
+@media (width < 1280px) {
+  .link {
+    padding: 0 12px;
+    font-size: 16px;
+  }
+
+  .link::after {
+    inset-inline: 12px;
+  }
+
+  .play {
+    width: 230px;
+    font-size: 36px;
+  }
+
+  .liveLabel {
+    display: none;
+  }
+
+  .right {
+    gap: 2px;
+    padding-right: 8px;
+  }
+}

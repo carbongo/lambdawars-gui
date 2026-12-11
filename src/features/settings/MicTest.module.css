@@ -1,0 +1,35 @@
+.test {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.button {
+  flex: none;
+  min-width: 130px;
+}
+
+.meter {
+  display: flex;
+  flex: 1;
+  align-items: end;
+  gap: 4px;
+  height: 30px;
+}
+
+.bar {
+  flex: 1;
+  height: 100%;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.08);
+  transition: background 80ms linear;
+}
+
+.bar[data-lit] {
+  background: var(--status-online);
+}
+
+.bar[data-lit][data-loud] {
+  background: var(--accent);
+}

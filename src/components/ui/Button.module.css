@@ -103,6 +103,14 @@
   background: var(--hover-fill);
 }
 
+.small {
+  height: 46px;
+  min-width: 0;
+  padding: 0 24px;
+  border-radius: var(--control-radius);
+  font-size: 17px;
+  clip-path: none;
+}
 
 .button:disabled {
   cursor: default;

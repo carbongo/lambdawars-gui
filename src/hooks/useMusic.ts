@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { useSettings } from '../features/settings/store'
 
-const VOLUME = 0.35
+const MAX = 0.6
 
 const shuffle = <T,>(items: T[]) => [...items].sort(() => Math.random() - 0.5)
 const title = (src: string) =>
@@ -11,6 +12,8 @@ export function useMusic(tracks: string[]) {
   const [playlist] = useState(() => shuffle(tracks))
   const [index, setIndex] = useState(0)
   const [started, setStarted] = useState(false)
+  const { music, volume } = useSettings().values as { music: number; volume: number }
+  const target = MAX * (music / 100) * (volume / 100)
 
   useEffect(() => {
     const el = new Audio()
@@ -42,11 +45,12 @@ export function useMusic(tracks: string[]) {
     const el = audio.current
     if (!el || !started) return
     const id = setInterval(() => {
-      el.volume = Math.min(VOLUME, el.volume + 0.01)
-      if (el.volume >= VOLUME) clearInterval(id)
+      const step = Math.sign(target - el.volume) * Math.min(0.01, Math.abs(target - el.volume))
+      el.volume = Math.max(0, Math.min(1, el.volume + step))
+      if (Math.abs(target - el.volume) < 0.001) clearInterval(id)
     }, 60)
     return () => clearInterval(id)
-  }, [started])
+  }, [started, target])
 
   return started ? title(playlist[index]) : null
 }

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { settings } from '../features/settings/store'
 
 const SOUNDS = { hover: 0.03, click: 0.045 }
 const TARGET = 'button:not(:disabled), a[href]'
@@ -24,7 +25,7 @@ export function useUiSounds() {
       if (!ctx || !buffer) return
       const source = ctx.createBufferSource()
       const gain = ctx.createGain()
-      gain.gain.value = SOUNDS[name]
+      gain.gain.value = SOUNDS[name] * ((settings.get().values.volume as number) / 80)
       source.buffer = buffer
       source.connect(gain).connect(ctx.destination)
       source.start()

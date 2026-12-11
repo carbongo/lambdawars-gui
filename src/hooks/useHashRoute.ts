@@ -1,21 +1,52 @@
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 
-export const routes = ['home', 'play', 'factions', 'lobby', 'browse'] as const
+export const routes = [
+  'home',
+  'play',
+  'factions',
+  'events',
+  'workshop',
+  'publish',
+  'profile',
+  'settings',
+  'lobby',
+  'browse',
+  'mission',
+  'units',
+  'saves',
+  'loading',
+  'game',
+  'results',
+] as const
 export type Route = (typeof routes)[number]
 export type Location = { route: Route; arg: string }
 
-function read(): Location {
-  const [name = '', arg = ''] = location.hash.replace(/^#\//, '').split('/')
-  const route = routes.find(r => r === name) ?? 'home'
-  return { route, arg }
+const parents: Partial<Record<Route, Route>> = {
+  lobby: 'play',
+  browse: 'play',
+  mission: 'play',
+  units: 'play',
+  saves: 'play',
+  publish: 'workshop',
+  results: 'profile',
 }
+
+function read(): Location {
+  const [name = '', ...rest] = location.hash.replace(/^#\//, '').split('/')
+  const route = routes.find(r => r === name) ?? 'home'
+  return { route, arg: rest.join('/') }
+}
+
+const visited: string[] = [location.hash]
 
 export function useHashRoute() {
   const [where, setWhere] = useState(read)
 
   useEffect(() => {
     const onChange = () => {
+      if (visited.at(-2) === location.hash) visited.pop()
+      else visited.push(location.hash)
       const next = read()
       if (!document.startViewTransition) return setWhere(next)
       document.startViewTransition(() => flushSync(() => setWhere(next)))
@@ -24,9 +55,17 @@ export function useHashRoute() {
     return () => removeEventListener('hashchange', onChange)
   }, [])
 
-  const go = (to: Route, arg?: string) => {
-    location.hash = arg ? `/${to}/${arg}` : `/${to}`
+  const go = (to: Route, arg?: string, { replace = false } = {}) => {
+    const hash = arg ? `#/${to}/${arg}` : `#/${to}`
+    if (!replace) return void (location.hash = hash)
+    visited.pop()
+    location.replace(hash)
   }
 
-  return [where, go] as const
+  const back = () => {
+    if (visited.length > 1) return history.back()
+    go(parents[where.route] ?? 'home', undefined, { replace: true })
+  }
+
+  return [where, go, back] as const
 }

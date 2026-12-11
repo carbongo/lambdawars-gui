@@ -8,14 +8,15 @@ type ButtonProps = ComponentPropsWithoutRef<'button'> & {
   label: string
   variant?: 'icon' | 'quiet' | 'accent' | 'cta' | 'outline'
   badge?: string | number
+  small?: boolean
 }
 
-export function Button({ icon: IconSvg, label, variant = 'icon', badge, className, ...rest }: ButtonProps) {
+export function Button({ icon: IconSvg, label, variant = 'icon', badge, small, className, ...rest }: ButtonProps) {
   const iconOnly = variant === 'icon'
   return (
     <button
       type="button"
-      className={cx(styles.button, styles[variant], className)}
+      className={cx(styles.button, styles[variant], small && styles.small, className)}
       aria-label={iconOnly ? label : undefined}
       title={iconOnly ? label : undefined}
       {...rest}

@@ -1,4 +1,4 @@
-import { Bell, House, Power, Settings, Users } from 'lucide-react'
+import { House, Power, Settings, Users } from 'lucide-react'
 import type { LiveStats } from '../../data/types'
 import type { Route } from '../../hooks/useHashRoute'
 import { cx } from '../../lib/cx'
@@ -8,7 +8,7 @@ import { LiveDot } from '../ui/LiveDot'
 import { Logo } from '../ui/Logo'
 import styles from './TopNav.module.css'
 
-const sections: { label: string; route?: Route }[] = [{ label: 'Factions', route: 'factions' }, { label: 'Events' }, { label: 'Workshop' }]
+const sections: { label: string; route?: Route }[] = [{ label: 'Factions', route: 'factions' }, { label: 'Events', route: 'events' }, { label: 'Workshop', route: 'workshop' }]
 const format = new Intl.NumberFormat('en').format
 
 type TopNavProps = {
@@ -18,9 +18,10 @@ type TopNavProps = {
   stats: LiveStats
   friendsOnline: number
   onFriends: () => void
+  onExit: () => void
 }
 
-export function TopNav({ route, onNavigate, player, stats, friendsOnline, onFriends }: TopNavProps) {
+export function TopNav({ route, onNavigate, player, stats, friendsOnline, onFriends, onExit }: TopNavProps) {
   const inPlay = route === 'play' || route === 'lobby' || route === 'browse'
   return (
     <header className={styles.nav}>
@@ -52,15 +53,14 @@ export function TopNav({ route, onNavigate, player, stats, friendsOnline, onFrie
 
       <div className={styles.right}>
         <span className={styles.live}>
-          <LiveDot /> <b>{format(stats.playersOnline)}</b> playing
+          <LiveDot /> <b>{format(stats.playersOnline)}</b> <span className={styles.liveLabel}>playing</span>
         </span>
         <Button icon={Users} label="Friends" badge={friendsOnline} onClick={onFriends} />
-        <Button icon={Bell} label="Notifications" />
         <button type="button" className={styles.profile} title={player.name}>
           <Avatar name={player.name} src={player.avatar} size={40} />
         </button>
-        <Button icon={Settings} label="Settings" />
-        <Button icon={Power} label="Exit game" />
+        <Button icon={Settings} label="Settings" className={cx(route === 'settings' && styles.on)} onClick={() => onNavigate('settings')} />
+        <Button icon={Power} label="Exit game" onClick={onExit} />
       </div>
     </header>
   )
