@@ -1,3 +1,6 @@
 import '@fontsource/chakra-petch/400.css'
 import '@fontsource/chakra-petch/500.css'
 import '@fontsource/chakra-petch/600.css'
+import '@fontsource/tektur/400.css'
+import '@fontsource/tektur/500.css'
+import '@fontsource/tektur/600.css'

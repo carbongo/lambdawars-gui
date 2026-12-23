@@ -1,6 +1,6 @@
 # Architecture
 
-Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Chakra Petch (Fontsource).
+Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Chakra Petch and, for the Cyrillic it lacks, Tektur (Fontsource).
 
 | Path | Holds |
 |---|---|

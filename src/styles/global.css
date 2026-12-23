@@ -15,7 +15,7 @@ body {
   overflow: hidden;
   background: #11110f;
   color: #f3eee6;
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: 'Chakra Petch', Tektur, sans-serif;
   -webkit-font-smoothing: antialiased;
   user-select: none;
 }
