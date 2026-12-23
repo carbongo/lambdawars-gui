@@ -60,6 +60,44 @@
   clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%);
 }
 
+
+.menu button.yours,
+.menu button.yours:hover {
+  font-size: 64px;
+}
+
+.calls {
+  position: relative;
+}
+
+.calls::before,
+.calls button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  animation: call 1.1s ease-in-out infinite alternate;
+}
+
+.calls::before {
+  background: linear-gradient(to bottom left, transparent 31px, var(--amber) 0);
+  filter: blur(32px);
+}
+
+.calls button::before {
+  background: linear-gradient(90deg, transparent, rgb(255 236 190 / 0.5));
+}
+
+/* Whoever stepped away is the one it calls. */
+:root[data-idle] .calls::before,
+:root[data-idle] .calls button::before {
+  animation-play-state: running !important;
+}
+
+@keyframes call {
+  from { opacity: 0.1; }
+}
+
 .menu button.play:hover {
   background: #f7ae2c;
 }

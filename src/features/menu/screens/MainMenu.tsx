@@ -1,6 +1,9 @@
 import { Hammer, LogOut, Newspaper, Settings, Shield } from 'lucide-react'
 import { use } from 'react'
+import { cx } from '../../../lib/cx'
 import { cleanTitle, events } from '../../events/events'
+import { useGame } from '../../lobby/current'
+import { glance, waitsForYou } from '../../lobby/useRunning'
 import { Discord } from '../Discord'
 import { Mark } from '../kit'
 import { open } from '../open'
@@ -24,9 +27,7 @@ export function MainMenu() {
         <h1>Lambda Wars</h1>
       </div>
       <nav className={s.menu}>
-        <button type="button" className={s.play} onClick={open('play')}>
-          Play <small>23 games open</small>
-        </button>
+        <PlayButton />
         <button type="button" className={s.resume} onClick={open('mission/sp_radio_tower')}>
           Continue <small>Radio Tower</small>
         </button>
@@ -47,6 +48,21 @@ export function MainMenu() {
         <Discord />
       </aside>
     </>
+  )
+}
+
+function PlayButton() {
+  const current = useGame()
+  return current ? (
+    <div className={cx(waitsForYou(current.lobby) && s.calls)}>
+      <button type="button" className={cx(s.play, s.yours)} onClick={open(`lobby/${current.arg}`)}>
+        Your game <small>{glance(current)}</small>
+      </button>
+    </div>
+  ) : (
+    <button type="button" className={s.play} onClick={open('play')}>
+      Play <small>23 games open</small>
+    </button>
   )
 }
 
