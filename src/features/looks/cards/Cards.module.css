@@ -1,0 +1,100 @@
+.grid {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / 640px 1fr 1fr;
+  gap: 20px;
+  height: 100%;
+}
+
+.few {
+  grid-template-columns: 1fr 1fr;
+}
+
+.grid button.card {
+  position: relative;
+  display: flex;
+  align-items: end;
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.12s;
+}
+
+.grid .card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 5px var(--amber);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.grid .card:hover::after,
+.grid .card:focus-visible::after {
+  opacity: 1;
+}
+
+.grid .card:active {
+  transform: scale(0.985);
+}
+
+.card:first-child {
+  grid-row: span 2;
+}
+
+.card:nth-child(4):last-child {
+  grid-column: span 2;
+}
+
+.text {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  padding: 0 28px 22px;
+}
+
+.text small {
+  color: #ffc04d;
+  font-size: 23px;
+}
+
+.text b {
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.card:first-child b {
+  font-size: 68px;
+}
+
+.card:first-child small {
+  font-size: 28px;
+}
+
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  font-size: 24px;
+  line-height: 1.3;
+  transition: grid-template-rows 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s;
+}
+
+.more > span {
+  overflow: hidden;
+}
+
+.card:first-child .more,
+.card:hover .more,
+.card:focus-visible .more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.card:first-child .more {
+  font-size: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid button.card, .more { transition: none; }
+}

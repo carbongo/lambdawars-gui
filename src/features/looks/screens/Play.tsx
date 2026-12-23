@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { cx } from '../../../lib/cx'
 import { categories } from '../../play/categories'
+import { Cards } from '../cards/Cards'
+import type { Picture } from '../cards/pictures'
 import { open } from '../open'
 import { Swap } from '../Swap'
 import { Tabs } from '../Tabs'
@@ -16,13 +18,13 @@ const tabs = categories.map(c => ({
   ),
 }))
 
-export function Play() {
+export function Play({ picture }: { picture?: Picture }) {
   const [id, setId] = useState(order[0])
   return (
     <>
       <Tabs tabs={tabs} value={id} onChange={setId} className={s.tabs} />
       <Swap id={id} order={order} className={s.stage}>
-        {shown => <Modes id={shown} />}
+        {shown => (picture ? <Cards modes={categories.find(c => c.id === shown)!.modes} picture={picture} /> : <Modes id={shown} />)}
       </Swap>
     </>
   )

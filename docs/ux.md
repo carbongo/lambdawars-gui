@@ -77,7 +77,7 @@ Browse: Everything / Added / Yours, maps or missions, search, sort; the side pan
 
 Graphics, Sound, Voice, Mouse, Keyboard, Gameplay. Each tab shows the few options most players touch; "N more options" opens the rest (every option of the game) under its technical name (Anti-aliasing, V-Sync, Shader detail, …) with a plain hint, its choices naming the technology (MSAA, anisotropic, deferred). Screen sizes cover 4:3 to 32:9; picking one sets the screen shape. Blood: lots, a little or none. Keyboard is a picture of the keys coloured by action group, for commanding and playing a unit; click a key, press the new one.
 
-## Looks (`#/looks/<1-3>`)
+## Looks (`#/looks/<1-8>`)
 
 The new look on three screens at 16:9; open one, then arrow keys flip through them. Flat dark panels, straight rectangles, one amber (`#e49812`), Chakra Petch, underlined tabs.
 
@@ -87,3 +87,5 @@ The new look on three screens at 16:9; open one, then arrow keys flip through th
 | Main menu | Play first and biggest, Continue, then the rest as one list ending in Quit, which asks first; bottom right: the three latest news and a Discord link that opens in the player's browser |
 | Play | category tabs, mode cards |
 | Host | after Civilization VI: Rules / Players tabs over game chat and friends, each scrolling on its own; beside them the map with start spots over Start |
+
+4-8 are Play with other rectangles (`cards/`): units, symbols, posters, tinted shots, battle plans. The art per mode is in `cards/modes.ts`; unit renders and symbols (`src/assets/modes`) come from the game's models and command icons.
