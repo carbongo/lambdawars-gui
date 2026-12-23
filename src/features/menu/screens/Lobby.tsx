@@ -19,7 +19,7 @@ import { Player } from '../Player'
 import { Swatches } from '../Swatches'
 import { waitsForYou } from '../../lobby/useRunning'
 import { Pulse } from '../Pulse'
-import { LeaveGame } from '../stage'
+import { Chatting, LeaveGame } from '../stage'
 import { Swap } from '../Swap'
 import { Tabs } from '../Tabs'
 import { Talk } from '../Talk'
@@ -47,7 +47,7 @@ const onHost = (id: string, name: string) => {
 }
 
 function Setup({ current }: { current: Current }) {
-  const { lobby, lines, invited, left } = current
+  const { lobby, invited, left } = current
   const [tab, setTab] = useState<(typeof order)[number]>('players')
   const [hovered, setHovered] = useState<string>()
   const map = mapById(lobby.map)
@@ -94,7 +94,7 @@ function Setup({ current }: { current: Current }) {
 
       {!lobby.offline && (
         <>
-          <Talk title="Game chat" hint="Message this game" className={s.chat} lines={lines} onSay={text => game.say({ who: me.name, text })} />
+          <Talk {...use(Chatting)!} className={s.chat} />
           <Friends lobby={lobby} invited={invited} />
         </>
       )}
