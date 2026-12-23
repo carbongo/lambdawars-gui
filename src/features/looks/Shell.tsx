@@ -100,7 +100,8 @@ export function Shell({ index, playing, track }: { index: number; playing?: bool
               </button>
             ))}
           </header>
-          <Corner track={track} home={home} talking={talking} unread={unread} onTalk={() => talk(!talking)} onQuit={() => setLeaving(true)} />
+          <Corner home={home} talking={talking} unread={unread} onTalk={() => talk(!talking)} onQuit={() => setLeaving(true)} />
+          <Song track={track} home={home} />
           {talking && <Talk title="Global chat" hint="Message everyone" focused className={cx(s.talk, home && s.low)} lines={lines} onSay={onSay} />}
           {leaving && <Quitting onClose={() => setLeaving(false)} />}
         </div>
@@ -109,15 +110,11 @@ export function Shell({ index, playing, track }: { index: number; playing?: bool
   )
 }
 
-type CornerProps = { track?: string; home: boolean; talking: boolean; unread: number; onTalk: () => void; onQuit: () => void }
+type CornerProps = { home: boolean; talking: boolean; unread: number; onTalk: () => void; onQuit: () => void }
 
-function Corner({ track, home, talking, unread, onTalk, onQuit }: CornerProps) {
-  const musicon = useSettings().values.musicon !== false
+function Corner({ home, talking, unread, onTalk, onQuit }: CornerProps) {
   return (
     <div className={cx(s.corner, home && s.athome)}>
-      <button type="button" title={musicon ? 'Turn music off' : 'Turn music on'} onClick={() => settings.set({ musicon: !musicon })}>
-        {musicon ? <Music size={26} aria-hidden /> : <VolumeX size={26} aria-hidden />} {musicon ? (track ?? 'Music') : 'Music off'}
-      </button>
       <button type="button" aria-expanded={talking} className={cx(talking && s.on)} onClick={onTalk}>
         <span key={unread} className={cx(s.bubble, unread > 0 && s.unread)}>
           <MessageSquare size={26} aria-label={unread ? 'New messages' : undefined} aria-hidden={!unread} />
@@ -131,6 +128,16 @@ function Corner({ track, home, talking, unread, onTalk, onQuit }: CornerProps) {
         <Power size={30} aria-hidden />
       </button>
     </div>
+  )
+}
+
+function Song({ track, home }: { track?: string; home: boolean }) {
+  const musicon = useSettings().values.musicon !== false
+  const Icon = musicon ? Music : VolumeX
+  return (
+    <button type="button" className={cx(s.song, home && s.raised)} title={musicon ? 'Turn music off' : 'Turn music on'} onClick={() => settings.set({ musicon: !musicon })}>
+      {musicon ? (track ?? 'Music') : 'Music off'} <Icon size={24} aria-hidden />
+    </button>
   )
 }
 

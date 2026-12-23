@@ -83,7 +83,7 @@ The new look on three screens at 16:9; open one, then arrow keys flip through th
 
 | Screen | Shows |
 |---|---|
-| All | the game's two menu videos in one loop, dimmed behind Play and hosting; top right: current track (click turns music off and on), global chat (Enter), folded away, its icon blinks twice and keeps a dot on new messages, friends. The top bar and its quit button slide in on leaving the main menu and stay; screens and tabs slide in the direction of travel |
+| All | the game's two menu videos in one loop, dimmed behind Play and hosting; bottom right: current track (click turns music off and on); top right: global chat (Enter), folded away, its icon blinks twice and keeps a dot on new messages, friends. The top bar and its quit button slide in on leaving the main menu and stay; screens and tabs slide in the direction of travel |
 | Main menu | Play first and biggest, Continue, then the rest as one list ending in Quit, which asks first; bottom right: the three latest news and a Discord link that opens in the player's browser |
 | Play | category tabs, mode cards |
 | Host | after Civilization VI: Rules / Players tabs over game chat and friends, each scrolling on its own; beside them the map with start spots over Start |
