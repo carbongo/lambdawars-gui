@@ -1,4 +1,4 @@
-import { ArrowLeft, Bot, Check, Ellipsis, Plus, Send, X } from 'lucide-react'
+import { ArrowLeft, Bot, Check, Ellipsis, Map, Plus, Users, X } from 'lucide-react'
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from 'react'
 import { Avatar } from '../../../components/ui/Avatar'
 import { FactionEmblem } from '../../../components/ui/FactionEmblem'
@@ -10,11 +10,12 @@ import { cx } from '../../../lib/cx'
 import { occupants, reduce, type Action, type Lobby, type Occupant, type Slot } from '../../lobby/model'
 import { status } from '../../lobby/status'
 import { useCountdown } from '../../lobby/useCountdown'
-import { Choice, Drop } from '../kit'
+import { Choice, Drop, Scroll } from '../kit'
 import { open } from '../open'
 import { Swap } from '../Swap'
 import { Tabs } from '../Tabs'
-import kit from '../kit.module.css'
+import { Talk } from '../Talk'
+import { useTalk } from '../useTalk'
 import s from './Host.module.css'
 
 const order = ['rules', 'players'] as const
@@ -33,6 +34,16 @@ function seatGuests(): Lobby {
   const lobby = hostLobby(`${LOBBY}@hlw_abandoned`)
   return { ...lobby, slots: lobby.slots.map((slot, i) => ({ ...slot, occupant: i === 0 ? slot.occupant : guests[i - 1] })) }
 }
+
+const banter = [
+  { who: 'Eli', text: 'good game everyone' },
+  { who: 'Breen', text: 'rematch?' },
+  { who: 'Alyx', text: "one more, I'm in" },
+  { who: 'Eli', text: 'can we do Abandoned this time' },
+  { who: 'Breen', text: 'fine, but I keep the AIs' },
+  { who: 'Alyx', text: "they won't help you" },
+  { who: 'Eli', text: 'ready when you are, Gordon' },
+]
 
 const teamsLabel = ({ mode, setup, slots }: Lobby) => (!modeById(mode).teams ? `${slots.length} players together` : setup === 'FFA' ? 'Everyone alone' : setup)
 
@@ -67,8 +78,8 @@ export function Host() {
           value={tab}
           onChange={setTab}
           tabs={[
-            { id: 'rules', label: 'Rules' },
-            { id: 'players', label: <>Players <small>{occupants(lobby).length} of {lobby.slots.length}</small></> },
+            { id: 'rules', label: <><Map size={30} aria-hidden /> Rules <small>{mode.name}</small></> },
+            { id: 'players', label: <><Users size={30} aria-hidden /> Players <small>{occupants(lobby).length} of {lobby.slots.length}</small></> },
           ]}
         />
         <Swap id={tab} order={order} className={s.body}>
@@ -76,7 +87,7 @@ export function Host() {
         </Swap>
       </section>
 
-      <Chat />
+      <Talk title="Game chat" hint="Message this game" className={s.chat} {...useTalk(banter)} />
       <Friends />
 
       <section className={s.map}>
@@ -132,18 +143,20 @@ function Players({ lobby, dispatch, hovered, onHover }: Part & { hovered?: strin
         <span>Level</span>
         <span>Ready</span>
       </div>
-      <div ref={list} className={cx(kit.scroll, s.seats)} onPointerEnter={() => (pointed.current = true)} onPointerLeave={() => (pointed.current = false)}>
-        {lobby.slots.map(slot => (
-          <div
-            key={slot.id}
-            data-slot={slot.id}
-            className={cx(s.row, slot.occupant?.id === me.id && s.mine, hovered === slot.id && s.lit)}
-            onPointerEnter={() => onHover(slot.id)}
-            onPointerLeave={() => onHover()}
-          >
-            <Seat lobby={lobby} slot={slot} dispatch={dispatch} />
-          </div>
-        ))}
+      <div ref={list} className={s.seats} onPointerEnter={() => (pointed.current = true)} onPointerLeave={() => (pointed.current = false)}>
+        <Scroll>
+          {lobby.slots.map(slot => (
+            <div
+              key={slot.id}
+              data-slot={slot.id}
+              className={cx(s.row, slot.occupant?.id === me.id && s.mine, hovered === slot.id && s.lit)}
+              onPointerEnter={() => onHover(slot.id)}
+              onPointerLeave={() => onHover()}
+            >
+              <Seat lobby={lobby} slot={slot} dispatch={dispatch} />
+            </div>
+          ))}
+        </Scroll>
       </div>
     </>
   )
@@ -247,15 +260,15 @@ function Rules({ lobby, dispatch }: Part) {
   }
   return (
     <div className={s.rules}>
-      <div className={cx(kit.scroll, s.maps)}>
+      <Scroll className={s.maps}>
         {pool.map(m => (
           <button key={m.id} type="button" className={cx(m.id === lobby.map && s.picked)} onClick={() => dispatch({ type: 'map', map: m.id })}>
             <img src={m.image} alt="" />
             {m.name}
           </button>
         ))}
-      </div>
-      <div className={cx(kit.scroll, s.options)}>
+      </Scroll>
+      <Scroll className={s.options}>
         <h2>Mode</h2>
         <Drop label="Mode" value={mode.name}>
           {modes.map(m => (
@@ -273,7 +286,7 @@ function Rules({ lobby, dispatch }: Part) {
         <h2>Who can join</h2>
         <Choice options={access.map(a => ({ id: a.id, label: a.name }))} value={lobby.access} onChange={a => dispatch({ type: 'access', access: a as Access })} />
         <RuleList rules={mode.rules} lobby={lobby} dispatch={dispatch} />
-      </div>
+      </Scroll>
     </div>
   )
 }
@@ -301,40 +314,6 @@ function RuleList({ rules, lobby, dispatch }: Part & { rules: Rule[] }) {
   })
 }
 
-function Chat() {
-  const [lines, setLines] = useState([
-    { who: 'Eli', text: 'good game everyone' },
-    { who: 'Breen', text: 'rematch?' },
-    { who: 'Alyx', text: "one more, I'm in" },
-    { who: 'Eli', text: 'can we do Abandoned this time' },
-    { who: 'Breen', text: 'fine, but I keep the AIs' },
-    { who: 'Alyx', text: "they won't help you" },
-    { who: 'Eli', text: 'ready when you are, Gordon' },
-  ])
-  const say = (form: FormData) => {
-    const text = String(form.get('text')).trim()
-    if (text) setLines(l => [...l, { who: me.name, text }])
-  }
-  return (
-    <section className={s.chat}>
-      <h3>Chat</h3>
-      <div className={cx(kit.scroll, s.lines)}>
-        {lines.toReversed().map((l, i) => (
-          <p key={lines.length - i}>
-            <b className={cx(l.who === me.name && s.self)}>{l.who}</b> {l.text}
-          </p>
-        ))}
-      </div>
-      <form className={s.say} action={say}>
-        <input name="text" placeholder="Message everyone" autoComplete="off" />
-        <button type="submit" aria-label="Send">
-          <Send size={24} />
-        </button>
-      </form>
-    </section>
-  )
-}
-
 const about = { playing: 'In a game', online: 'In the menu', away: 'Away', offline: '' }
 
 function Friends() {
@@ -342,7 +321,7 @@ function Friends() {
   return (
     <section className={s.friends}>
       <h3>Friends</h3>
-      <div className={kit.scroll}>
+      <Scroll>
         {friends
           .filter(f => f.presence !== 'offline')
           .map(f => {
@@ -361,7 +340,7 @@ function Friends() {
               </div>
             )
           })}
-      </div>
+      </Scroll>
     </section>
   )
 }

@@ -2,7 +2,8 @@ import { Hammer, LogOut, Newspaper, Settings, Shield } from 'lucide-react'
 import { use } from 'react'
 import { Mark } from '../kit'
 import { open } from '../open'
-import { Leave } from '../stage'
+import { Leave, World } from '../stage'
+import { Talk } from '../Talk'
 import s from './MainMenu.module.css'
 
 const items = [
@@ -34,6 +35,7 @@ export function MainMenu() {
         ))}
         <Quit />
       </nav>
+      <Talk title="Global chat" hint="Message everyone" className={s.talk} {...use(World)} />
     </>
   )
 }

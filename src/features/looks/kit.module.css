@@ -61,21 +61,92 @@
   from { opacity: 0; transform: translateY(-8px); }
 }
 
+.mark {
+  display: block;
+}
+
+.scrollbox {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.scrollbox::before,
+.scrollbox::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 16px auto 0;
+  height: 56px;
+  background: linear-gradient(#11110f, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.scrollbox::after {
+  inset: auto 16px 0 0;
+  background: linear-gradient(transparent, #11110f);
+}
+
+.scrollbox[data-above]::before,
+.scrollbox[data-below]::after {
+  opacity: 1;
+}
+
 .scroll {
+  flex: 1;
+  min-height: 0;
   overflow: hidden auto;
   overscroll-behavior: contain;
 }
 
+.latest {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
 .scroll::-webkit-scrollbar {
-  width: 8px;
+  width: 16px;
+}
+
+.scroll::-webkit-scrollbar-track {
+  background: rgb(243 238 230 / 0.1);
 }
 
 .scroll::-webkit-scrollbar-thumb {
-  background: rgb(243 238 230 / 0.25);
+  background: rgb(243 238 230 / 0.5);
 }
 
 .scroll::-webkit-scrollbar-thumb:hover {
   background: var(--amber);
+}
+
+.scroll::-webkit-scrollbar-button:vertical:start:decrement,
+.scroll::-webkit-scrollbar-button:vertical:end:increment {
+  display: block;
+  height: 24px;
+  background: rgb(243 238 230 / 0.24) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M2 15.5 8 8l6 7.5z' fill='%23f3eee6'/%3E%3C/svg%3E");
+}
+
+.scroll::-webkit-scrollbar-button:vertical:end:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M2 8.5 8 16l6-7.5z' fill='%23f3eee6'/%3E%3C/svg%3E");
+}
+
+.scroll::-webkit-scrollbar-button:vertical:start:decrement:hover {
+  background: var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M2 15.5 8 8l6 7.5z' fill='%23191003'/%3E%3C/svg%3E");
+}
+
+.scroll::-webkit-scrollbar-button:vertical:end:increment:hover {
+  background: var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M2 8.5 8 16l6-7.5z' fill='%23191003'/%3E%3C/svg%3E");
+}
+
+.scroll::-webkit-scrollbar-button:vertical:start:increment,
+.scroll::-webkit-scrollbar-button:vertical:end:decrement {
+  display: none;
 }
 
 .scene .options button {

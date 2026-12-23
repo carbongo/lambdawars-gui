@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useState } from 'react'
 import { cx } from '../../../lib/cx'
 import { categories } from '../../play/categories'
 import { open } from '../open'
@@ -32,8 +32,8 @@ function Modes({ id }: { id: string }) {
   const { modes } = categories.find(c => c.id === id)!
   return (
     <div className={cx(s.grid, modes.length < 4 && s.few)}>
-      {modes.map((m, i) => (
-        <button key={m.id} type="button" className={s.card} style={{ '--i': i } as CSSProperties} onClick={open('looks/3')}>
+      {modes.map(m => (
+        <button key={m.id} type="button" className={s.card} onClick={open('looks/3')}>
           <span className={s.shot}>
             <img src={m.image} alt="" />
           </span>

@@ -61,7 +61,7 @@ export function App() {
   const launch = (start: string) => go('loading', start)
 
   useHotkeys({
-    Enter: e => e.target === document.body && (e.preventDefault(), social.openChat()),
+    Enter: e => e.target === document.body && !immersive && (e.preventDefault(), social.openChat()),
     Escape: () => {
       if (immersive || document.querySelector(':popover-open, dialog[open]')) return
       if (social.chat) return social.closeChat()

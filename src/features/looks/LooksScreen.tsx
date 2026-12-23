@@ -12,7 +12,7 @@ export function LooksScreen({ arg, playing, track }: { arg: string; playing: boo
   const step = (by: number) => show((index + by + looks.length) % looks.length)
 
   const onKey = useEffectEvent((e: KeyboardEvent) => {
-    if (index < 0 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return
+    if (index < 0 || e.target instanceof HTMLInputElement || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return
     e.preventDefault()
     e.stopImmediatePropagation()
     step(e.key === 'ArrowLeft' ? -1 : 1)

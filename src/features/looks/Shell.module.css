@@ -25,6 +25,8 @@
 }
 
 .bar .home {
+  display: grid;
+  place-items: center;
   color: var(--amber);
 }
 
@@ -63,8 +65,27 @@
   color: var(--amber);
 }
 
-.athome .quit {
+.athome .inbar {
   opacity: 0;
+}
+
+.corner button.on {
+  color: var(--amber);
+}
+
+.talk {
+  position: absolute;
+  z-index: 3;
+  top: 88px;
+  right: 96px;
+  width: 640px;
+  height: 620px;
+  background: #171715;
+  animation: open 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes open {
+  from { opacity: 0; transform: translateY(-20px); }
 }
 
 .veil {

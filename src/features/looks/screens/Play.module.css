@@ -29,11 +29,6 @@
   min-height: 0;
   background: var(--panel);
   text-align: left;
-  animation: deal 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) calc(100ms + var(--i) * 45ms) both;
-}
-
-@keyframes deal {
-  from { opacity: 0; transform: translateY(28px); }
 }
 
 .grid .card:first-child {
@@ -52,9 +47,9 @@
 
 .shot img {
   display: block;
-  width: 118%;
+  width: 122%;
   height: 142%;
-  margin: -4% -9%;
+  margin: -4% -11%;
   object-fit: cover;
 }
 
@@ -99,8 +94,4 @@
 
 .grid button.card:hover {
   outline: 4px solid var(--amber);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .grid button.card { animation: none; }
 }

@@ -79,3 +79,11 @@
   border: 0;
   color: var(--soft);
 }
+
+.talk {
+  position: absolute;
+  right: 96px;
+  bottom: 56px;
+  width: 600px;
+  height: 380px;
+}

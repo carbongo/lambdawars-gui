@@ -1,16 +1,33 @@
 import { ChevronDown } from 'lucide-react'
-import { use, useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react'
+import { use, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type FocusEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { face } from '../../components/ui/logoShapes'
+import mark from '../../assets/mark.png'
 import { cx } from '../../lib/cx'
 import { Stage } from './stage'
 import s from './kit.module.css'
 
+/** A picture, because Chrome draws small vector shapes with visible stairs. */
 export function Mark({ size }: { size: number }) {
+  return <img src={mark} alt="Lambda Wars" width={size} className={s.mark} />
+}
+
+/** Fades out at whichever end has more to scroll to. `latest` keeps the last line in view, as in a chat. */
+export function Scroll({ className, latest, children, ...rest }: ComponentProps<'div'> & { latest?: boolean }) {
+  const box = useRef<HTMLDivElement>(null)
+  const mark = () => {
+    const el = box.current!.firstElementChild as HTMLElement
+    const room = el.scrollHeight - el.clientHeight
+    const above = latest ? room + el.scrollTop : el.scrollTop
+    box.current!.toggleAttribute('data-above', above > 2)
+    box.current!.toggleAttribute('data-below', room - above > 2)
+  }
+  useLayoutEffect(mark)
   return (
-    <svg width={size} height={size * 0.9} viewBox="20 0 670 600" role="img" aria-label="Lambda Wars">
-      <path d={face} fill="currentColor" />
-    </svg>
+    <div ref={box} className={s.scrollbox}>
+      <div {...rest} className={cx(s.scroll, latest && s.latest, className)} onScroll={mark}>
+        {children}
+      </div>
+    </div>
   )
 }
 
