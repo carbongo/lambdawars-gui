@@ -8,6 +8,6 @@
   position: absolute;
   top: 226px;
   left: var(--x);
-  bottom: 124px;
+  bottom: var(--foot);
   width: var(--w);
 }

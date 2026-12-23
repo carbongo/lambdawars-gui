@@ -1,7 +1,7 @@
 .sides {
   position: absolute;
   top: 128px;
-  bottom: 124px;
+  bottom: var(--foot);
   left: var(--x);
   display: grid;
   grid-template-columns: 1fr 1fr;

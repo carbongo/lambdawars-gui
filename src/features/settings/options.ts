@@ -4,7 +4,7 @@ import type { Icon } from '../../components/ui/icon'
 export type Value = string | number | boolean
 type Choice = { value: Value; label: string }
 
-type Base = { id: string; label: string; hint?: string; more?: boolean; requires?: string; restart?: boolean }
+type Base = { id: string; label: string; hint?: string; more?: boolean; requires?: string; restart?: boolean; heading?: string }
 
 export type Row = Base &
   (
@@ -13,10 +13,14 @@ export type Row = Base &
     | { kind: 'slider'; min: number; max: number; step: number; format?: (v: number) => string }
     | { kind: 'action'; action: string }
     | { kind: 'brightness' }
+    | { kind: 'team'; colour: string }
   )
 
 export type TabId = 'graphics' | 'sound' | 'voice' | 'mouse' | 'keyboard' | 'gameplay'
 export type SettingsTab = { id: TabId; label: string; icon: Icon; blurb: string; rows: Row[] }
+
+/** Every setting a row changes. */
+export const settingsOf = (row: Row) => [row.id, ...(row.kind === 'team' ? [row.colour] : [])].filter(id => id in defaults)
 
 const levels: Choice[] = [
   { value: 0, label: 'Low' },
@@ -269,6 +273,9 @@ export const tabs: SettingsTab[] = [
           { value: 0, label: 'Off' },
         ],
       },
+      { id: 'teamself', heading: 'Team colours', label: 'You', hint: 'The colour of your own units during a match. When off, it’s the one you picked while setting up the game.', kind: 'team', colour: 'teamselfcolour' },
+      { id: 'teamally', label: 'Allies', hint: 'One colour for everyone on your side. When off, each keeps the colour they picked.', kind: 'team', colour: 'teamallycolour' },
+      { id: 'teamenemy', label: 'Enemies', hint: 'One colour for everyone you fight. When off, each keeps the colour they picked.', kind: 'team', colour: 'teamenemycolour' },
       {
         id: 'gore',
         label: 'Blood',
@@ -328,6 +335,12 @@ export const defaults: Record<string, Value> = {
   console: false,
   instructor: true,
   colorblind: 0,
+  teamself: false,
+  teamselfcolour: '#00ff00',
+  teamally: false,
+  teamallycolour: '#ffff00',
+  teamenemy: false,
+  teamenemycolour: '#ff0000',
   gore: 'high',
   customcontent: 'all',
   freelook: false,

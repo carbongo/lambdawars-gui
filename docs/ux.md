@@ -9,7 +9,8 @@ References: Half-Life 2's menu and Combine terminals for the look, Civilization 
 | Background | the game's two menu videos in one loop, dimmed behind everything but the main menu |
 | Top bar, left | main menu, Play, Factions, News, Workshop, Settings; stays while screens slide; hidden on the main menu |
 | Top bar, right | chat (Enter; everyone or friends), friends and profile, quit (asks first) |
-| Bottom right | current track; click turns music off and on |
+| Music | plays on every screen; the current track, which turns it off and on, stands only on the main menu |
+| Messages | the smile icon beside Send opens the game's emojis; pointing at one shows the code that types it (`#gg`) |
 | Keys | arrows move focus, Space or Enter selects, Esc closes what is open, then goes back |
 | Screen shapes | no black bars: taller screens give panels more height and bigger characters; on wider ones the content and the top bar's items stay centred at their 16:9 width and only the backgrounds stretch |
 | Motion | `prefers-reduced-motion` respected |
@@ -21,7 +22,7 @@ References: Half-Life 2's menu and Combine terminals for the look, Civilization 
 | Main menu | `home` | Play first and biggest, Continue, then one list ending in Quit; bottom right: three latest news and "Join us" with the Discord icon (only here), which opens Discord in the browser |
 | Play | `play` | tabs Multiplayer, Co-op, Versus AI, Campaign, Training; each mode is a rectangle with a unit, its description shown when pointed at |
 | Browse games | `browse` | search, mode filter, hide full; games with friends first. Beside the list: the map with seats, players and Join (Watch when full). Missing maps are fetched on join; games on a newer version say to update |
-| Set up a game | `lobby/<kind>` | `host-<mode>`, `ai-<mode>`, `offline-<mode>`, `join-<id>`, `quick`, `friends`. Rules / Players tabs over game chat and friends; beside them the map with start spots over Start or Ready. Starting counts down 5 seconds (cancellable). Removing a player asks first; a removed player is pointed to other games |
+| Set up a game | `lobby/<kind>` | `host-<mode>`, `ai-<mode>`, `offline-<mode>`, `join-<id>`, `quick`, `friends`. Rules / Players tabs over game chat and friends; beside them the map with start spots over Start or Ready. Starting counts down 5 seconds (cancellable). A player's name opens Make host, View profile (Steam) and Remove; the first and last ask first, and a new host is noted in the game chat. A host who goes back while others are there picks who hosts next. A removed player is pointed to other games |
 | Campaign | `mission/<id>` | mission list with added player missions, story, goals with progress, difficulty with a line each, Continue / Start over |
 | Saved games | `saves` | shot, mission or map, difficulty, when |
 | Factions | `factions` | Rebels and Combine side by side: pitch, three play-style traits; opens the unit guide |
@@ -29,7 +30,7 @@ References: Half-Life 2's menu and Combine terminals for the look, Civilization 
 | News | `events/<id>` | the game's Steam announcements; the list stays beside the article; its picture is shown whole over a blurred copy of itself |
 | Workshop | `workshop/<list>` | Everything / Added / Yours, kind, search, sort; beside the list: overview, rating, size and Add / Play. Added maps appear in game setup, missions in the mission list |
 | Share your map | `publish/<id>` | four steps (map, name and kind, pictures, who can see it) beside a live preview; updating asks what changed |
-| Settings | `settings/<tab>` | Graphics, Sound, Voice chat, Mouse, Keys, Gameplay. The few options most players touch; "N more options" opens every option of the game under its technical name. The side pane explains the setting pointed at. Keys is a picture of the keyboard coloured by action group: click a key, press the new one |
+| Settings | `settings/<tab>` | Graphics, Sound, Voice chat, Mouse, Keys, Gameplay. The few options most players touch; "N more options" opens every option of the game under its technical name. The side pane explains the setting pointed at. Gameplay holds the team colours: you, allies and enemies each on or off (off keeps the colours picked in game setup), shown on three units. Keys is a picture of the keyboard coloured by action group: click a key, press the new one |
 | Profile | `profile` | time played, games, wins, favourite faction; recent games open their results |
 | Loading | `loading/<start>` | full screen: map with spots, players by team, tips, progress |
 | In the game | `game/<start>` | a game shot; Esc opens the pause menu: Resume, Save and Load (solo only), Settings, Give up, Leave |

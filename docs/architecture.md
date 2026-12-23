@@ -8,7 +8,7 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Chakra Petch (Fon
 | other `src/features/<area>` | logic without looks: lobby (reducer, status, countdown), settings (options, keys, store), workshop (store), play (modes), factions, events |
 | `src/components/ui` | Avatar, FactionEmblem, DiscordIcon, `toast()` |
 | `src/assets/figures`, `src/assets/modes` | units cut out and places in one colour ([pictures](pictures.md)) |
-| `src/data` | mocks and the seam the game bridge replaces: `game.ts` (modes, rules, factions, maps with start spots, community maps), `lobbies.ts`, `missions.ts`, `units.ts`, `tips.ts`, `matches.ts`, `saves.ts`, `session.ts` (what is being loaded or played), `workshop.ts`, `events.json`, `art.ts`, `music.ts` |
+| `src/data` | mocks and the seam the game bridge replaces: `game.ts` (modes, rules, factions, maps with start spots, community maps), `lobbies.ts`, `missions.ts`, `units.ts`, `tips.ts`, `matches.ts`, `saves.ts`, `session.ts` (what is being loaded or played), `workshop.ts`, `emojis.ts` (the game's emojis and their codes), `events.json`, `art.ts`, `music.ts` |
 | `src/hooks` | useMusic, useUiSounds, useArrowNavigation, useIdle, usePageActive |
 | `public/music`, `public/sfx` | the game's menu playlist and menu sounds |
 
@@ -18,7 +18,7 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Chakra Petch (Fon
 
 ## Screen shapes
 
-`Frame` scales a stage of at least 1920×1080 to the window and gives it `--w` (content width, the same on every screen), `--x` (side margin) and `--taller` (extra height, as a share of 1080). Screens are laid out with these and `--main`, `--side`, `--tall` (`kit.module.css`).
+`Frame` scales a stage of at least 1920×1080 to the window and gives it `--w` (content width, the same on every screen), `--x` (side margin) and `--taller` (extra height, as a share of 1080). Screens are laid out with these and `--main`, `--side`, `--tall`, `--foot` (margin under the panels) (`kit.module.css`).
 
 ## Stores
 

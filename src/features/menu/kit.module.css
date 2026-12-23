@@ -5,6 +5,7 @@
   --line: rgb(243 238 230 / 0.13);
   --panel: rgb(17 17 15 / 0.86);
   --ink: #191003;
+  --foot: 48px;
   --tall: calc(var(--taller) * 1080px);
   --side: calc(612px + var(--tall) * 0.25);
   --main: calc(var(--w) - var(--side) - 20px);
@@ -49,6 +50,26 @@
 .drop > button:not(:disabled) > svg:last-child {
   flex: none;
   margin-left: auto;
+}
+
+.scene .quiet > button {
+  gap: 14px;
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.quiet > button > svg:last-child {
+  opacity: 0;
+}
+
+.quiet > button:is(:hover, :focus-visible, [aria-expanded='true']) > svg:last-child {
+  opacity: 1;
+}
+
+.scene .quiet > button:not(:disabled):hover {
+  background: none;
+  color: var(--amber);
 }
 
 .options {

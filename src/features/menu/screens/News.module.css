@@ -2,7 +2,7 @@
 .article {
   position: absolute;
   top: 128px;
-  bottom: 124px;
+  bottom: var(--foot);
   display: flex;
   background: var(--panel);
 }

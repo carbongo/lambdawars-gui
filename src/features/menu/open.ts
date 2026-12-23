@@ -12,7 +12,18 @@ export function visit(path: string, { replace = false } = {}) {
 export const open = (path: string) => () => visit(path)
 
 /** One step back, or to the parent when nothing was open before. */
-export const backTo = (parent: string) => () => (visited.length > 1 ? history.back() : visit(parent, { replace: true }))
+export const leaveTo = (parent: string) => () => (visited.length > 1 ? history.back() : visit(parent, { replace: true }))
+
+let question: (() => void) | undefined
+export const backTo = (parent: string) => () => (question ? question() : leaveTo(parent)())
+
+/** Going back asks this first, while there is something to ask. */
+export function useBeforeBack(ask: (() => void) | undefined) {
+  useEffect(() => {
+    question = ask
+    return () => void (question = undefined)
+  })
+}
 
 export function usePath() {
   const [path, setPath] = useState(read)

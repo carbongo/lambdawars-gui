@@ -1,7 +1,7 @@
 .list {
   position: absolute;
   top: 180px;
-  bottom: 124px;
+  bottom: var(--foot);
   left: var(--x);
   display: flex;
   flex-direction: column;
@@ -62,7 +62,7 @@
   position: absolute;
   top: 180px;
   right: var(--x);
-  bottom: 124px;
+  bottom: var(--foot);
   left: calc(var(--x) + 446px);
   overflow: hidden;
   animation: show 0.3s ease-out;

@@ -85,7 +85,7 @@ export function Shell({ path, playing, track }: { path: string; playing: boolean
     }
     if (e.key !== 'Enter' || e.target !== document.body) return
     e.preventDefault()
-    const field = stage.current!.querySelector<HTMLInputElement>('input[name=text]')
+    const field = stage.current!.querySelector<HTMLElement>('[data-say]')
     if (field) field.focus()
     else show('chat')
   })
@@ -117,7 +117,7 @@ export function Shell({ path, playing, track }: { path: string; playing: boolean
           {!entry.full && (
             <>
               <Corner home={home} panel={panel} unread={unread} onPanel={p => show(panel === p ? undefined : p)} onQuit={() => setLeaving(true)} />
-              <Song track={track} />
+              {home && <Song track={track} />}
             </>
           )}
           {panel === 'chat' && (
@@ -143,7 +143,7 @@ export function Shell({ path, playing, track }: { path: string; playing: boolean
   )
 }
 
-const isField = (el: EventTarget | null) => el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement
+const isField = (el: EventTarget | null) => el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || (el instanceof HTMLElement && el.isContentEditable)
 
 /** Keeps its last argument while it slides away. */
 function View({ id, path }: { id: string; path: string }) {

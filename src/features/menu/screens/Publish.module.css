@@ -1,7 +1,7 @@
 .steps {
   position: absolute;
   top: 180px;
-  bottom: 124px;
+  bottom: var(--foot);
   left: var(--x);
   display: grid;
   grid-template: 1fr 1fr / 1fr 1fr;

@@ -75,6 +75,8 @@ export type Action =
   | { type: 'addAi'; slot: string }
   | { type: 'remove'; slot: string }
   | { type: 'update'; slot: string; patch: Partial<Occupant> }
+  | { type: 'host'; id: string }
+  | { type: 'leave'; id: string }
   | { type: 'watch'; me: { id: string; name: string; avatar?: string } }
   | { type: 'start'; starting: boolean }
 
@@ -115,6 +117,13 @@ export function reduce(lobby: Lobby, action: Action): Lobby {
       return at(action.slot, s => ({ ...s, occupant: undefined }))
     case 'update':
       return at(action.slot, s => ({ ...s, occupant: { ...(s.occupant as Occupant), ...action.patch } }))
+    case 'host': {
+      const was = lobby.slots.find(s => s.occupant?.id === lobby.host)
+      const handed = { ...lobby, host: action.id, starting: false }
+      return was ? { ...handed, slots: at(was.id, s => ({ ...s, occupant: { ...s.occupant!, ready: false } })).slots } : handed
+    }
+    case 'leave':
+      return { ...lobby, slots: without(action.id), watching: lobby.watching.filter(w => w.id !== action.id) }
     case 'watch':
       return { ...lobby, slots: without(action.me.id), watching: [...lobby.watching, action.me] }
     case 'start':

@@ -1,0 +1,92 @@
+.control {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.control > span {
+  color: var(--soft);
+  font-size: 23px;
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+}
+
+.any {
+  grid-column: 1 / -1;
+  padding-top: 6px;
+  color: var(--soft);
+  font-size: 21px;
+}
+
+.any input {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.any input::-webkit-slider-runnable-track {
+  height: 16px;
+  background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+
+.any input::-webkit-slider-thumb {
+  width: 18px;
+  height: 36px;
+  margin-top: -10px;
+  border: 3px solid var(--bone);
+  background: var(--now);
+  appearance: none;
+}
+
+.picture {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 100%;
+}
+
+.picture > img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.45);
+}
+
+.picture figure {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  margin: 0;
+  padding-bottom: 14px;
+}
+
+.picture figure img {
+  position: relative;
+  height: 246px;
+  margin-bottom: 20px;
+}
+
+.picture i {
+  position: absolute;
+  bottom: 50px;
+  width: 148px;
+  height: 44px;
+  border: 5px solid var(--colour);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--colour) 22%, transparent);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.picture figcaption {
+  position: relative;
+  font-size: 22px;
+  line-height: 28px;
+}

@@ -5,7 +5,7 @@ import { toast } from '../../../components/ui/toast'
 import { battleSquare } from '../../../data/art'
 import { cx } from '../../../lib/cx'
 import { defaultBinds } from '../../settings/keys'
-import { defaults, matchesPreset, qualityPresets, shapeOf, tabs, type Row, type TabId, type Value } from '../../settings/options'
+import { defaults, matchesPreset, qualityPresets, settingsOf, shapeOf, tabs, type Row, type TabId, type Value } from '../../settings/options'
 import { settings, useSettings } from '../../settings/store'
 import { Plain, Slide, Switch } from '../controls'
 import { Keys } from '../Keys'
@@ -13,6 +13,7 @@ import { Choice, Drop, Scroll } from '../kit'
 import { modeUnit, scene } from '../pictures'
 import { Swap } from '../Swap'
 import { Tabs } from '../Tabs'
+import { TeamColour, TeamPicture } from '../TeamColours'
 import s from './Settings.module.css'
 
 const order = tabs.map(t => t.id)
@@ -28,7 +29,7 @@ export function Settings({ arg, onBack }: { arg: string; onBack?: () => void }) 
 
   const reset = (tab: (typeof tabs)[number]) => {
     if (tab.id === 'keyboard') return settings.replace({ ...state, binds: defaultBinds })
-    settings.set(Object.fromEntries(tab.rows.filter(r => r.id in defaults).map(r => [r.id, defaults[r.id]])))
+    settings.set(Object.fromEntries(tab.rows.flatMap(settingsOf).map(id => [id, defaults[id]])))
   }
 
   return (
@@ -42,7 +43,7 @@ export function Settings({ arg, onBack }: { arg: string; onBack?: () => void }) 
       <Swap id={id} rank={x => order.indexOf(x)} className={s.stage}>
         {shown => {
           const tab = tabs.find(t => t.id === shown)!
-          const standard = tab.id === 'keyboard' ? sameKeys(defaultBinds) : tab.rows.every(r => !(r.id in defaults) || state.values[r.id] === defaults[r.id])
+          const standard = tab.id === 'keyboard' ? sameKeys(defaultBinds) : tab.rows.flatMap(settingsOf).every(id => state.values[id] === defaults[id])
           const buttons = (
             <>
               <Plain label={`Reset ${tab.label.toLowerCase()}`} icon={RotateCcw} disabled={standard} onClick={() => reset(tab)} />
@@ -83,6 +84,7 @@ function Options({ tab, children }: { tab: (typeof tabs)[number]; children: Reac
               onFocus={() => setPointed(row)}
             >
               <span>
+                {row.heading && <em>{row.heading}</em>}
                 {row.label}
                 {row.id === 'quality' && !matchesPreset(values) && <small>Your own mix</small>}
                 {row.restart && <small>After a restart</small>}
@@ -99,7 +101,9 @@ function Options({ tab, children }: { tab: (typeof tabs)[number]; children: Reac
       </section>
       <aside className={s.side}>
         <div className={s.picture}>
-          {picture ? (
+          {pointed?.kind === 'team' ? (
+            <TeamPicture values={values} />
+          ) : picture ? (
             <>
               <img src={scene(picture)} alt="" />
               <img src={modeUnit(picture)} alt="" className={s.unit} />
@@ -145,6 +149,8 @@ function Control({ row, values }: { row: Row; values: Record<string, Value> }) {
       return <Switch bare label={row.label} on={!!value} disabled={disabled} onChange={v => change(row, v)} />
     case 'slider':
       return <Slide label={row.label} value={value as number} min={row.min} max={row.max} step={row.step} format={row.format} disabled={disabled} onChange={v => change(row, v)} />
+    case 'team':
+      return <TeamColour row={row} values={values} />
     case 'brightness':
       return <Brightness value={value as number} onChange={v => change(row, v)} />
     case 'action':
