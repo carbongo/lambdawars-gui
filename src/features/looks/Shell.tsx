@@ -115,14 +115,14 @@ function Corner({ track, home, talking, unread, onTalk, onQuit }: CornerProps) {
   const musicon = useSettings().values.musicon !== false
   return (
     <div className={cx(s.corner, home && s.athome)}>
+      <button type="button" title={musicon ? 'Turn music off' : 'Turn music on'} onClick={() => settings.set({ musicon: !musicon })}>
+        {musicon ? <Music size={26} aria-hidden /> : <VolumeX size={26} aria-hidden />} {musicon ? (track ?? 'Music') : 'Music off'}
+      </button>
       <button type="button" aria-expanded={talking} className={cx(talking && s.on)} onClick={onTalk}>
         <span key={unread} className={cx(s.bubble, unread > 0 && s.unread)}>
           <MessageSquare size={26} aria-label={unread ? 'New messages' : undefined} aria-hidden={!unread} />
         </span>
         Chat
-      </button>
-      <button type="button" title={musicon ? 'Turn music off' : 'Turn music on'} onClick={() => settings.set({ musicon: !musicon })}>
-        {musicon ? <Music size={26} aria-hidden /> : <VolumeX size={26} aria-hidden />} {musicon ? (track ?? 'Music') : 'Music off'}
       </button>
       <button type="button" onClick={open('profile')}>
         5 friends here <Avatar name={player.name} src={player.avatar} size={44} />

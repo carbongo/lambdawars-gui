@@ -1,7 +1,7 @@
 import { Hammer, LogOut, Newspaper, Settings, Shield } from 'lucide-react'
 import { use } from 'react'
 import { cleanTitle, events } from '../../events/events'
-import { Community } from '../Community'
+import { Discord } from '../Discord'
 import { Mark } from '../kit'
 import { open } from '../open'
 import { Leave } from '../stage'
@@ -45,7 +45,7 @@ export function MainMenu() {
             <span>{cleanTitle(e.title).replace(/^Lambda Wars (?=patch)/i, '')}</span> <small>{when(e.date)}</small>
           </button>
         ))}
-        <Community />
+        <Discord />
       </aside>
     </>
   )

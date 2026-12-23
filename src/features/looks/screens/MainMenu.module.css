@@ -98,7 +98,7 @@
   font-weight: 400;
 }
 
-.aside > button {
+.aside > button:not(:last-child) {
   display: flex;
   align-items: center;
   justify-content: space-between;
