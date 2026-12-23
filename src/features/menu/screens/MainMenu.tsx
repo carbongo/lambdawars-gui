@@ -1,4 +1,4 @@
-import { Film, Hammer, LogOut, Settings, Shield } from 'lucide-react'
+import { BookOpen, Film, Hammer, LogOut, Settings } from 'lucide-react'
 import { use } from 'react'
 import { cx } from '../../../lib/cx'
 import { cleanTitle, events } from '../../events/events'
@@ -12,8 +12,8 @@ import { Leave } from '../stage'
 import s from './MainMenu.module.css'
 
 const items = [
-  { label: 'Factions', to: 'factions', icon: Shield },
   { label: 'Watch', to: 'watch', icon: Film },
+  { label: 'Guide', to: 'factions', icon: BookOpen },
   { label: 'Workshop', to: 'workshop', icon: Hammer },
   { label: 'Settings', to: 'settings', icon: Settings },
 ]
@@ -29,9 +29,6 @@ export function MainMenu() {
       </div>
       <nav className={s.menu}>
         <PlayButton />
-        <button type="button" className={s.resume} onClick={open('mission/sp_radio_tower')}>
-          Continue <small>Radio Tower</small>
-        </button>
         {items.map(({ label, to, icon: Icon }) => (
           <button key={to} type="button" onClick={open(to)}>
             {label} <Icon size={30} aria-hidden />

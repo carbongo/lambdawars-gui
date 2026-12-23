@@ -40,12 +40,14 @@ export interface Match {
 
 const others = colours.filter(c => c.id !== 'orange')
 
-function random(seed: number) {
+export function random(seed: number) {
   return () => {
     seed = (seed * 16807) % 2147483647
     return (seed - 1) / 2147483646
   }
 }
+
+const drawn = (): UnitFaction => (Math.random() < 0.5 ? 'rebels' : 'combine')
 
 export type Seat = { name: string; faction: UnitFaction; team: number; me?: boolean; ai?: boolean }
 
@@ -127,7 +129,7 @@ let last: Match | undefined
 export function recordMatch(lobby: Lobby | undefined, won: boolean, recorded: boolean, minutes = 22) {
   const people = lobby?.slots.flatMap(s => (s.occupant ? [{ ...s.occupant, team: s.team || lobby.slots.indexOf(s) + 1 }] : [])) ?? []
   const seats: Seat[] = people.length
-    ? people.map(o => ({ name: o.ai ? 'AI' : o.name, faction: o.faction === 'combine' ? 'combine' : 'rebels', team: o.team, me: o.id === 'me', ai: !!o.ai }))
+    ? people.map(o => ({ name: o.ai ? 'AI' : o.name, faction: o.faction === 'random' ? drawn() : o.faction, team: o.team, me: o.id === 'me', ai: !!o.ai }))
     : [me('rebels', 1), { name: 'AI', faction: 'combine', team: 2, ai: true }]
   const mine = seats.find(s => s.me)?.team ?? 1
   const winner = won ? mine : (seats.find(s => s.team !== mine)?.team ?? mine + 1)

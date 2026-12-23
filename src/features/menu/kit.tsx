@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Ellipsis } from 'lucide-react'
 import { use, useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import mark from '../../assets/mark.png'
@@ -29,8 +29,17 @@ export function Scroll({ className, latest, children }: { className?: string; la
   )
 }
 
+type DropProps = {
+  label: string
+  value: ReactNode
+  disabled?: boolean
+  /** a menu on a name, or on a whole row, instead of a choice */
+  on?: 'name' | 'row'
+  children: ReactNode
+}
+
 /** A list that opens over everything, so scrolling panels never cut it off. */
-export function Drop({ label, value, disabled, quiet, children }: { label: string; value: ReactNode; disabled?: boolean; quiet?: boolean; children: ReactNode }) {
+export function Drop({ label, value, disabled, on, children }: DropProps) {
   const [shown, setShown] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLDivElement>(null)
@@ -54,10 +63,10 @@ export function Drop({ label, value, disabled, quiet, children }: { label: strin
     const el = list.current!
     const top = (at.bottom - frame.top) / scale
     const fits = top + el.offsetHeight < stage.current.offsetHeight - 16
-    el.style.left = `${(at.left - frame.left) / scale}px`
-    el.style.minWidth = `${at.width / scale}px`
+    if (on !== 'row') el.style.minWidth = `${at.width / scale}px`
+    el.style.left = `${on === 'row' ? (at.right - frame.left) / scale - el.offsetWidth - 20 : (at.left - frame.left) / scale}px`
     el.style.top = `${fits ? top : (at.top - frame.top) / scale - el.offsetHeight}px`
-  }, [shown, stage])
+  }, [shown, stage, on])
 
   useEffect(() => {
     if (!shown) return
@@ -68,10 +77,10 @@ export function Drop({ label, value, disabled, quiet, children }: { label: strin
   }, [shown, stage])
 
   return (
-    <div ref={box} className={cx(s.drop, quiet && s.quiet)} onBlur={onBlur} onKeyDown={onKey}>
+    <div ref={box} className={cx(s.drop, on && s.quiet, on === 'row' && s.whole)} onBlur={onBlur} onKeyDown={onKey}>
       <button type="button" aria-label={label} aria-expanded={shown} disabled={disabled} onClick={() => setShown(!shown)}>
         {value}
-        {!disabled && <ChevronDown size={20} aria-hidden />}
+        {!disabled && (on ? <Ellipsis size={26} aria-hidden /> : <ChevronDown size={20} aria-hidden />)}
       </button>
       {shown &&
         stage.current &&

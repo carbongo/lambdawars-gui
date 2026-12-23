@@ -111,7 +111,7 @@ export function reduce(lobby: Lobby, action: Action): Lobby {
     case 'addAi':
       return at(action.slot, s => ({
         ...s,
-        occupant: { id: crypto.randomUUID(), name: 'AI', ai: 'normal', faction: 'combine', colour: freeColour(lobby), ready: true },
+        occupant: { id: crypto.randomUUID(), name: 'AI', ai: 'normal', faction: 'random', colour: freeColour(lobby), ready: true },
       }))
     case 'remove':
       return at(action.slot, s => ({ ...s, occupant: undefined }))

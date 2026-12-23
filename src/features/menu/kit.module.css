@@ -72,6 +72,23 @@
   color: var(--amber);
 }
 
+.scene .whole > button {
+  gap: 16px;
+  height: 74px;
+  padding: 0 24px 0 28px;
+  line-height: inherit;
+  text-align: left;
+}
+
+.whole > button > svg:last-child {
+  opacity: 0.5;
+}
+
+.scene .whole > button:is(:hover, [aria-expanded='true']):not(:disabled) {
+  background: rgb(243 238 230 / 0.09);
+  color: inherit;
+}
+
 .options {
   position: absolute;
   z-index: 4;

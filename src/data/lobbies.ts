@@ -15,7 +15,7 @@ const person = (name: string, i: number, faction: FactionId, ready = true): Occu
   ready,
 })
 
-const ai = (i: number, faction: FactionId = 'combine'): Occupant => ({ ...person(`AI ${i}`, i, faction), name: 'AI', ai: 'normal' })
+const ai = (i: number): Occupant => ({ ...person(`AI ${i}`, i, 'random'), name: 'AI', ai: 'normal' })
 
 const you = (faction: FactionId = 'rebels'): Occupant => ({ ...me, faction, colour: 'orange', ready: false })
 
