@@ -1,6 +1,8 @@
 import { Hammer, LogOut, Newspaper, Settings, Shield } from 'lucide-react'
-import { Friends, Mark, Scene } from '../kit'
+import { use } from 'react'
+import { Corner, Mark, Scene } from '../kit'
 import { open } from '../open'
+import { Leave } from '../track'
 import s from './MainMenu.module.css'
 
 const items = [
@@ -30,13 +32,19 @@ export function MainMenu() {
             {label} <Icon size={30} aria-hidden />
           </button>
         ))}
-        <button type="button" className={s.quit}>
-          Quit <LogOut size={30} aria-hidden />
-        </button>
+        <Quit />
       </nav>
       <div className={s.friends}>
-        <Friends />
+        <Corner />
       </div>
     </Scene>
+  )
+}
+
+function Quit() {
+  return (
+    <button type="button" className={s.quit} onClick={use(Leave)}>
+      Quit <LogOut size={30} aria-hidden />
+    </button>
   )
 }

@@ -39,5 +39,6 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Barlow (Fontsourc
 - Screens other than Home load on demand (`lib/screen.tsx`) and are preloaded when the browser is idle.
 - Key art is graded (and blurred, at low resolution) once into a bitmap by `lib/gradeArt.ts`; no live CSS filters on full-screen layers.
 - No `backdrop-filter` on screen panels; no infinite animations of paint properties (shadows, filters); idle screens run no animations except Home's embers.
+- The looks' background video (`src/assets/video/menu.webm`, from the game's `media/BGFX_01.bik` and `BGFX_02.bik`) pauses while the window is unfocused and never plays with reduced motion.
 - The pointer moves nothing: no parallax, no hover lift, zoom, glare or sound; hover only changes colours and borders, or links related things (a lobby player and their map spot).
 - Screen view transitions run only between routes, not on arg changes.

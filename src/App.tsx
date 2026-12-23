@@ -54,7 +54,7 @@ export function App() {
   const friendsOnline = friends.filter(f => f.presence !== 'offline').length
   const immersive = route === 'loading' || route === 'game' || route === 'looks'
   const active = usePageActive()
-  const track = useMusic(tracks, active && !immersive)
+  const track = useMusic(tracks, active && (!immersive || route === 'looks'))
   const musicOn = useSettings().values.musicon !== false
   useIdle(active)
   useEffect(() => void requestIdleCallback(preloadScreens, { timeout: 3000 }), [])
@@ -87,7 +87,7 @@ export function App() {
 
   const screens: Partial<Record<Route, ReactNode>> = {
     home: <HomeScreen spotlights={spotlights} onOpen={path => (location.hash = `/${path}`)} />,
-    looks: <LooksScreen arg={arg} />,
+    looks: <LooksScreen arg={arg} playing={active} track={track ?? undefined} />,
     play: <PlayScreen onOpen={to => (location.hash = `/${to}`)} />,
     lobby: <LobbyScreen key={arg} arg={arg} onLeave={back} onInvite={() => social.show('friends')} onStart={lobby => (startLobby(`lobby-${arg}`, lobby), go('loading', `lobby-${arg}`, { replace: true }))} />,
     browse: <BrowseScreen onJoin={id => go('lobby', `join-${id}`)} />,

@@ -9,7 +9,7 @@ export function Play() {
   const [id, setId] = useState(categories[0].id)
   const { modes } = categories.find(c => c.id === id)!
   return (
-    <Scene dim>
+    <Scene>
       <Nav />
       <nav className={s.tabs}>
         {categories.map(c => (

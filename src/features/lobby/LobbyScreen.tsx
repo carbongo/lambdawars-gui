@@ -8,24 +8,13 @@ import { me, resolveLobby } from '../../data/lobbies'
 import { ChatPanel } from '../social/ChatPanel'
 import { LobbySettings } from './LobbySettings'
 import { MapStage } from './MapStage'
-import { occupants, reduce, type Lobby } from './model'
+import { reduce, type Lobby } from './model'
 import { SlotList } from './SlotList'
+import { status } from './status'
+import { useCountdown } from './useCountdown'
 import styles from './LobbyScreen.module.css'
 
 type LobbyScreenProps = { arg: string; onLeave: () => void; onInvite: () => void; onStart: (lobby: Lobby) => void }
-
-const names = (list: string[]) => (list.length > 2 ? `${list.length} players` : list.join(' and '))
-
-function status(lobby: Lobby) {
-  const people = occupants(lobby)
-  const notReady = people.filter(o => !o.ai && !o.ready && o.id !== lobby.host)
-  const open = lobby.slots.length - people.length
-  const min = modeById(lobby.mode).teams && !lobby.offline ? 2 : 1
-  if (lobby.starting) return { text: 'Starting the game', canStart: false }
-  if (people.length < min) return { text: 'Waiting for another player or an AI', canStart: false }
-  if (notReady.length) return { text: `Waiting for ${names(notReady.map(o => (o.id === me.id ? 'you' : o.name)).sort((a, b) => Number(b === 'you') - Number(a === 'you')))} to get ready`, canStart: false }
-  return { text: open && !lobby.offline ? `Everyone's ready · ${open} open` : "Everyone's ready", canStart: true }
-}
 
 export function LobbyScreen({ arg, onLeave, onInvite, onStart }: LobbyScreenProps) {
   const [lobby, dispatch] = useReducer(reduce, arg, resolveLobby)
@@ -143,19 +132,4 @@ export function LobbyScreen({ arg, onLeave, onInvite, onStart }: LobbyScreenProp
       </Dialog>
     </section>
   )
-}
-
-const COUNTDOWN = 5
-
-function useCountdown(running: boolean) {
-  const [left, setLeft] = useState(COUNTDOWN)
-  useEffect(() => {
-    if (!running) return
-    const id = setInterval(() => setLeft(n => Math.max(0, n - 1)), 1000)
-    return () => {
-      clearInterval(id)
-      setLeft(COUNTDOWN)
-    }
-  }, [running])
-  return left
 }

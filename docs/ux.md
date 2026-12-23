@@ -79,4 +79,11 @@ Graphics, Sound, Voice, Mouse, Keyboard, Gameplay. Each tab shows the few option
 
 ## Looks (`#/looks/<1-3>`)
 
-The new look on three screens at 16:9 (main menu, Play, hosting), side by side; open one, then arrow keys flip through them. A real battle fills the main menu and stays, dimmed, behind the others; flat dark panels, one amber (`#e49812`), Chakra Petch. Play comes first, the Lambda mark is home.
+The new look on three screens at 16:9; open one, then arrow keys flip through them. Flat dark panels, straight rectangles, one amber (`#e49812`), Chakra Petch, underlined tabs.
+
+| Screen | Shows |
+|---|---|
+| All | the game's two menu videos in one loop, dimmed behind Play and hosting; top right: current track (click turns music off and on), friends, quit (asks first) |
+| Main menu | Play first and biggest, Continue, then the rest as one list; the list becomes the top bar on other screens |
+| Play | category tabs, mode cards |
+| Host | two columns after Civilization VI: Players / Rules tabs over chat, invites and Start; the map with start spots beside them |

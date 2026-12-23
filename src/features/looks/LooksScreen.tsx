@@ -1,12 +1,14 @@
 import { ChevronLeft, ChevronRight, LayoutGrid } from 'lucide-react'
-import { useEffect, useEffectEvent, useRef, useState, type ComponentType } from 'react'
+import { useEffect, useEffectEvent, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { Backdrop } from './Backdrop'
 import { looks } from './looks'
+import { Track } from './track'
 import styles from './LooksScreen.module.css'
 import './fonts'
 
 const show = (n?: number) => location.replace(n === undefined ? '#/looks' : `#/looks/${n + 1}`)
 
-export function LooksScreen({ arg }: { arg: string }) {
+export function LooksScreen({ arg, playing, track }: { arg: string; playing: boolean; track?: string }) {
   const index = looks[Number(arg) - 1] ? Number(arg) - 1 : -1
   const step = (by: number) => show((index + by + looks.length) % looks.length)
 
@@ -27,7 +29,7 @@ export function LooksScreen({ arg }: { arg: string }) {
       <section className={styles.gallery}>
         {looks.map((l, i) => (
           <button key={l.name} type="button" className={styles.card} onClick={() => (location.hash = `/looks/${i + 1}`)}>
-            <Stage Draft={l.Draft} still />
+            <Stage Draft={l.Draft} still backdrop={<Backdrop dim={i > 0} />} />
             <span className={styles.caption}>
               <b>{i + 1}</b>
               <span>
@@ -60,12 +62,14 @@ export function LooksScreen({ arg }: { arg: string }) {
         </span>
         <span className={styles.idea}>{idea}</span>
       </header>
-      <Stage Draft={Draft} />
+      <Track value={track}>
+        <Stage Draft={Draft} backdrop={<Backdrop playing={playing} dim={index > 0} />} />
+      </Track>
     </section>
   )
 }
 
-function Stage({ Draft, still }: { Draft: ComponentType; still?: boolean }) {
+function Stage({ Draft, still, backdrop }: { Draft: ComponentType; still?: boolean; backdrop?: ReactNode }) {
   const frame = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0)
   useEffect(() => {
@@ -76,6 +80,7 @@ function Stage({ Draft, still }: { Draft: ComponentType; still?: boolean }) {
   return (
     <div ref={frame} className={styles.frame} inert={still}>
       <div className={styles.stage} style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+        {backdrop}
         <Draft />
       </div>
     </div>
