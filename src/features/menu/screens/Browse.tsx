@@ -1,7 +1,7 @@
 import { Download, RefreshCw } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from '../../../components/ui/toast'
-import { colourHex, mapById, modeById, modes, type ModeId } from '../../../data/game'
+import { colourHex, mapById, modeById, type ModeId } from '../../../data/game'
 import { friendNames, openLobbies } from '../../../data/lobbies'
 import { itemForMap } from '../../../data/workshop'
 import { cx } from '../../../lib/cx'
@@ -10,7 +10,8 @@ import { isAdded, useWorkshop, workshop } from '../../workshop/store'
 import { Act, Plain, Search, Switch } from '../controls'
 import { Ground } from '../Ground'
 import { Head } from '../Head'
-import { Drop, Scroll } from '../kit'
+import { Scroll } from '../kit'
+import { ModeFilter } from '../ModeFilter'
 import { visit } from '../open'
 import { teamsLabel } from '../teams'
 import p from '../panes.module.css'
@@ -50,18 +51,7 @@ export function Browse() {
     <>
       <Head title="Browse games" parent="play">
         <Switch label="Hide full games" on={hideFull} onChange={setHideFull} />
-        <div className={s.mode}>
-          <Drop label="Mode" value={mode ? modeById(mode).name : 'All modes'}>
-            <button type="button" onClick={() => setMode(undefined)}>
-              All modes
-            </button>
-            {modes.map(m => (
-              <button key={m.id} type="button" onClick={() => setMode(m.id)}>
-                {m.name}
-              </button>
-            ))}
-          </Drop>
-        </div>
+        <ModeFilter value={mode} onChange={setMode} />
         <Search value={query} hint="Name or map" onChange={setQuery} />
       </Head>
 

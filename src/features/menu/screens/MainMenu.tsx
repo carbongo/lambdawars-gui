@@ -1,4 +1,4 @@
-import { Hammer, LogOut, Newspaper, Settings, Shield } from 'lucide-react'
+import { Film, Hammer, LogOut, Settings, Shield } from 'lucide-react'
 import { use } from 'react'
 import { cx } from '../../../lib/cx'
 import { cleanTitle, events } from '../../events/events'
@@ -13,7 +13,7 @@ import s from './MainMenu.module.css'
 
 const items = [
   { label: 'Factions', to: 'factions', icon: Shield },
-  { label: 'News', to: 'events', icon: Newspaper },
+  { label: 'Watch', to: 'watch', icon: Film },
   { label: 'Workshop', to: 'workshop', icon: Hammer },
   { label: 'Settings', to: 'settings', icon: Settings },
 ]
@@ -40,7 +40,12 @@ export function MainMenu() {
         <Quit />
       </nav>
       <aside className={s.aside}>
-        <h2>Latest news</h2>
+        <header>
+          <h2>Latest news</h2>
+          <button type="button" onClick={open('events')}>
+            All news
+          </button>
+        </header>
         {events.slice(0, 3).map(e => (
           <button key={e.id} type="button" onClick={open(`events/${e.id}`)}>
             <span>{cleanTitle(e.title).replace(/^Lambda Wars (?=patch)/i, '')}</span> <small>{when(e.date)}</small>

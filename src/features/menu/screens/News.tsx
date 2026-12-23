@@ -1,6 +1,7 @@
 import { ExternalLink } from 'lucide-react'
 import { cx } from '../../../lib/cx'
 import { cleanTitle, eventDate, events, kindLabel, type SteamEvent } from '../../events/events'
+import { Head } from '../Head'
 import { Scroll } from '../kit'
 import { visit } from '../open'
 import s from './News.module.css'
@@ -12,6 +13,7 @@ export function News({ arg }: { arg: string }) {
   const event = events.find(e => e.id === arg) ?? events[0]
   return (
     <>
+      <Head title="News" parent="home" />
       <nav className={s.list}>
         <Scroll>
           {events.map(e => (

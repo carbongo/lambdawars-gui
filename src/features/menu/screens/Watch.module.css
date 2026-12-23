@@ -1,0 +1,165 @@
+.head {
+  position: absolute;
+  top: 106px;
+  right: var(--x);
+  left: var(--x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.head > div {
+  display: flex;
+  gap: 16px;
+}
+
+.cols {
+  grid-template-columns: minmax(0, 1fr) 190px 90px 140px;
+}
+
+.cols small {
+  display: block;
+  color: var(--soft);
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.entry {
+  position: relative;
+}
+
+.match {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.match img {
+  flex: none;
+  width: 52px;
+  height: 52px;
+}
+
+.match > span {
+  min-width: 0;
+}
+
+.fixture {
+  display: block;
+  font-size: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fixture i {
+  color: var(--soft);
+  font-size: 21px;
+  font-style: normal;
+}
+
+.friend {
+  color: var(--amber);
+}
+
+.order {
+  width: 190px;
+}
+
+.order > div > button:only-of-type {
+  height: 56px;
+}
+
+.cols b {
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.entry button.reveal,
+.entry button.like {
+  position: absolute;
+  top: 14px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 140px;
+  height: 46px;
+  color: var(--soft);
+  font-size: 22px;
+}
+
+.entry button.like {
+  right: 188px;
+  width: 90px;
+}
+
+.like.liked svg {
+  fill: currentcolor;
+}
+
+.entry button.liked,
+.entry button.like:hover,
+.entry button.reveal:hover {
+  color: var(--amber);
+}
+
+.top {
+  display: flex;
+  height: 396px;
+}
+
+.top ul {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 0;
+  list-style: none;
+}
+
+.top li {
+  display: flex;
+  flex: 0 1 47px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  font-size: 23px;
+}
+
+.top li b {
+  margin-left: auto;
+  color: var(--amber);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.top li svg {
+  flex: none;
+  margin-left: auto;
+}
+
+.top li b + svg {
+  margin-left: 0;
+}
+
+.top li.team {
+  color: var(--soft);
+  font-size: 19px;
+}
+
+.top u {
+  flex: none;
+  width: 12px;
+  height: 22px;
+  outline: 1px solid rgb(243 238 230 / 0.35);
+  outline-offset: -1px;
+}
+
+.lit {
+  background: rgb(243 238 230 / 0.09);
+}

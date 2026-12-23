@@ -1,5 +1,5 @@
 .cols {
-  grid-template-columns: minmax(0, 1fr) 270px 130px 210px;
+  grid-template-columns: minmax(0, 1fr) 250px 120px 190px 110px;
 }
 
 .cols small {
@@ -7,6 +7,27 @@
   color: var(--soft);
   font-size: 20px;
   line-height: 1.15;
+}
+
+.entry {
+  position: relative;
+}
+
+.entry button.watch {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 110px;
+  height: 46px;
+  color: var(--soft);
+  font-size: 22px;
+}
+
+.entry button.watch:hover {
+  color: var(--amber);
 }
 
 button.match {

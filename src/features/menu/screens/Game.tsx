@@ -5,6 +5,7 @@ import * as art from '../../../data/art'
 import { recordMatch } from '../../../data/matches'
 import { saves } from '../../../data/saves'
 import { sessionFor } from '../../../data/session'
+import { settings } from '../../settings/store'
 import { Ask } from '../Ask'
 import { Act } from '../controls'
 import { Head } from '../Head'
@@ -13,12 +14,17 @@ import { SaveList } from '../SaveList'
 import p from '../panes.module.css'
 import s from './Game.module.css'
 import { Settings } from './Settings'
+import { Watching } from './Watching'
 
 const WON_AFTER = 9000
 
 type Panel = 'menu' | 'save' | 'load' | 'settings'
 
 export function Game({ arg }: { arg: string }) {
+  return arg.startsWith('watch-') ? <Watching id={arg.slice(6)} /> : <Playing arg={arg} />
+}
+
+function Playing({ arg }: { arg: string }) {
   const [session] = useState(() => sessionFor(arg))
   const [panel, setPanel] = useState<Panel>()
   const [asking, setAsking] = useState<'giveup' | 'leave'>()
@@ -29,7 +35,7 @@ export function Game({ arg }: { arg: string }) {
   const ends = session.host && others > 0
   const team = !!lobby && lobby.setup !== 'FFA'
   const mission = arg.startsWith('mission-')
-  const finish = (victory: boolean) => visit(`results/${recordMatch(lobby, victory)}`, { replace: true })
+  const finish = (victory: boolean) => visit(`results/${recordMatch(lobby, victory, session.online && (!session.host || !!settings.get().values.record))}`, { replace: true })
   const save = (text: string) => {
     toast('Game saved', { image: session.image, text })
     setPanel('menu')
