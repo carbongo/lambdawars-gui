@@ -34,20 +34,6 @@
   transform: translateX(-2.5%);
 }
 
-.army {
-  background:
-    radial-gradient(60% 55% at 64% 40%, color-mix(in oklch, var(--colour) 62%, white), transparent),
-    linear-gradient(color-mix(in srgb, var(--colour) 38%, #11110f), var(--colour) 45%, color-mix(in srgb, var(--colour) 40%, #11110f));
-}
-
-.army > .back {
-  inset: 0 -4%;
-  width: 108%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 22%;
-}
-
 .battlefield > .back {
   inset: -12%;
   width: 124%;

@@ -13,12 +13,6 @@ const Unit = ({ art, className, children }: { art: Art; className: string; child
   </span>
 )
 
-export const Army: Picture = ({ art }) => (
-  <Unit art={art} className={s.army}>
-    <img src={art.army} alt="" className={s.back} />
-  </Unit>
-)
-
 export const Battlefield: Picture = ({ mode, art }) => (
   <Unit art={art} className={s.battlefield}>
     <img src={mode.image} alt="" className={s.back} />
