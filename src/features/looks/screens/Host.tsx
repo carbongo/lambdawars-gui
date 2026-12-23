@@ -51,6 +51,7 @@ type Part = { lobby: Lobby; dispatch: (a: Action) => void }
 
 export function Host() {
   const [lobby, dispatch] = useReducer(reduce, null, seatGuests)
+  const { lines, onSay } = useTalk(banter)
   const [tab, setTab] = useState<(typeof order)[number]>('players')
   const [hovered, setHovered] = useState<string>()
   const map = mapById(lobby.map)
@@ -87,7 +88,7 @@ export function Host() {
         </Swap>
       </section>
 
-      <Talk title="Game chat" hint="Message this game" className={s.chat} {...useTalk(banter)} />
+      <Talk title="Game chat" hint="Message this game" className={s.chat} lines={lines} onSay={onSay} />
       <Friends />
 
       <section className={s.map}>

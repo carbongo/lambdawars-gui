@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { player } from '../../data/mock'
 
-type Line = { who: string; text: string }
+export type Line = { who: string; text: string }
 
 export function useTalk(first: Line[]) {
   const [lines, setLines] = useState(first)
-  return { lines, onSay: (text: string) => setLines(l => [...l, { who: player.name, text }]) }
+  const add = (line: Line) => setLines(l => [...l, line])
+  return { lines, add, onSay: (text: string) => add({ who: player.name, text }) }
 }

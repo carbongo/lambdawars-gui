@@ -8,10 +8,10 @@ import { Backdrop } from './Backdrop'
 import { Mark } from './kit'
 import { looks } from './looks'
 import { open } from './open'
-import { Leave, Stage, World } from './stage'
+import { Leave, Stage } from './stage'
 import { Swap } from './Swap'
 import { Talk } from './Talk'
-import { useTalk } from './useTalk'
+import { useTalk, type Line } from './useTalk'
 import kit from './kit.module.css'
 import s from './Shell.module.css'
 
@@ -22,19 +22,43 @@ const links = [
   { label: 'Settings', to: 'settings' },
 ]
 const said = chat.filter(m => m.channel !== 'friends').map(m => ({ who: m.author, text: m.text }))
+const incoming: Line[] = [
+  { who: 'Laszlo', text: 'that was close' },
+  { who: 'Odessa', text: 'one spot left on Hilltop' },
+  { who: 'Breen', text: 'good game, both of you' },
+  { who: 'Laszlo', text: 'who wants to try Swarm Keeper?' },
+]
 const order = looks.map((_, i) => i)
 
 /** What stays while screens change: the video, the top bar and the quit question. */
 export function Shell({ index, playing, track }: { index: number; playing?: boolean; track?: string }) {
   const [leaving, setLeaving] = useState(false)
   const stage = useRef<HTMLDivElement>(null)
-  const world = useTalk(said)
+  const { lines, add, onSay } = useTalk(said)
+  const [heard, setHeard] = useState(0)
+  const [unread, setUnread] = useState(0)
   const [talking, setTalking] = useState(false)
   const [at, setAt] = useState(index)
   const home = index === 0
   if (at !== index) {
     setAt(index)
     setTalking(false)
+  }
+
+  const hear = useEffectEvent(() => {
+    add(incoming[heard])
+    setHeard(heard + 1)
+    if (!talking) setUnread(unread + 1)
+  })
+  useEffect(() => {
+    if (!playing || heard === incoming.length) return
+    const timer = setTimeout(() => hear(), heard ? 30_000 : 8000)
+    return () => clearTimeout(timer)
+  }, [playing, heard])
+
+  const talk = (on: boolean) => {
+    setTalking(on)
+    if (on) setUnread(0)
   }
 
   const onKey = useEffectEvent((e: KeyboardEvent) => {
@@ -44,7 +68,7 @@ export function Shell({ index, playing, track }: { index: number; playing?: bool
     e.preventDefault()
     const field = stage.current!.querySelector<HTMLInputElement>('input[name=text]')
     if (field) field.focus()
-    else setTalking(true)
+    else talk(true)
   })
   useEffect(() => {
     const listen = (e: KeyboardEvent) => onKey(e)
@@ -54,47 +78,48 @@ export function Shell({ index, playing, track }: { index: number; playing?: bool
 
   return (
     <Stage value={stage}>
-      <World value={world}>
-        <Leave value={() => setLeaving(true)}>
-          <div ref={stage} className={kit.scene}>
-            <Backdrop playing={playing} dim={!home} />
-            <Swap id={index} order={order}>
-              {i => {
-                const { Draft } = looks[i]
-                return <Draft />
-              }}
-            </Swap>
-            <header className={cx(s.bar, home && s.away)} inert={home}>
-              <button type="button" aria-label="Main menu" className={s.home} onClick={open('looks/1')}>
-                <Mark size={52} />
+      <Leave value={() => setLeaving(true)}>
+        <div ref={stage} className={kit.scene}>
+          <Backdrop playing={playing} dim={!home} />
+          <Swap id={index} order={order}>
+            {i => {
+              const { Draft } = looks[i]
+              return <Draft />
+            }}
+          </Swap>
+          <header className={cx(s.bar, home && s.away)} inert={home}>
+            <button type="button" aria-label="Main menu" className={s.home} onClick={open('looks/1')}>
+              <Mark size={52} />
+            </button>
+            <button type="button" className={s.here} onClick={open('looks/2')}>
+              Play
+            </button>
+            {links.map(l => (
+              <button key={l.to} type="button" onClick={open(l.to)}>
+                {l.label}
               </button>
-              <button type="button" className={s.here} onClick={open('looks/2')}>
-                Play
-              </button>
-              {links.map(l => (
-                <button key={l.to} type="button" onClick={open(l.to)}>
-                  {l.label}
-                </button>
-              ))}
-            </header>
-            <Corner track={track} home={home} talking={talking} onTalk={() => setTalking(!talking)} onQuit={() => setLeaving(true)} />
-            {talking && <Talk title="Global chat" hint="Message everyone" focused className={s.talk} {...world} />}
-            {leaving && <Quitting onClose={() => setLeaving(false)} />}
-          </div>
-        </Leave>
-      </World>
+            ))}
+          </header>
+          <Corner track={track} home={home} talking={talking} unread={unread} onTalk={() => talk(!talking)} onQuit={() => setLeaving(true)} />
+          {talking && <Talk title="Global chat" hint="Message everyone" focused className={cx(s.talk, home && s.low)} lines={lines} onSay={onSay} />}
+          {leaving && <Quitting onClose={() => setLeaving(false)} />}
+        </div>
+      </Leave>
     </Stage>
   )
 }
 
-type CornerProps = { track?: string; home: boolean; talking: boolean; onTalk: () => void; onQuit: () => void }
+type CornerProps = { track?: string; home: boolean; talking: boolean; unread: number; onTalk: () => void; onQuit: () => void }
 
-function Corner({ track, home, talking, onTalk, onQuit }: CornerProps) {
+function Corner({ track, home, talking, unread, onTalk, onQuit }: CornerProps) {
   const musicon = useSettings().values.musicon !== false
   return (
     <div className={cx(s.corner, home && s.athome)}>
-      <button type="button" aria-expanded={talking} className={cx(s.inbar, talking && s.on)} inert={home} onClick={onTalk}>
-        <MessageSquare size={26} aria-hidden /> Chat
+      <button type="button" aria-expanded={talking} className={cx(talking && s.on)} onClick={onTalk}>
+        <span key={unread} className={cx(s.bubble, unread > 0 && s.unread)}>
+          <MessageSquare size={26} aria-label={unread ? 'New messages' : undefined} aria-hidden={!unread} />
+        </span>
+        Chat
       </button>
       <button type="button" title={musicon ? 'Turn music off' : 'Turn music on'} onClick={() => settings.set({ musicon: !musicon })}>
         {musicon ? <Music size={26} aria-hidden /> : <VolumeX size={26} aria-hidden />} {musicon ? (track ?? 'Music') : 'Music off'}

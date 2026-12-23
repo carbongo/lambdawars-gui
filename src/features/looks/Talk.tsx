@@ -5,7 +5,7 @@ import { Scroll } from './kit'
 import type { useTalk } from './useTalk'
 import s from './Talk.module.css'
 
-type TalkProps = ReturnType<typeof useTalk> & { title: string; hint: string; focused?: boolean; className?: string }
+type TalkProps = Pick<ReturnType<typeof useTalk>, 'lines' | 'onSay'> & { title: string; hint: string; focused?: boolean; className?: string }
 
 export function Talk({ title, hint, focused, className, lines, onSay }: TalkProps) {
   const say = (form: FormData) => {
