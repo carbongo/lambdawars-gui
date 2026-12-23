@@ -23,6 +23,7 @@ React rework of the Lambda Wars main menu: a modern, friendlier look and feel, l
 
 ## Docs
 
+- [README.md](README.md): for players: the live menu, how to leave feedback
 - [docs/architecture.md](docs/architecture.md): folders, data, routing, stores, scripts
 - [docs/ux.md](docs/ux.md): every screen's intent and content
 - [docs/pictures.md](docs/pictures.md): how the unit and background pictures are rendered

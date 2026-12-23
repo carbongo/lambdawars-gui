@@ -8,7 +8,7 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Chakra Petch (Fon
 | other `src/features/<area>` | logic without looks: lobby (reducer, `current.ts` the game being set up, `useRunning` its timers, status), settings (options, keys, store), workshop (store), play (modes), factions, events |
 | `src/components/ui` | Avatar, FactionEmblem, DiscordIcon, `toast()` |
 | `src/assets/figures`, `src/assets/modes` | units cut out and places in one colour ([pictures](pictures.md)) |
-| `src/data` | mocks and the seam the game bridge replaces: `game.ts` (modes, rules, factions, maps with start spots, community maps), `lobbies.ts`, `missions.ts`, `units.ts` (generated), `unitStats.ts` (bars, Overrun), `tips.ts`, `matches.ts`, `awards.ts` (credits, MVP), `saves.ts`, `recordings.ts` (matches to watch), `session.ts` (what is being loaded or played), `workshop.ts`, `emojis.ts` (the game's emojis and their codes), `events.json`, `art.ts`, `music.ts` |
+| `src/data` | mocks and the seam the game bridge replaces: `game.ts` (modes, rules, factions, maps with start spots, community maps), `lobbies.ts`, `missions.ts`, `units.ts` (generated), `unitStats.ts` (bars, Overrun), `tips.ts`, `matches.ts`, `awards.ts` (credits, MVP), `saves.ts`, `recordings.ts` (matches to watch), `profiles.ts`, `mock.ts` (you, friends, chat), `session.ts` (what is being loaded or played), `workshop.ts`, `emojis.ts` (the game's emojis and their codes), `events.json`, `art.ts`, `music.ts` |
 | `src/hooks` | useMusic, useUiSounds, useArrowNavigation, useIdle, usePageActive |
 | `public/music`, `public/sfx` | the game's menu playlist, menu sounds and unit lines (`sfx/units`, loaded when played) |
 
@@ -33,12 +33,14 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Chakra Petch (Fon
 | `node scripts/steam-events.mjs` | snapshots the game's Steam announcements into `events.json` (the store endpoint blocks browsers) |
 | `python3 scripts/units.py <Lambda Wars folder>` | builds `units.ts`, portraits and unit lines from the game files (needs `Pillow`, `ffmpeg`) |
 
-- Music and UI sounds start on the first input (autoplay policy); volumes come from settings. Music fades out during loading and play, and whenever the window is hidden or unfocused (`usePageActive`).
+## Sound
+
+Music and UI sounds start on the first input (autoplay policy); volumes come from settings. Music fades out during loading and play, and whenever the window is hidden or unfocused (`usePageActive`).
 
 ## Energy
 
-- Unfocused window, or a minute without input: `data-idle` on the root pauses every animation (`useIdle`).
+- Animations end on their own; only the ready `Pulse` loops, also while the window is unfocused. `data-idle` (`useIdle`: unfocused, or a minute without input) pauses nothing on the menu's screens.
 - No `backdrop-filter`; no infinite animations of paint properties (shadows, filters).
-- The background video (`src/assets/video/menu.webm`, from the game's `media/BGFX_01.bik` and `BGFX_02.bik`) pauses while the window is unfocused and never plays with reduced motion.
+- The background video (`src/assets/video/menu.webm`, from the game's `media/BGFX_01.bik` and `BGFX_02.bik`) pauses while the window is unfocused and during loading and play, and never plays with reduced motion.
 - The pointer changes colours and borders, links related things (a player and their map spot), and slowly moves the picture it is on; no parallax.
 - Rectangles whose picture moves are clipped with a `mask`: `overflow` leaves a 1px seam.
