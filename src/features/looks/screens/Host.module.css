@@ -193,7 +193,7 @@
 
 .maps {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-content: start;
   gap: 12px;
   overflow: auto;
