@@ -21,6 +21,7 @@
 .grid .card::after {
   content: '';
   position: absolute;
+  z-index: 2;
   inset: 0;
   box-shadow: inset 0 0 0 5px var(--amber);
   opacity: 0;
@@ -44,9 +45,48 @@
   grid-column: span 2;
 }
 
+.card::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(transparent 42%, rgb(12 11 9 / 0.9));
+}
+
+.unit,
+.scene {
+  position: absolute;
+  object-fit: contain;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.unit {
+  right: 4%;
+  bottom: 0;
+  width: 62%;
+  height: 92%;
+  object-position: 60% 100%;
+  transform-origin: 50% 100%;
+}
+
+.scene {
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  object-fit: cover;
+}
+
+.card:is(:hover, :focus-visible) .unit {
+  transform: scale(1.07);
+}
+
+.card:is(:hover, :focus-visible) .scene {
+  transform: translateX(-2.5%);
+}
+
 .text {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   width: 100%;
   padding: 0 28px 22px;
@@ -96,5 +136,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grid button.card, .more { transition: none; }
+  .grid button.card, .more, .unit, .scene { transition: none; }
 }

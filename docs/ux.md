@@ -77,7 +77,7 @@ Browse: Everything / Added / Yours, maps or missions, search, sort; the side pan
 
 Graphics, Sound, Voice, Mouse, Keyboard, Gameplay. Each tab shows the few options most players touch; "N more options" opens the rest (every option of the game) under its technical name (Anti-aliasing, V-Sync, Shader detail, …) with a plain hint, its choices naming the technology (MSAA, anisotropic, deferred). Screen sizes cover 4:3 to 32:9; picking one sets the screen shape. Blood: lots, a little or none. Keyboard is a picture of the keys coloured by action group, for commanding and playing a unit; click a key, press the new one.
 
-## Looks (`#/looks/<1-5>`)
+## Looks (`#/looks/<1-3>`)
 
 The new look on three screens at 16:9; open one, then arrow keys flip through them. Flat dark panels, straight rectangles, one amber (`#e49812`), Chakra Petch, underlined tabs.
 
@@ -85,7 +85,5 @@ The new look on three screens at 16:9; open one, then arrow keys flip through th
 |---|---|
 | All | the game's two menu videos in one loop, dimmed behind Play and hosting; bottom right: current track (click turns music off and on); top right: global chat (Enter), folded away, its icon blinks twice and keeps a dot on new messages, friends. The top bar and its quit button slide in on leaving the main menu and stay; screens and tabs slide in the direction of travel |
 | Main menu | Play first and biggest, Continue, then the rest as one list ending in Quit, which asks first; bottom right: the three latest news and a Discord link that opens in the player's browser |
-| Play | category tabs, mode cards |
+| Play | category tabs; each mode is a rectangle with a unit in front of a place from the game in one colour, its description shown when pointed at (`src/assets/modes/<mode>-unit`, `-scene`) |
 | Host | after Civilization VI: Rules / Players tabs over game chat and friends, each scrolling on its own; beside them the map with start spots over Start |
-
-4 and 5 are Play with a unit on each rectangle (`cards/`), the battlefield or an emblem behind it. The art per mode is in `cards/modes.ts`; the pictures in `src/assets/modes` come from the game's models and command icons.
