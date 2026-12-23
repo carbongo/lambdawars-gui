@@ -18,6 +18,7 @@ export const routes = [
   'loading',
   'game',
   'results',
+  'looks',
 ] as const
 export type Route = (typeof routes)[number]
 export type Location = { route: Route; arg: string }

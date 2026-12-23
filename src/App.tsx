@@ -27,6 +27,7 @@ import { cx } from './lib/cx'
 import styles from './App.module.css'
 import { preloadScreens, screen } from './lib/screen'
 
+const LooksScreen = screen(() => import('./features/looks/LooksScreen').then(m => m.LooksScreen))
 const FactionsScreen = screen(() => import('./features/factions/FactionsScreen').then(m => m.FactionsScreen))
 const BrowseScreen = screen(() => import('./features/browse/BrowseScreen').then(m => m.BrowseScreen))
 const LobbyScreen = screen(() => import('./features/lobby/LobbyScreen').then(m => m.LobbyScreen))
@@ -51,7 +52,7 @@ export function App() {
   useArrowNavigation()
   useUiSounds()
   const friendsOnline = friends.filter(f => f.presence !== 'offline').length
-  const immersive = route === 'loading' || route === 'game'
+  const immersive = route === 'loading' || route === 'game' || route === 'looks'
   const active = usePageActive()
   const track = useMusic(tracks, active && !immersive)
   const musicOn = useSettings().values.musicon !== false
@@ -86,6 +87,7 @@ export function App() {
 
   const screens: Partial<Record<Route, ReactNode>> = {
     home: <HomeScreen spotlights={spotlights} onOpen={path => (location.hash = `/${path}`)} />,
+    looks: <LooksScreen arg={arg} />,
     play: <PlayScreen onOpen={to => (location.hash = `/${to}`)} />,
     lobby: <LobbyScreen key={arg} arg={arg} onLeave={back} onInvite={() => social.show('friends')} onStart={lobby => (startLobby(`lobby-${arg}`, lobby), go('loading', `lobby-${arg}`, { replace: true }))} />,
     browse: <BrowseScreen onJoin={id => go('lobby', `join-${id}`)} />,

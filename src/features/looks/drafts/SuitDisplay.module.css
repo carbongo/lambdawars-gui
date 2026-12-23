@@ -1,0 +1,120 @@
+.root {
+  --amber: #ffb000;
+  position: absolute;
+  inset: 0;
+  background: #000;
+  color: var(--amber);
+  font-family: 'Share Tech Mono', monospace;
+  text-transform: uppercase;
+}
+
+.root button {
+  border: 0;
+  background: rgb(0 0 0 / 0.6);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-transform: inherit;
+}
+
+.root button:hover {
+  background: var(--amber);
+  color: #000;
+}
+
+.art {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(1.1) contrast(1.15);
+}
+
+.tint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 55%, transparent 35%, rgb(0 0 0 / 0.75)), #c47c00;
+  mix-blend-mode: multiply;
+}
+
+.slots {
+  position: absolute;
+  top: 64px;
+  left: 64px;
+  display: flex;
+  align-items: start;
+  gap: 12px;
+}
+
+.slot {
+  display: grid;
+  gap: 8px;
+  width: 270px;
+}
+
+.open {
+  width: 660px;
+}
+
+.root .head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 84px;
+  padding: 0 20px;
+  border-top: 4px solid var(--amber);
+  font-size: 34px;
+}
+
+.head b {
+  font-size: 26px;
+  opacity: 0.75;
+}
+
+.open .head {
+  height: 150px;
+  background: var(--amber);
+  color: #000;
+  font-size: 100px;
+}
+
+.root .item {
+  height: 78px;
+  padding: 0 28px;
+  font-size: 38px;
+}
+
+.gauges {
+  position: absolute;
+  bottom: 64px;
+  left: 64px;
+  display: flex;
+  gap: 16px;
+}
+
+.gauges button {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 108px;
+  padding: 0 30px;
+  border-radius: 12px;
+  font-size: 28px;
+}
+
+.gauges b {
+  font-size: 80px;
+  font-weight: 400;
+}
+
+.right {
+  right: 64px;
+  left: auto;
+}
+
+.mark {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  translate: -50%;
+}
