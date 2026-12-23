@@ -35,4 +35,3 @@ export const settings = {
 }
 
 export const useSettings = () => useSyncExternalStore(settings.subscribe, settings.get)
-export const useSetting = <T extends Value>(id: string) => useSettings().values[id] as T
