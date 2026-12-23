@@ -1,13 +1,12 @@
-import { ArrowLeft, Bot, Check, ChevronLeft, ChevronRight, Plus, Send, UserPlus, X } from 'lucide-react'
+import { ArrowLeft, Bot, Check, ChevronLeft, ChevronRight, Ellipsis, Plus, Send, UserPlus, X } from 'lucide-react'
 import { useReducer } from 'react'
-import wall from '../../../assets/looks/wall.jpg'
 import { Avatar } from '../../../components/ui/Avatar'
 import { FactionEmblem } from '../../../components/ui/FactionEmblem'
 import { access, colourHex, mapById, maps, modeById, type Access } from '../../../data/game'
 import { hostLobby, me } from '../../../data/lobbies'
 import { cx } from '../../../lib/cx'
 import { occupants, reduce, type Lobby, type Occupant } from '../../lobby/model'
-import { Choice, Enamel, Plate, Press, Rail, Scene } from '../kit'
+import { Choice, Nav, Scene } from '../kit'
 import { open } from '../open'
 import s from './Host.module.css'
 
@@ -15,11 +14,11 @@ const guests: Occupant[] = [
   { id: 'alyx', name: 'Alyx', faction: 'rebels', colour: 'darkred', ready: true },
   { id: 'breen', name: 'Breen', faction: 'combine', colour: 'blue', ready: true },
   { id: 'ai', name: 'AI', ai: 'normal', faction: 'combine', colour: 'purple', ready: true },
-  { id: 'eli', name: 'Eli', faction: 'rebels', colour: 'green', ready: false },
+  { id: 'eli', name: 'Eli', faction: 'rebels', colour: 'green', ready: true },
 ]
 
 function start(): Lobby {
-  const lobby = hostLobby('host-annihilation@hlw_metro')
+  const lobby = hostLobby('host-annihilation@hlw_city16')
   return { ...lobby, slots: lobby.slots.map((slot, i) => ({ ...slot, occupant: i === 0 ? slot.occupant : guests[i - 1] })) }
 }
 
@@ -36,19 +35,19 @@ export function Host() {
   const step = (by: number) => dispatch({ type: 'map', map: pool[(pool.indexOf(map) + by + pool.length) % pool.length].id })
 
   return (
-    <Scene image={wall}>
-      <Rail />
+    <Scene dim>
+      <Nav />
       <header className={s.head}>
-        <Press className={s.back} label="Back" onClick={open('looks/2')}>
+        <button type="button" className={s.back} aria-label="Back" onClick={open('looks/2')}>
           <ArrowLeft size={30} />
-        </Press>
+        </button>
         <h1>{lobby.name}</h1>
         <p>{mode.name}</p>
       </header>
 
-      <Plate x={60} y={206} w={610} h={824} neon bolts className={s.players}>
+      <section className={s.players}>
         {teams.map(team => (
-          <section key={team}>
+          <div key={team} className={s.team}>
             <h2>{team ? `Team ${team}` : 'Everyone for themselves'}</h2>
             {lobby.slots
               .filter(x => x.team === team)
@@ -64,7 +63,7 @@ export function Host() {
                       <span className={s.mark} />
                     ) : (
                       <button type="button" aria-label={`Remove ${o.name}`} className={cx(s.mark, o.ready && s.ready)} onClick={() => dispatch({ type: 'remove', slot: id })}>
-                        {o.ready ? <Check size={24} className={s.state} /> : <span className={s.state}>…</span>}
+                        {o.ready ? <Check size={24} className={s.state} /> : <Ellipsis size={24} className={s.state} />}
                         <X size={24} className={s.remove} />
                       </button>
                     )}
@@ -78,11 +77,23 @@ export function Host() {
                   </div>
                 ),
               )}
-          </section>
+          </div>
         ))}
-      </Plate>
+        <div className={s.chat}>
+          <p>
+            <b>Breen</b> rematch?
+          </p>
+          <p>
+            <b>Alyx</b> City 16 again? I'm in
+          </p>
+        </div>
+        <label className={s.say}>
+          <input placeholder="Message everyone" />
+          <Send size={24} aria-hidden />
+        </label>
+      </section>
 
-      <Plate x={694} y={206} w={660} h={660} className={s.map}>
+      <section className={s.map}>
         <img src={map.image} alt={`${map.name} from above`} />
         {map.spots.map((spot, i) => {
           const slot = lobby.slots.find(x => x.spot === i)
@@ -94,28 +105,18 @@ export function Host() {
             </span>
           )
         })}
-      </Plate>
+      </section>
 
-      <Plate x={694} y={890} w={660} h={140} className={s.chat}>
-        <p>
-          <b>Alyx</b> metro again? I'm in
-        </p>
-        <label>
-          <input placeholder="Message everyone" />
-          <Send size={24} aria-hidden />
-        </label>
-      </Plate>
-
-      <Plate x={1378} y={206} w={482} h={824} bolts className={s.rules}>
+      <section className={s.rules}>
         <h2>Map</h2>
         <div className={s.picker}>
-          <Press label="Previous map" onClick={() => step(-1)}>
+          <button type="button" aria-label="Previous map" onClick={() => step(-1)}>
             <ChevronLeft size={30} />
-          </Press>
+          </button>
           <b>{map.name}</b>
-          <Press label="Next map" onClick={() => step(1)}>
+          <button type="button" aria-label="Next map" onClick={() => step(1)}>
             <ChevronRight size={30} />
-          </Press>
+          </button>
         </div>
         <h2>Teams</h2>
         <Choice options={map.setups.map(id => ({ id, label: setupLabel(id) }))} value={lobby.setup} onChange={setup => dispatch({ type: 'setup', setup })} />
@@ -123,14 +124,14 @@ export function Host() {
         <Choice options={mode.rules[0].options.map(o => ({ id: o.value, label: o.label }))} value={lobby.rules.crates} onChange={value => dispatch({ type: 'rule', id: 'crates', value })} />
         <h2>Who can join</h2>
         <Choice options={access.map(a => ({ id: a.id, label: a.name }))} value={lobby.access} onChange={a => dispatch({ type: 'access', access: a as Access })} />
-        <Press className={s.invite}>
+        <button type="button" className={s.invite}>
           <UserPlus size={26} aria-hidden /> Invite friends
-        </Press>
+        </button>
         <p className={s.status}>{people.length < 2 ? 'Waiting for another player' : waiting.length ? `Waiting for ${waiting.map(o => o.name).join(', ')}` : 'Everyone is ready'}</p>
-        <Enamel className={s.start} disabled={people.length < 2 || waiting.length > 0}>
+        <button type="button" className={s.start} disabled={people.length < 2 || waiting.length > 0}>
           Start game
-        </Enamel>
-      </Plate>
+        </button>
+      </section>
     </Scene>
   )
 }

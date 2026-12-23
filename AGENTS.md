@@ -16,7 +16,7 @@ React rework of the Lambda Wars main menu: a modern, friendlier look and feel, l
 ## Constraints
 
 - Players never see technical terms (online/offline, lobby, server); PLAY leads to modes.
-- Art comes from the game's own files (`src/assets`); `src/assets/looks` is rendered in Blender.
+- Art comes from the game's own files (`src/assets`).
 - Components small and reusable; no comments unless the code can't say it.
 - Runs inside the game: keep it cheap (see Energy in architecture).
 

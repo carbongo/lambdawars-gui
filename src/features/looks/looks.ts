@@ -6,5 +6,5 @@ import { Play } from './screens/Play'
 export const looks: { name: string; idea: string; Draft: ComponentType }[] = [
   { name: 'Main menu', idea: 'Press Play to walk through', Draft: MainMenu },
   { name: 'Play', idea: 'Pick a mode to open a game', Draft: Play },
-  { name: 'Host a game', idea: 'Eight players, map and rules', Draft: Host },
+  { name: 'Host a game', idea: 'Players, map and rules', Draft: Host },
 ]

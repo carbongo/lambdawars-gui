@@ -1,74 +1,82 @@
 .head {
   position: absolute;
-  top: 108px;
-  left: 60px;
+  top: 112px;
+  left: 96px;
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 24px;
 }
 
 .head h1 {
   margin: 0;
   font-size: 50px;
   font-weight: 500;
+  line-height: 1.2;
 }
 
 .head p {
   color: var(--amber);
-  font-size: 28px;
+  font-size: 30px;
 }
 
-.head .back {
+.head button.back {
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
+  width: 60px;
+  height: 60px;
+  background: rgb(243 238 230 / 0.09);
+}
+
+.players,
+.map,
+.rules {
+  position: absolute;
+  background: var(--panel);
 }
 
 .players {
-  padding: 24px 40px 0 54px;
+  top: 200px;
+  left: 96px;
+  display: flex;
+  flex-direction: column;
+  width: 480px;
+  height: 796px;
+  padding: 10px 24px 24px;
 }
 
 .players h2,
 .rules h2 {
   margin: 0;
-  color: var(--amber);
-  font-size: 20px;
-  font-weight: 500;
-}
-
-.players section {
-  margin-bottom: 12px;
+  color: var(--soft);
+  font-size: 22px;
+  font-weight: 400;
 }
 
 .players h2 {
-  height: 32px;
+  padding: 8px 0 4px;
 }
 
 .row {
   display: flex;
   align-items: center;
   gap: 16px;
-  height: 74px;
-  padding-right: 10px;
-  border-top: 2px solid rgb(0 0 0 / 0.55);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+  height: 62px;
+  border-top: 1px solid var(--line);
 }
 
 .row > i {
-  width: 8px;
-  height: 46px;
-  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.5);
+  width: 6px;
+  height: 38px;
 }
 
 .row b {
-  font-size: 27px;
+  font-size: 28px;
   font-weight: 500;
 }
 
 .row small {
-  color: var(--dim);
-  font-size: 20px;
+  color: var(--soft);
+  font-size: 22px;
 }
 
 .row > svg:last-of-type {
@@ -82,14 +90,14 @@
 .mark {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  color: var(--dim);
+  width: 40px;
+  height: 40px;
+  color: var(--soft);
   font-size: 30px;
 }
 
-.ready {
-  color: #8fd16a;
+.row button.ready {
+  color: #8fc763;
 }
 
 .remove,
@@ -101,20 +109,19 @@
   display: block;
 }
 
-.empty {
-  color: var(--dim);
+.row.empty {
+  color: var(--soft);
 }
 
 .row.empty > svg {
-  margin: 0 8px 0 32px;
+  margin: 0 8px 0 30px;
 }
 
 .players .empty button {
-  height: 44px;
+  height: 48px;
   margin-left: auto;
-  padding: 0 14px;
   color: var(--bone);
-  font-size: 22px;
+  font-size: 24px;
 }
 
 .players .empty button:hover {
@@ -122,38 +129,46 @@
 }
 
 .map {
-  padding: 20px;
+  top: 200px;
+  left: 596px;
+  width: 796px;
+  height: 796px;
 }
 
 .map img {
-  width: 620px;
-  height: 620px;
-  box-shadow: 0 0 0 3px #0b0908, 0 1px 0 4px rgb(255 255 255 / 0.12);
+  width: 100%;
+  height: 100%;
 }
 
 .spot {
   position: absolute;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border: 3px solid #fff;
   border-radius: 50%;
-  box-shadow: 0 3px 8px rgb(0 0 0 / 0.7);
   color: #fff;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 600;
   translate: -50% -50%;
 }
 
 .free {
-  border: 3px dashed rgb(255 255 255 / 0.8);
-  background: rgb(0 0 0 / 0.45);
+  border: 3px dashed #fff;
+  background: rgb(0 0 0 / 0.6);
 }
 
 .chat {
-  padding: 18px 26px;
-  font-size: 22px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  min-height: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  font-size: 23px;
 }
 
 .chat p b {
@@ -162,44 +177,51 @@
   font-weight: 500;
 }
 
-.chat label {
+.say {
+  flex: none;
+  font-size: 22px;
   display: flex;
   align-items: center;
   height: 52px;
-  margin-top: 16px;
+  margin-top: 14px;
   padding: 0 16px;
-  background: rgb(0 0 0 / 0.5);
-  box-shadow: inset 0 3px 6px rgb(0 0 0 / 0.7), 0 1px 0 rgb(255 255 255 / 0.12);
+  background: rgb(243 238 230 / 0.07);
 }
 
-.chat input {
+.say input {
   flex: 1;
   border: 0;
   outline: 0;
   background: none;
   color: inherit;
+  font: inherit;
 }
 
-.chat input::placeholder {
-  color: var(--dim);
+.say input::placeholder {
+  color: var(--soft);
 }
 
 .rules {
+  top: 200px;
+  left: 1412px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 34px 40px 42px;
+  gap: 10px;
+  width: 412px;
+  height: 796px;
+  padding: 20px 24px 24px;
 }
 
 .rules h2:not(:first-child) {
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .picker {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 38px;
+  background: rgb(243 238 230 / 0.07);
+  font-size: 34px;
 }
 
 .picker b {
@@ -213,22 +235,42 @@
   height: 60px;
 }
 
-.rules .invite {
+.picker button:hover,
+.rules button.invite:hover {
+  color: var(--amber);
+}
+
+.rules button.invite {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  height: 68px;
+  height: 64px;
   margin-top: 20px;
-  font-size: 24px;
+  background: rgb(243 238 230 / 0.09);
+  font-size: 26px;
 }
 
 .status {
   margin-top: auto;
-  font-size: 22px;
+  color: var(--soft);
+  font-size: 24px;
 }
 
-.rules .start {
-  height: 108px;
-  font-size: 48px;
+.rules button.start {
+  height: 118px;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: 50px;
+  font-weight: 600;
+  clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 0 100%);
+}
+
+.rules button.start:hover {
+  background: #f7ae2c;
+}
+
+.rules button.start:disabled {
+  background: rgb(243 238 230 / 0.12);
+  color: var(--soft);
 }

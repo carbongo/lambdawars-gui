@@ -1,127 +1,87 @@
-.menu {
-  padding: 48px 44px 0 64px;
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(8 8 7 / 0.94) 12%, rgb(8 8 7 / 0.72) 36%, transparent 62%);
 }
 
-.menu h1 {
-  margin: 0 0 38px;
-  font-size: 66px;
-  font-weight: 500;
+.head {
+  position: absolute;
+  top: 96px;
+  left: 108px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  color: var(--amber);
+}
+
+.head h1 {
+  margin: 0;
+  color: var(--bone);
+  font-size: 58px;
+  font-weight: 400;
   line-height: 1;
 }
 
-.menu .play {
+.menu {
+  position: absolute;
+  top: 230px;
+  left: 108px;
+  width: 600px;
+}
+
+.menu button {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  height: 164px;
-  margin-bottom: 34px;
-  padding: 0 38px;
-  font-size: 92px;
+  height: 90px;
+  padding: 0 34px 0 44px;
+  border-bottom: 1px solid var(--line);
+  font-size: 40px;
 }
 
-.play small {
-  font-size: 24px;
-  font-weight: 500;
-}
-
-.menu nav button {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-  width: 100%;
-  height: 116px;
-  padding-left: 14px;
-  border-top: 2px solid rgb(0 0 0 / 0.55);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
-  font-size: 42px;
+.menu button:hover {
+  background: rgb(243 238 230 / 0.08);
+  color: var(--amber);
 }
 
 .menu svg {
-  opacity: 0.4;
+  opacity: 0.35;
 }
 
-.menu nav button:hover {
-  background: linear-gradient(90deg, rgb(255 150 40 / 0.2), transparent);
-  color: var(--amber);
+.menu small {
+  color: var(--soft);
+  font-size: 24px;
 }
 
-button.tv,
-button.radio {
+.menu button.play,
+.menu button.play:hover {
+  height: 168px;
+  margin-bottom: 14px;
+  border: 0;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: 96px;
+  font-weight: 600;
+  clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%);
+}
+
+.menu button.play:hover {
+  background: #f7ae2c;
+}
+
+.play small {
+  color: inherit;
+  font-weight: 500;
+}
+
+.menu button.quit {
+  border: 0;
+  color: var(--soft);
+}
+
+.friends {
   position: absolute;
-  font-size: 32px;
-  line-height: 1.15;
-  text-align: left;
-}
-
-button.tv:hover,
-button.radio:hover {
-  color: var(--amber);
-}
-
-.tv small,
-.radio small {
-  display: block;
-  color: var(--amber);
-  font-size: 22px;
-}
-
-
-button.tv {
-  top: 556px;
-  left: 846px;
-  width: 350px;
-  height: 484px;
-  padding-top: 408px;
-}
-
-button.radio {
-  top: 596px;
-  left: 1306px;
-  width: 310px;
-  height: 308px;
-  padding-bottom: 220px;
-}
-
-.music,
-.volume,
-.quit {
-  position: absolute;
-}
-
-button.music {
-  top: 948px;
-  left: 1330px;
-  width: 84px;
-  height: 76px;
-  background-position: -1330px -948px;
-  background-size: 1920px 1080px;
-}
-
-.volume {
-  top: 952px;
-  left: 1471px;
-  width: 98px;
-  height: 98px;
-}
-
-.volume i {
-  position: absolute;
-  bottom: 50%;
-  left: calc(50% - 2px);
-  width: 4px;
-  height: 21px;
-  background: linear-gradient(#e6dcc8 14px, transparent 14px);
-  transform-origin: bottom;
-}
-
-button.quit {
-  top: 968px;
-  left: 1656px;
-  width: 148px;
-  height: 66px;
-}
-
-button.quit:hover {
-  background: rgb(255 120 80 / 0.18);
+  top: 60px;
+  right: 72px;
 }

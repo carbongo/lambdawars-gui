@@ -1,86 +1,117 @@
 .tabs {
   position: absolute;
-  top: 130px;
+  top: 128px;
   left: 96px;
   display: flex;
-  gap: 16px;
+  gap: 56px;
 }
 
-.tabs .tab {
+.tabs button {
   display: flex;
   align-items: center;
   gap: 14px;
-  height: 88px;
-  padding: 0 28px 8px;
-  color: var(--dim);
-  font-size: 28px;
+  height: 64px;
+  color: var(--soft);
+  font-size: 34px;
 }
 
-.tab svg {
-  opacity: 0.5;
+.tabs svg {
+  opacity: 0.6;
 }
 
-.tabs .on {
+.tabs button:hover {
   color: var(--bone);
 }
 
-button.card {
+.tabs button.on {
+  color: var(--bone);
+  box-shadow: inset 0 -4px 0 var(--amber);
+}
+
+.grid {
+  position: absolute;
+  top: 226px;
+  left: 96px;
+  display: grid;
+  grid-template: repeat(2, 1fr) / 700px 1fr 1fr;
+  gap: 20px;
+  width: 1728px;
+  height: 790px;
+}
+
+.few {
+  grid-template-columns: 1fr 1fr;
+}
+
+.grid button.card {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  height: 100%;
-  padding: 18px;
+  min-height: 0;
+  background: var(--panel);
   text-align: left;
 }
 
-.card i {
+.grid .card:first-child {
+  grid-row: span 2;
+}
+
+.grid .card:nth-child(4):last-child {
+  grid-column: span 2;
+}
+
+.shot {
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  box-shadow: 0 0 0 3px #0b0908, 0 1px 0 4px rgb(255 255 255 / 0.12);
 }
 
-.card img {
-  width: 100%;
-  height: 134%;
-  object-fit: cover;
-  filter: saturate(0.8) brightness(0.82);
-}
-
-.big img {
-  height: 100%;
-}
-
-.card:hover img {
-  filter: brightness(1.05);
-}
-
-.card span {
-  padding: 16px 8px 2px;
-  font-size: 24px;
-}
-
-.card small,
-.card b {
+.shot img {
   display: block;
+  width: 118%;
+  height: 142%;
+  margin: -4% -9%;
+  object-fit: cover;
 }
 
-.card small {
-  color: var(--amber);
-  font-size: 20px;
+.text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 20px;
+  padding: 16px 24px 20px;
 }
 
-.card b {
-  font-size: 32px;
+.text b {
+  font-size: 34px;
   font-weight: 500;
   line-height: 1.2;
 }
 
-.big b {
-  margin-bottom: 6px;
-  font-size: 58px;
+.text small {
+  color: var(--amber);
+  font-size: 22px;
 }
 
-.card:hover b {
-  color: var(--amber);
+.summary {
+  display: none;
+  width: 100%;
+  color: var(--soft);
+  font-size: 26px;
+}
+
+.card:first-child .summary {
+  display: block;
+}
+
+.card:first-child b {
+  font-size: 54px;
+}
+
+.card:first-child small {
+  font-size: 28px;
+}
+
+.grid button.card:hover {
+  outline: 4px solid var(--amber);
 }

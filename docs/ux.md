@@ -79,4 +79,4 @@ Graphics, Sound, Voice, Mouse, Keyboard, Gameplay. Each tab shows the few option
 
 ## Looks (`#/looks/<1-3>`)
 
-The new look on three screens at 16:9 (main menu, Play, hosting), side by side; open one, then arrow keys flip through them. Screens are loose steel plates, amber buttons and neon over a rendered wall; on the main menu the TV continues the campaign, the radio opens friends, the switch, knob and red button are music, volume and quit.
+The new look on three screens at 16:9 (main menu, Play, hosting), side by side; open one, then arrow keys flip through them. A real battle fills the main menu and stays, dimmed, behind the others; flat dark panels, one amber (`#e49812`), Chakra Petch. Play comes first, the Lambda mark is home.
