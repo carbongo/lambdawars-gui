@@ -1,24 +1,12 @@
-button.discord {
+.discord {
   display: flex;
-  flex: none;
   align-items: center;
-  gap: 16px;
-  width: 100%;
-  height: 72px;
-  padding: 0 24px;
-  background: var(--amber);
-  color: var(--ink);
-  font-size: 28px;
-  font-weight: 600;
+  gap: 12px;
+  height: 56px;
+  color: var(--soft);
+  font-size: 24px;
 }
 
-button.discord:hover {
-  background: #f7ae2c;
-}
-
-button.discord small {
-  color: inherit;
-  margin-left: auto;
-  font-size: 22px;
-  font-weight: 500;
+.discord:hover {
+  color: var(--amber);
 }

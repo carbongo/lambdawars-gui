@@ -9,11 +9,12 @@
   grid-template-columns: 1fr 1fr;
 }
 
+/* A mask clips every layer at once; overflow clips each on its own and leaves a 1px seam while they move. */
 .grid button.card {
   position: relative;
   display: flex;
   align-items: end;
-  overflow: hidden;
+  mask: linear-gradient(#000, #000);
   text-align: left;
   transition: transform 0.12s;
 }
@@ -22,8 +23,8 @@
   content: '';
   position: absolute;
   z-index: 2;
-  inset: 0;
-  box-shadow: inset 0 0 0 5px var(--amber);
+  inset: -2px;
+  box-shadow: inset 0 0 0 7px var(--amber);
   opacity: 0;
   transition: opacity 0.15s;
 }
@@ -49,7 +50,7 @@
   content: '';
   position: absolute;
   z-index: 1;
-  inset: 0;
+  inset: -2px;
   background: linear-gradient(transparent 42%, rgb(12 11 9 / 0.9));
 }
 
@@ -63,7 +64,7 @@
 .unit {
   right: 4%;
   bottom: 0;
-  width: 62%;
+  width: calc(62% * (1 + var(--taller) * 1.6));
   height: 92%;
   object-position: 60% 100%;
   transform-origin: 50% 100%;

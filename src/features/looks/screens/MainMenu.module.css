@@ -78,7 +78,7 @@
   --soft: rgb(243 238 230 / 0.75);
   position: absolute;
   right: var(--x);
-  bottom: 120px;
+  bottom: 48px;
   width: 560px;
 }
 
@@ -101,7 +101,7 @@
   white-space: nowrap;
 }
 
-.aside > button:not(:last-child):hover {
+.aside > button:hover {
   color: var(--amber);
 }
 
@@ -115,12 +115,11 @@
   text-overflow: ellipsis;
 }
 
-.aside > button:not(:last-child) small {
+.aside small {
   color: var(--soft);
   font-size: 21px;
 }
 
 .aside > :last-child {
-  width: 100%;
-  margin-top: 24px;
+  margin-top: 14px;
 }

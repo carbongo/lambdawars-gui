@@ -4,7 +4,6 @@ import { career } from '../../data/matches'
 import { friends, player } from '../../data/mock'
 import type { Person, Presence } from '../../data/types'
 import { cx } from '../../lib/cx'
-import { Discord } from './Discord'
 import { Scroll } from './kit'
 import { open } from './open'
 import s from './People.module.css'
@@ -54,7 +53,6 @@ export function People({ className }: { className?: string }) {
           </div>
         ))}
       </Scroll>
-      <Discord />
     </section>
   )
 }

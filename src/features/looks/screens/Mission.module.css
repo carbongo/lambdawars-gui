@@ -87,7 +87,7 @@
   z-index: 2;
   right: 56px;
   bottom: 100px;
-  width: 460px;
+  width: calc(460px * (1 + var(--taller) * 0.7));
   height: calc(640px * (1 + var(--taller)));
   object-fit: contain;
   object-position: 50% 100%;

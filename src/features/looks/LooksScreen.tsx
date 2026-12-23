@@ -6,8 +6,7 @@ import { Shell } from './Shell'
 import styles from './LooksScreen.module.css'
 import './fonts'
 
-const MARGIN = 96
-const WIDEST = 2330
+const CONTENT = 1728
 const isTyping = (el: EventTarget | null) => el instanceof Element && el !== document.body
 
 export function LooksScreen({ arg, playing, track }: { arg: string; playing: boolean; track?: string }) {
@@ -73,17 +72,16 @@ export function LooksScreen({ arg, playing, track }: { arg: string; playing: boo
   )
 }
 
-/** Screens are drawn for 1920 × 1080; other shapes get more width or height, never less. */
+/** Screens are drawn for 1920 × 1080; taller ones get more height, wider ones only more background. */
 const fitted = (width: number, height: number) => {
   const scale = Math.min(width / 1920, height / 1080)
   const [w, h] = [width / scale, height / scale]
-  const content = Math.min(w - 2 * MARGIN, WIDEST)
   return {
     width: w,
     height: h,
     transform: `scale(${scale})`,
-    '--w': `${content}px`,
-    '--x': `${(w - content) / 2}px`,
+    '--w': `${CONTENT}px`,
+    '--x': `${(w - CONTENT) / 2}px`,
     '--taller': h / 1080 - 1,
   } as CSSProperties
 }

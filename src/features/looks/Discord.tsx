@@ -1,5 +1,4 @@
 import { DiscordIcon } from '../../components/ui/DiscordIcon'
-import { discord } from '../../data/mock'
 import s from './Discord.module.css'
 
 const SERVER = '267398998506209280'
@@ -16,7 +15,7 @@ const openDiscord = async () => {
 export function Discord() {
   return (
     <button type="button" className={s.discord} title="Opens Discord in your browser" onClick={openDiscord}>
-      <DiscordIcon size={32} aria-hidden /> Join our community <small>{discord.online} there now</small>
+      <DiscordIcon size={28} aria-hidden /> Join us
     </button>
   )
 }
