@@ -1,0 +1,50 @@
+.play,
+.button,
+.feed,
+.quit {
+  position: absolute;
+  left: 120px;
+  width: 540px;
+}
+
+.play {
+  top: 268px;
+  height: 200px;
+}
+
+.scene .button,
+.button {
+  height: 88px;
+  background-size: 1920px 1080px;
+  opacity: 0;
+}
+
+.button:hover {
+  opacity: 1;
+}
+
+.play:hover,
+.quit:hover {
+  background: rgb(255 190 110 / 0.12);
+}
+
+.feed {
+  top: 590px;
+  left: 826px;
+  width: 500px;
+  font-size: 44px;
+  line-height: 1.15;
+}
+
+.feed small {
+  display: block;
+  color: var(--amber);
+  font-size: 24px;
+}
+
+.quit {
+  top: 836px;
+  left: 1528px;
+  width: 224px;
+  height: 88px;
+}

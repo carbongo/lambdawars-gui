@@ -27,6 +27,7 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Barlow (Fontsourc
 | `node scripts/shots.mjs [--sizes 4x3,16x9,16x10,21x9,32x9] [--frames N] [--eval js] route…` | headless screenshots (Chrome) of the dev server into `.shots/` |
 | `node scripts/perf.mjs [--url] route…` | whole-browser CPU per route, idle and with the pointer moving |
 | `node scripts/steam-events.mjs` | snapshots the game's Steam announcements into `events.json` (the store endpoint blocks browsers) |
+| `blender -b --factory-startup -P scripts/looks/render.py -- <assets> <out> <draft\|final> scene…` | renders the looks' scenes into `src/assets/looks`; `<assets>` holds Poly Haven (CC0) models, materials and HDRIs, one folder each |
 | `python3 scripts/units.py <folder with pak01_dir.vpk>` | builds `units.ts` and portraits from the game files (needs `vpk`, `srctools`, `Pillow`) |
 
 - Layout is designed at 1920×1080; `useUiScale` zooms up on larger screens, smaller screens reflow.

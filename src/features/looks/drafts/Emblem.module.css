@@ -1,0 +1,43 @@
+.menu {
+  position: absolute;
+  top: 150px;
+  left: 120px;
+  display: grid;
+  justify-items: start;
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 78px;
+  font-size: 40px;
+}
+
+.menu .play {
+  height: 170px;
+  color: var(--amber);
+  font-size: 150px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.menu .play:hover {
+  color: #ffc878;
+}
+
+.menu svg {
+  opacity: 0.45;
+}
+
+.status {
+  bottom: 110px;
+  left: 120px;
+}
+
+.quit {
+  position: absolute;
+  right: 120px;
+  bottom: 110px;
+  font-size: 28px;
+}

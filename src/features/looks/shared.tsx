@@ -1,25 +1,41 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { face } from '../../components/ui/logoShapes'
+import { cx } from '../../lib/cx'
+import { status } from './content'
+import s from './shared.module.css'
 
-type GoProps = { to?: string; className?: string; children: ReactNode; onPointerEnter?: () => void }
+type GoProps = { to?: string; className?: string; style?: CSSProperties; label?: string; children?: ReactNode }
 
-export function Go({ to, ...props }: GoProps) {
-  return <button type="button" onClick={() => to && (location.hash = `/${to}`)} {...props} />
+export function Go({ to, label, className, ...props }: GoProps) {
+  return <button type="button" aria-label={label} className={cx(s.go, className)} onClick={() => to && (location.hash = `/${to}`)} {...props} />
+}
+
+export function Scene({ image, children }: { image: string; children: ReactNode }) {
+  return (
+    <div className={s.scene}>
+      <img src={image} alt="" />
+      {children}
+    </div>
+  )
+}
+
+export function Status({ className }: { className?: string }) {
+  return (
+    <div className={cx(s.status, className)}>
+      {status.map(x => (
+        <Go key={x.label} to={x.to}>
+          <small>{x.label}</small>
+          {x.value}
+        </Go>
+      ))}
+    </div>
+  )
 }
 
 export function Mark({ size, className }: { size: number; className?: string }) {
   return (
     <svg width={size} height={size * 0.9} viewBox="20 0 670 600" className={className} role="img" aria-label="Lambda Wars">
       <path d={face} fill="currentColor" />
-    </svg>
-  )
-}
-
-export function Lambda({ size, className }: { size: number; className?: string }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 100 100" className={className} aria-hidden>
-      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" strokeWidth="9" />
-      <path d="M30 22h14l30 58H61L50 58 39 80H26l17-33-5-11h-8z" fill="currentColor" />
     </svg>
   )
 }

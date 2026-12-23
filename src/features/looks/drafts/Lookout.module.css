@@ -1,0 +1,36 @@
+.mark {
+  position: absolute;
+  top: 150px;
+  left: 120px;
+  color: var(--bone);
+}
+
+.menu {
+  position: absolute;
+  top: 380px;
+  left: 120px;
+  display: grid;
+  justify-items: start;
+}
+
+.menu button {
+  height: 72px;
+  font-size: 40px;
+}
+
+.menu .play {
+  height: 130px;
+  color: var(--amber);
+  font-size: 108px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.menu .play:hover {
+  color: #ffc878;
+}
+
+.status {
+  right: 110px;
+  bottom: 60px;
+}
