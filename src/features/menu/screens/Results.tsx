@@ -1,8 +1,9 @@
 import { Bot, Skull } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Avatar } from '../../../components/ui/Avatar'
 import { FactionEmblem } from '../../../components/ui/FactionEmblem'
 import { colourHex, mapById, modeById } from '../../../data/game'
+import { bestOf, creditsOf, hasZones, matesOf, type Credit } from '../../../data/awards'
 import { matchById, type Match, type MatchPlayer } from '../../../data/matches'
 import { recordingById } from '../../../data/recordings'
 import { when } from '../../../data/saves'
@@ -21,27 +22,12 @@ import p from '../panes.module.css'
 import s from './Results.module.css'
 
 const views = [
-  { id: 'summary', label: 'Summary' },
+  { id: 'lineup', label: 'Line-up' },
+  { id: 'players', label: 'Players' },
   { id: 'units', label: 'Units' },
   { id: 'time', label: 'Over time' },
 ] as const
 type View = (typeof views)[number]['id']
-
-const awards: { label: string; of: (p: MatchPlayer) => number }[] = [
-  { label: 'Most defeated', of: x => x.kills },
-  { label: 'Richest', of: x => x.collected },
-  { label: 'Biggest army', of: x => Math.max(...x.army) },
-  { label: 'Fewest losses', of: x => -x.lost },
-]
-
-function give(match: Match) {
-  const given = new Map<MatchPlayer, string>()
-  for (const a of awards) {
-    const best = match.players.toSorted((x, y) => a.of(y) - a.of(x))[0]
-    if (!given.has(best)) given.set(best, a.label)
-  }
-  return given
-}
 
 const format = new Intl.NumberFormat('en').format
 const called = (x: MatchPlayer) => (x.me ? 'You' : x.name)
@@ -49,10 +35,11 @@ const called = (x: MatchPlayer) => (x.me ? 'You' : x.name)
 export function Results({ arg }: { arg: string }) {
   const [id, who] = arg.split('/')
   const [match] = useState(() => (who ? recordingById(id) : matchById(id)))
-  const [view, setView] = useState<View>('summary')
+  const [view, setView] = useState<View>('lineup')
   const leave = arg.startsWith('now') ? () => visit('play', { replace: true }) : backTo(who ? `profile/${who}` : 'profile')
   const seen = match.players.find(x => (who ? x.name === who : x.me)) ?? match.players[0]
   const verdict = who ? `${who} ${seen.won ? 'won' : 'lost'}` : seen.won ? 'Victory' : 'Defeat'
+  const wide = view === 'lineup'
   const best = units.find(u => u.id === seen.built[0]?.unit)
   const setup = match.setup === 'FFA' ? (modeById(match.mode).teams ? 'Everyone alone' : 'Together') : match.setup
 
@@ -64,20 +51,27 @@ export function Results({ arg }: { arg: string }) {
         </p>
       </Head>
 
-      <section className={p.main}>
+      <section className={cx(p.main, wide && s.wide)}>
         <Tabs tabs={[...views]} value={view} onChange={setView} className={s.tabs} />
         <Swap id={view} rank={id => views.findIndex(v => v.id === id)} className={s.body}>
-          {shown => (shown === 'summary' ? <Summary match={match} seen={seen} /> : shown === 'units' ? <Armies match={match} seen={seen} /> : <OverTime match={match} seen={seen} />)}
+          {shown => {
+            const Panel = panels[shown]
+            return <Panel match={match} seen={seen} />
+          }}
         </Swap>
       </section>
 
-      <aside className={cx(p.side, s.side)}>
-        <img src={scene(`side-${seen.faction}`)} alt="" className={s.scene} />
-        {best && <img src={figure(best.id)} alt="" className={s.figure} />}
-        <div className={s.about}>
-          <small>{best ? `${called(seen)} made ${seen.built[0].count}` : who ? `${who}'s army` : 'Your army'}</small>
-          <h2>{best?.name ?? (seen.faction === 'rebels' ? 'Rebels' : 'Combine')}</h2>
-        </div>
+      <aside className={cx(p.side, s.side, wide && s.bare)}>
+        {!wide && (
+          <>
+            <img src={scene(`side-${seen.faction}`)} alt="" className={s.scene} />
+            {best && <img src={figure(best.id)} alt="" className={s.figure} />}
+            <div className={s.about}>
+              <small>{best ? `${called(seen)} made ${seen.built[0].count}` : who ? `${who}'s army` : 'Your army'}</small>
+              <h2>{best?.name ?? (seen.faction === 'rebels' ? 'Rebels' : 'Combine')}</h2>
+            </div>
+          </>
+        )}
         <div className={cx(p.foot, s.foot)}>
           <Plain label="Done" onClick={leave} />
           {who ? (
@@ -106,35 +100,101 @@ function Who({ player: x, award }: { player: MatchPlayer; award?: string }) {
 
 type Part = { match: Match; seen: MatchPlayer }
 
-function Summary({ match, seen }: Part) {
-  const given = give(match)
+const lying = new Set(['manhack', 'rollermine', 'scanner', 'clawscanner', 'mortar-synth', 'crab-synth'])
+
+/** Everyone is the unit they made most of those that stand up, no two alike. */
+function stand(line: MatchPlayer[]) {
+  const taken = new Set<string>()
+  return new Map(
+    line.map(x => {
+      const unit = x.built.find(b => !taken.has(b.unit) && !lying.has(b.unit))?.unit ?? (x.faction === 'rebels' ? 'rebel' : 'combine')
+      taken.add(unit)
+      return [x, unit]
+    }),
+  )
+}
+
+/** The team, or everyone when each played alone, with the best in the middle. */
+function LineUp({ match, seen }: Part) {
+  const mates = matesOf(match, seen)
+  const together = mates.length > 1
+  const line = together ? mates : match.players
+  const star = together ? bestOf(mates) : (match.players.find(x => x.won) ?? seen)
+  const rest = line.filter(x => x !== star)
+  const middle = Math.floor(rest.length / 2)
+  const order = [...rest.slice(0, middle), star, ...rest.slice(middle)]
+  const units = stand([star, ...rest])
+  const credits = creditsOf(match)
+  return (
+    <div className={s.lineup}>
+      <img src={scene(`lineup-${seen.faction}`)} alt="" className={s.scene} />
+      <ol className={cx(order.length > 5 && s.crowd)}>
+        {order.map((x, i) => (
+          <Standing key={i} player={x} unit={units.get(x)!} credit={credits.get(x)!} star={x === star && line.length > 1 ? (together ? 'MVP' : 'Winner') : undefined} />
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+function Standing({ player: x, unit, credit, star }: { player: MatchPlayer; unit: string; credit: Credit; star?: string }) {
+  return (
+    <li className={cx(star && s.star)}>
+      <img src={figure(unit)} alt="" />
+      <div>
+        {star && <small>{star}</small>}
+        <h2>
+          <i style={{ background: colourHex(x.colour) }} />
+          {x.ai || x.me ? called(x) : <ProfileLink name={x.name} />}
+        </h2>
+        {credit.title && <b>{credit.title}</b>}
+        <p>{credit.deed}</p>
+      </div>
+    </li>
+  )
+}
+
+function Players({ match, seen }: Part) {
+  const credits = creditsOf(match)
+  const zones = hasZones(match)
   const teams = [...new Set(match.players.map(x => x.team))].map(t => match.players.filter(x => x.team === t))
   return (
-    <Scroll>
+    <Scroll className={cx(!zones && s.zoneless)}>
       <div className={cx(s.row, s.titles)}>
         <span>Player</span>
-        <span>Points</span>
+        {zones && <span>Zones</span>}
+        <span>Defended</span>
         <span>Defeated</span>
-        <span>Lost</span>
-        <span>Requisition</span>
+        {zones && <span>Requisition</span>}
       </div>
       {teams.map((team, i) => (
         <div key={i} className={s.team}>
-          <h3>
-            {match.setup === 'FFA' ? 'Players' : `Team ${i + 1}`} {team[0].won && <b>Won</b>}
-          </h3>
+          {(teams.length > 1 || team[0].won) && (
+            <h3>
+              {teams.length === 1 ? 'Together' : `Team ${i + 1}`} {team[0].won && <b>Won</b>}
+            </h3>
+          )}
           {team.map((x, j) => (
             <div key={j} className={cx(s.row, x === seen && s.mine)}>
-              <Who player={x} award={given.get(x)} />
-              <b>{format(x.score)}</b>
-              <span>{x.kills}</span>
-              <span>{x.lost}</span>
-              <span>{format(x.collected)}</span>
+              <Who player={x} award={credits.get(x)!.title ?? credits.get(x)!.deed} />
+              {zones && <Count value={x.zones} note={`held ${x.held} min`} />}
+              <Count value={x.defended} />
+              <Count value={x.kills} note={`${x.lost} lost`} />
+              {zones && <Count value={x.collected} />}
             </div>
           ))}
         </div>
       ))}
     </Scroll>
+  )
+}
+
+function Count({ value, note }: { value: number; note?: string }) {
+  return (
+    <span>
+      {format(value)}
+      {note && <small>{note}</small>}
+    </span>
   )
 }
 
@@ -209,3 +269,5 @@ function OverTime({ match, seen }: Part) {
     </Scroll>
   )
 }
+
+const panels: Record<View, (part: Part) => ReactNode> = { lineup: LineUp, players: Players, units: Armies, time: OverTime }

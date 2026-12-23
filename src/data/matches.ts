@@ -1,5 +1,5 @@
 import type { Lobby } from '../features/lobby/model'
-import { colours, type ColourId, type ModeId } from './game'
+import { colours, modeById, type ColourId, type ModeId } from './game'
 import { player } from './mock'
 import { units, type UnitFaction } from './units'
 
@@ -12,9 +12,15 @@ export interface MatchPlayer {
   colour: ColourId
   team: number
   won: boolean
-  score: number
   kills: number
   lost: number
+  /** zones captured, none in modes without them */
+  zones: number
+  /** the longest any of them was held, in minutes */
+  held: number
+  /** attacks stopped at own or a teammate's zones and buildings */
+  defended: number
+  healed: number
   buildings: number
   collected: number
   spent: { units: number; buildings: number; upgrades: number }
@@ -69,6 +75,8 @@ export function match(id: string, daysAgo: number, mode: ModeId, map: string, se
     const army = Array.from({ length: minutes + 1 }, (_, m) =>
       Math.round(Math.max(0, Math.min(60, m * 2.4 * skill + Math.cos(m / 3 + i) * 5 - (m > minutes * 0.75 && !won ? (m - minutes * 0.75) * 6 : 0)))),
     )
+    const caution = rnd()
+    const zoned = modeById(mode).teams
     const spentUnits = Math.round(minutes * 95 * skill)
     return {
       name: s.me ? player.name : s.name,
@@ -79,9 +87,12 @@ export function match(id: string, daysAgo: number, mode: ModeId, map: string, se
       colour: s.me ? 'orange' : others[(i * 5) % others.length].id,
       team: s.team,
       won,
-      score: Math.round(minutes * 120 * skill + rnd() * 400),
       kills: built.reduce((a, b) => a + b.count, 0) + Math.round(rnd() * 20 * skill),
       lost: built.reduce((a, b) => a + b.lost, 0),
+      zones: zoned ? Math.round(1 + minutes * (0.1 + (1 - caution) * 0.25)) : 0,
+      held: zoned ? Math.round(minutes * (0.2 + caution * 0.5)) : 0,
+      defended: Math.round(minutes * (0.1 + caution * 0.6)),
+      healed: (built.find(b => b.unit === 'rebel-medic')?.count ?? 0) * 4,
       buildings: Math.round(4 + minutes * 0.4 * skill),
       collected: Math.round(minutes * 140 * skill),
       spent: { units: spentUnits, buildings: Math.round(spentUnits * 0.45), upgrades: Math.round(spentUnits * 0.18 * rnd()) },

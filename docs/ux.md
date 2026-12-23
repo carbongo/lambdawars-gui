@@ -36,4 +36,4 @@ References: Half-Life 2's menu and Combine terminals for the look, Civilization 
 | Profile | `profile` or `profile/<name>` | "My profile" or "<name>'s profile"; card on the left: time played, games, wins, favourite faction, for others a Steam link; recent games open their results from that player's side; recorded ones have Watch. A player's name opens it in friends, game setup, Watch and results |
 | Loading | `loading/<start>` | full screen: map with spots, players by team, tips, progress |
 | In the game | `game/<start>` | a game shot; Esc opens the pause menu: Resume, Save and Load (solo only), Settings, Give up, Leave |
-| Results | `results/<id>` | Summary (winner, awards, players), Units, Over time |
+| Results | `results/<id>` | Line-up: your team (everyone when each played alone) as units, the MVP or winner larger in the middle. Players: zones, defended, defeated, requisition; Overrun has no zones or requisition. Units, Over time. No points: everyone gets one credit, a title when nobody did better, else the deed itself. MVP counts defending, zones, fighting and gathering the same |

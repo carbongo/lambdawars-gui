@@ -25,9 +25,121 @@
   overflow: clip;
 }
 
+.wide {
+  width: var(--w);
+}
+
+.lineup {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.lineup::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(transparent 38%, rgb(12 11 9 / 0.88) 64%, rgb(12 11 9 / 0.97) 80%);
+}
+
+.lineup ol {
+  position: absolute;
+  z-index: 2;
+  inset: 28px 28px 100px;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lineup li {
+  display: flex;
+  flex: 0 1 380px;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  text-align: center;
+}
+
+.lineup li.star {
+  flex-basis: 480px;
+}
+
+.lineup .crowd li.star {
+  flex: 0 0 340px;
+}
+
+.lineup img:not(.scene) {
+  flex: 0 1 auto;
+  align-self: center;
+  max-width: 170%;
+  height: 74%;
+  min-height: 0;
+  margin-bottom: -56px;
+  object-fit: contain;
+  object-position: 50% 100%;
+  mask: linear-gradient(#000 74%, transparent 91%);
+}
+
+.lineup .star img {
+  height: 100%;
+}
+
+.lineup li > div {
+  position: relative;
+  flex: none;
+  height: 132px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.lineup .star > div {
+  height: 176px;
+}
+
+.lineup small {
+  color: #ffc04d;
+  font-size: 26px;
+}
+
+.lineup h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 4px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.lineup .star h2 {
+  font-size: 46px;
+}
+
+.lineup h2 i {
+  width: 6px;
+  height: 0.8em;
+  outline: 1px solid rgb(243 238 230 / 0.3);
+}
+
+.lineup b {
+  color: var(--amber);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.lineup p {
+  margin: 0;
+  text-wrap: balance;
+  color: var(--soft);
+}
+
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 130px 130px 100px 150px;
+  grid-template-columns: minmax(0, 1fr) 140px 130px 130px 160px;
   align-items: center;
   height: 78px;
   padding: 0 28px;
@@ -39,8 +151,15 @@
   text-align: right;
 }
 
-.row > b {
-  font-weight: 600;
+.zoneless .row {
+  grid-template-columns: minmax(0, 1fr) 160px 160px;
+}
+
+.row > span > small {
+  display: block;
+  color: var(--soft);
+  font-size: 19px;
+  line-height: 1.1;
 }
 
 .titles {
@@ -203,7 +322,12 @@ i.upgrades {
   overflow: hidden;
 }
 
-.side::before {
+.bare {
+  top: auto;
+  background: none;
+}
+
+.side:not(.bare)::before {
   content: '';
   position: absolute;
   z-index: 1;
