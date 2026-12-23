@@ -36,8 +36,8 @@
 .setup {
   top: 180px;
   left: 96px;
-  width: 1060px;
-  height: 516px;
+  width: 1096px;
+  height: 476px;
 }
 
 .tabs {
@@ -73,12 +73,12 @@
 
 .body {
   position: relative;
-  height: 440px;
+  height: 400px;
   overflow: clip;
 }
 
 .seats {
-  height: 396px;
+  height: 356px;
 }
 
 .row {
@@ -252,8 +252,8 @@
 
 .chat,
 .friends {
-  top: 716px;
-  height: 308px;
+  top: 676px;
+  height: 280px;
 }
 
 .friends {
@@ -264,12 +264,12 @@
 .chat {
   position: absolute;
   left: 96px;
-  width: 630px;
+  width: 650px;
 }
 
 .friends {
-  left: 746px;
-  width: 410px;
+  left: 766px;
+  width: 426px;
 }
 
 .friends h3 {
@@ -319,9 +319,9 @@
 
 .map {
   top: 180px;
-  left: 1176px;
-  width: 648px;
-  height: 844px;
+  left: 1212px;
+  width: 612px;
+  height: 776px;
 }
 
 .ground {
@@ -330,16 +330,16 @@
 
 .ground img {
   display: block;
-  width: 648px;
-  height: 648px;
+  width: 612px;
+  height: 612px;
 }
 
 .about {
   display: flex;
   justify-content: space-between;
-  height: 80px;
+  height: 64px;
   padding: 0 28px;
-  line-height: 80px;
+  line-height: 64px;
 }
 
 .about h2 {
@@ -366,11 +366,11 @@
   justify-content: center;
   align-items: flex-start;
   width: 100%;
-  height: 116px;
+  height: 100px;
   padding: 0 36px 0 28px;
   background: var(--amber);
   color: var(--ink);
-  font-size: 48px;
+  font-size: 44px;
   font-weight: 600;
   line-height: 1.1;
   clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 0 100%);

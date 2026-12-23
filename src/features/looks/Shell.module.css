@@ -120,18 +120,13 @@
   position: absolute;
   z-index: 2;
   right: 96px;
-  bottom: 0;
+  bottom: 48px;
   display: flex;
   align-items: center;
   gap: 12px;
   height: 56px;
   color: rgb(243 238 230 / 0.75);
   font-size: 24px;
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.raised {
-  transform: translateY(-48px);
 }
 
 .song:hover {

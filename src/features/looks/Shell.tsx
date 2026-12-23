@@ -101,7 +101,7 @@ export function Shell({ index, playing, track }: { index: number; playing?: bool
             ))}
           </header>
           <Corner home={home} talking={talking} unread={unread} onTalk={() => talk(!talking)} onQuit={() => setLeaving(true)} />
-          <Song track={track} home={home} />
+          <Song track={track} />
           {talking && <Talk title="Global chat" hint="Message everyone" focused className={cx(s.talk, home && s.low)} lines={lines} onSay={onSay} />}
           {leaving && <Quitting onClose={() => setLeaving(false)} />}
         </div>
@@ -131,11 +131,11 @@ function Corner({ home, talking, unread, onTalk, onQuit }: CornerProps) {
   )
 }
 
-function Song({ track, home }: { track?: string; home: boolean }) {
+function Song({ track }: { track?: string }) {
   const musicon = useSettings().values.musicon !== false
   const Icon = musicon ? Music : VolumeX
   return (
-    <button type="button" className={cx(s.song, home && s.raised)} title={musicon ? 'Turn music off' : 'Turn music on'} onClick={() => settings.set({ musicon: !musicon })}>
+    <button type="button" className={s.song} title={musicon ? 'Turn music off' : 'Turn music on'} onClick={() => settings.set({ musicon: !musicon })}>
       {musicon ? (track ?? 'Music') : 'Music off'} <Icon size={24} aria-hidden />
     </button>
   )
