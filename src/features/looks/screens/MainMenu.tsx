@@ -19,7 +19,6 @@ const when = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: '
 export function MainMenu() {
   return (
     <>
-      <div className={s.shade} />
       <div className={s.head}>
         <Mark size={84} />
         <h1>Lambda Wars</h1>

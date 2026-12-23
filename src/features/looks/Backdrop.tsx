@@ -17,7 +17,8 @@ export function Backdrop({ dim, playing }: { dim: boolean; playing?: boolean }) 
 
   return (
     <div className={cx(s.backdrop, dim && s.dim)} aria-hidden>
-      {playing === undefined ? <img src={poster} alt="" /> : <video ref={ref} src={video} poster={poster} muted loop playsInline />}
+      {playing === undefined ? <img src={poster} alt="" className={s.picture} /> : <video ref={ref} className={s.picture} src={video} poster={poster} muted loop playsInline />}
+      <div className={s.shade} />
     </div>
   )
 }
