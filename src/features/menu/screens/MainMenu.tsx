@@ -29,9 +29,6 @@ export function MainMenu() {
       </div>
       <nav className={s.menu}>
         <PlayButton />
-        <button type="button" className={s.resume} onClick={open('mission/sp_radio_tower')}>
-          Continue <small>Radio Tower</small>
-        </button>
         {items.map(({ label, to, icon: Icon }) => (
           <button key={to} type="button" onClick={open(to)}>
             {label} <Icon size={30} aria-hidden />

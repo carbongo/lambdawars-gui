@@ -14,8 +14,8 @@ const guests: Record<string, (Occupant | undefined)[]> = {
     { id: 'eli', name: 'Eli', faction: 'rebels', colour: 'green', ready: true },
     undefined,
     { id: 'breen', name: 'Breen', faction: 'combine', colour: 'blue', ready: true },
-    { id: 'ai1', name: 'AI', ai: 'normal', faction: 'combine', colour: 'purple', ready: true },
-    { id: 'ai2', name: 'AI', ai: 'hard', faction: 'combine', colour: 'sky', ready: true },
+    { id: 'ai1', name: 'AI', ai: 'normal', faction: 'random', colour: 'purple', ready: true },
+    { id: 'ai2', name: 'AI', ai: 'hard', faction: 'random', colour: 'sky', ready: true },
   ],
   overrun: [
     { id: 'alyx', name: 'Alyx', faction: 'rebels', colour: 'gold', ready: true },
