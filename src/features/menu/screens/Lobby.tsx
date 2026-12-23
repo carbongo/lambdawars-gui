@@ -1,5 +1,5 @@
 import { Bot, Check, Ellipsis, Eye, Map, Plus, Users } from 'lucide-react'
-import { use, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { use, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Avatar } from '../../../components/ui/Avatar'
 import { FactionEmblem } from '../../../components/ui/FactionEmblem'
 import { access, colourHex, communityMaps, difficulties, factions, mapById, maps, modeById, modes, type Access, type GameMap, type ModeId, type Rule } from '../../../data/game'
@@ -126,6 +126,8 @@ function Players({ lobby, hovered, onHover }: Part & { hovered?: string; onHover
     if (hovered && !pointed.current) list.current?.querySelector(`[data-slot="${hovered}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }, [hovered])
 
+  const paired = lobby.slots.some((x, i) => i > 0 && x.team === lobby.slots[i - 1].team)
+
   return (
     <>
       <div className={cx(s.row, s.titles)}>
@@ -138,11 +140,11 @@ function Players({ lobby, hovered, onHover }: Part & { hovered?: string; onHover
       </div>
       <div ref={list} className={s.seats} onPointerEnter={() => (pointed.current = true)} onPointerLeave={() => (pointed.current = false)}>
         <Scroll>
-          {lobby.slots.map(slot => (
+          {lobby.slots.map((slot, i) => (
             <div
               key={slot.id}
               data-slot={slot.id}
-              className={cx(s.row, slot.occupant?.id === me.id && s.mine, hovered === slot.id && s.lit)}
+              className={cx(s.row, paired && i > 0 && slot.team !== lobby.slots[i - 1].team && s.next, slot.occupant?.id === me.id && s.mine, hovered === slot.id && s.lit)}
               onPointerEnter={() => onHover(slot.id)}
               onPointerLeave={() => onHover()}
             >
@@ -283,42 +285,57 @@ function Rules({ lobby }: Part) {
     const next = modeById(id)
     game.dispatch({ type: 'mode', mode: id, map: next.maps(map) ? map.id : maps.find(next.maps)!.id })
   }
-  return (
+  const pictures = pool.map(m => (
+    <button key={m.id} type="button" className={cx(s.map, m.id === lobby.map && s.picked)} onClick={() => game.dispatch({ type: 'map', map: m.id })}>
+      <img src={m.image} alt="" />
+      {m.name} {m.author && <small>by {m.author}</small>}
+    </button>
+  ))
+  const wide = mode.rules.length > 4
+  const options = (
+    <>
+      <Option title="Mode">
+        <Drop label="Mode" value={mode.name}>
+          {modes.map(m => (
+            <button key={m.id} type="button" onClick={() => pickMode(m.id)}>
+              {m.name}
+            </button>
+          ))}
+        </Drop>
+        {!wide && <p className={s.summary}>{mode.summary}</p>}
+      </Option>
+      {mode.teams && (
+        <Option title="Teams">
+          <Choice options={map.setups.map(id => ({ id, label: id === 'FFA' ? 'Alone' : id }))} value={lobby.setup} onChange={setup => game.dispatch({ type: 'setup', setup })} />
+        </Option>
+      )}
+      {!lobby.offline && (
+        <Option title="Who can join" broad>
+          <Choice options={access.map(a => ({ id: a.id, label: a.name }))} value={lobby.access} onChange={a => game.dispatch({ type: 'access', access: a as Access })} />
+        </Option>
+      )}
+      <RuleList rules={mode.rules} lobby={lobby} />
+    </>
+  )
+
+  return wide ? (
+    <Scroll className={s.wide}>
+      {pictures}
+      {options}
+    </Scroll>
+  ) : (
     <div className={s.rules}>
-      <Scroll className={s.maps}>
-        {pool.map(m => (
-          <button key={m.id} type="button" className={cx(m.id === lobby.map && s.picked)} onClick={() => game.dispatch({ type: 'map', map: m.id })}>
-            <img src={m.image} alt="" />
-            {m.name} {m.author && <small>by {m.author}</small>}
-          </button>
-        ))}
-      </Scroll>
-      <Scroll className={s.options}>
-        <h2>Mode</h2>
-        <div>
-          <Drop label="Mode" value={mode.name}>
-            {modes.map(m => (
-              <button key={m.id} type="button" onClick={() => pickMode(m.id)}>
-                {m.name}
-              </button>
-            ))}
-          </Drop>
-          <p className={s.summary}>{mode.summary}</p>
-        </div>
-        {mode.teams && (
-          <>
-            <h2>Teams</h2>
-            <Choice options={map.setups.map(id => ({ id, label: id === 'FFA' ? 'Alone' : id }))} value={lobby.setup} onChange={setup => game.dispatch({ type: 'setup', setup })} />
-          </>
-        )}
-        {!lobby.offline && (
-          <>
-            <h2>Who can join</h2>
-            <Choice options={access.map(a => ({ id: a.id, label: a.name }))} value={lobby.access} onChange={a => game.dispatch({ type: 'access', access: a as Access })} />
-          </>
-        )}
-        <RuleList rules={mode.rules} lobby={lobby} />
-      </Scroll>
+      <Scroll className={s.maps}>{pictures}</Scroll>
+      <Scroll className={s.options}>{options}</Scroll>
+    </div>
+  )
+}
+
+function Option({ title, broad, children }: { title: string; broad?: boolean; children: ReactNode }) {
+  return (
+    <div className={cx(s.option, broad && s.broad)}>
+      <h2>{title}</h2>
+      {children}
     </div>
   )
 }
@@ -363,8 +380,7 @@ function RuleList({ rules, lobby }: Part & { rules: Rule[] }) {
     const value = lobby.rules[rule.id]
     const set = (v: string) => game.dispatch({ type: 'rule', id: rule.id, value: v })
     return (
-      <div key={rule.id}>
-        <h2>{rule.label}</h2>
+      <Option key={rule.id} title={rule.label}>
         {rule.options.length > 3 ? (
           <Drop label={rule.label} value={rule.options.find(o => o.value === value)!.label}>
             {rule.options.map(o => (
@@ -376,7 +392,7 @@ function RuleList({ rules, lobby }: Part & { rules: Rule[] }) {
         ) : (
           <Choice options={rule.options.map(o => ({ id: o.value, label: o.label }))} value={value} onChange={set} />
         )}
-      </div>
+      </Option>
     )
   })
 }
