@@ -1,10 +1,12 @@
-import { Factory, Heart, Swords, Users as People, Zap } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { Volume2, Users as People } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { FactionEmblem } from '../../../components/ui/FactionEmblem'
-import { units, type Unit, type UnitFaction } from '../../../data/units'
+import { units, voices, type Unit, type UnitFaction } from '../../../data/units'
+import { inMode, statOf, type GuideMode, type Stat } from '../../../data/unitStats'
 import { cx } from '../../../lib/cx'
+import { hush, speak } from '../../../lib/sounds'
 import { Head } from '../Head'
-import { Scroll } from '../kit'
+import { Choice, Scroll } from '../kit'
 import { visit } from '../open'
 import { figure, scene } from '../pictures'
 import { Swap } from '../Swap'
@@ -15,18 +17,32 @@ import s from './Units.module.css'
 const order: UnitFaction[] = ['rebels', 'combine']
 const names = { rebels: 'Rebels', combine: 'Combine' }
 const colours: Record<string, string> = { Requisition: '#ff8a4c', Scrap: '#c9b48a', Power: '#7cc4ff' }
-const strongest = Math.max(...units.map(u => u.health))
-const fastest = Math.max(...units.map(u => u.speed ?? 0))
-const pace = (speed: number) => (speed > 300 ? 'Very fast' : speed > 240 ? 'Fast' : speed > 180 ? 'Normal' : 'Slow')
+const modes: { id: GuideMode; label: string }[] = [
+  { id: 'standard', label: 'Standard' },
+  { id: 'overrun', label: 'Overrun' },
+]
+const stats: { id: Stat; label: string; unit?: string }[] = [
+  { id: 'health', label: 'Health' },
+  { id: 'damage', label: 'Damage' },
+  { id: 'speed', label: 'Speed' },
+  { id: 'rate', label: 'Fire rate', unit: '/s' },
+  { id: 'vision', label: 'Vision' },
+  { id: 'range', label: 'Range' },
+]
 
 const pick = (id: string) => visit(`units/${id}`, { replace: true })
-const roster = (f: UnitFaction) => units.filter(u => u.faction === f)
 
 export function Units({ arg }: { arg: string }) {
-  const unit = units.find(u => u.id === arg) ?? units[0]
+  const [mode, setMode] = useState<GuideMode>('standard')
+  const here = units.flatMap(u => inMode(u, mode) ?? [])
+  const roster = (f: UnitFaction) => here.filter(u => u.faction === f)
+  const base = units.find(u => u.id === arg) ?? units[0]
+  const unit = here.find(u => u.id === base.id) ?? roster(base.faction)[0]
   return (
     <>
-      <Head title="Unit guide" parent="factions" />
+      <Head title="Unit guide" parent="factions">
+        <Choice options={modes} value={mode} onChange={id => setMode(id as GuideMode)} />
+      </Head>
       <section className={s.roster}>
         <Tabs
           className={s.tabs}
@@ -38,7 +54,7 @@ export function Units({ arg }: { arg: string }) {
           {shown => (
             <div className={s.grid}>
               {roster(shown).map(u => (
-                <button key={u.id} type="button" className={cx(u === unit && s.picked)} onClick={() => pick(u.id)}>
+                <button key={u.id} type="button" className={cx(u.id === unit.id && s.picked)} onClick={() => pick(u.id)}>
                   <img src={u.portrait} alt="" /> <span>{u.name}</span>
                 </button>
               ))}
@@ -49,46 +65,35 @@ export function Units({ arg }: { arg: string }) {
 
       <section className={s.facts}>
         <dl>
-          <Fact icon={<Heart size={26} aria-hidden />} label="Health" share={unit.health / strongest}>
-            {unit.health}
-          </Fact>
-          {unit.speed && (
-            <Fact icon={<Zap size={26} aria-hidden />} label="Speed" share={unit.speed / fastest}>
-              {pace(unit.speed)}
-            </Fact>
-          )}
-          {unit.attack && (
-            <Fact icon={<Swords size={26} aria-hidden />} label="Attack">
-              {unit.attack}
-            </Fact>
-          )}
-          <Fact icon={<Factory size={26} aria-hidden />} label="Made at">
-            {unit.producedAt.join(', ')}
-          </Fact>
+          {stats.map(stat => (
+            <Bar key={stat.id} {...stat} {...statOf(unit, stat.id)} usual={statOf(units.find(u => u.id === unit.id)!, stat.id).value} />
+          ))}
+          <div className={s.word}>
+            <dt>Armour</dt>
+            <dd>{unit.armour}</dd>
+          </div>
+          <div className={s.word}>
+            <dt>Made at</dt>
+            <dd>{unit.producedAt.join(', ')}</dd>
+          </div>
         </dl>
         <Matchup title="Good against" ids={unit.strongAgainst} />
         <Matchup title="Watch out for" ids={unit.weakAgainst} />
       </section>
 
-      <Portrait key={unit.id} unit={unit} />
+      <Portrait key={unit.id} unit={unit} overrun={mode === 'overrun'} />
     </>
   )
 }
 
-function Fact({ icon, label, share, children }: { icon: ReactNode; label: string; share?: number; children: ReactNode }) {
+function Bar({ label, unit, value, share, usual }: { label: string; unit?: string; value?: number; share: number; usual?: number }) {
   return (
-    <div>
-      <dt>
-        {icon} {label}
-      </dt>
-      <dd>
-        {children}
-        {share !== undefined && (
-          <i>
-            <u style={{ width: `${Math.max(4, share * 100)}%` }} />
-          </i>
-        )}
-      </dd>
+    <div className={cx(value !== usual && s.differs)}>
+      <dt>{label}</dt>
+      <dd>{value ? <>{value}{unit && <small> {unit}</small>}</> : value === 0 ? 'Touch' : '–'}</dd>
+      <i>
+        <u style={{ width: `${share * 100}%` }} />
+      </i>
     </div>
   )
 }
@@ -113,18 +118,37 @@ function Matchup({ title, ids }: { title: string; ids: string[] }) {
 
 const floats = new Set(['scanner', 'clawscanner', 'manhack', 'mortar-synth', 'crab-synth', 'rollermine'])
 
-function Portrait({ unit }: { unit: Unit }) {
+function useVoice(unit: Unit) {
+  const [talking, setTalking] = useState(false)
+  const last = useRef('')
+  useEffect(() => hush, [])
+  const talk = async () => {
+    const lines = voices[unit.voice].filter(l => l !== last.current)
+    const line = lines[Math.floor(Math.random() * lines.length)]
+    last.current = line
+    setTalking(true)
+    await speak(line)
+    if (last.current === line) setTalking(false)
+  }
+  return { talking, talk }
+}
+
+function Portrait({ unit, overrun }: { unit: Unit; overrun: boolean }) {
+  const { talking, talk } = useVoice(unit)
   return (
     <aside className={cx(p.side, s.portrait)}>
       <img src={scene(`side-${unit.faction}`)} alt="" className={s.scene} />
       <img src={figure(unit.id)} alt="" className={cx(s.figure, floats.has(unit.id) && s.floats)} />
+      <button type="button" className={cx(s.talk, talking && s.talking)} aria-label={`Hear ${unit.name}`} onClick={talk}>
+        <Volume2 size={30} aria-hidden />
+      </button>
       <div className={s.about}>
         <small>{unit.role}</small>
         <h2>{unit.name}</h2>
-        <p className={s.cost}>
+        <p className={cx(s.cost, overrun && s.differs)}>
           {Object.entries(unit.cost).map(([name, n]) => (
             <span key={name}>
-              <b style={{ color: colours[name] }}>{n}</b> {name}
+              <b style={{ color: colours[name] }}>{n}</b> {name === 'Kills' && n === 1 ? 'Kill' : name}
             </span>
           ))}
           <span>

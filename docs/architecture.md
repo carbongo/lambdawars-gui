@@ -8,9 +8,9 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Chakra Petch (Fon
 | other `src/features/<area>` | logic without looks: lobby (reducer, `current.ts` the game being set up, `useRunning` its timers, status), settings (options, keys, store), workshop (store), play (modes), factions, events |
 | `src/components/ui` | Avatar, FactionEmblem, DiscordIcon, `toast()` |
 | `src/assets/figures`, `src/assets/modes` | units cut out and places in one colour ([pictures](pictures.md)) |
-| `src/data` | mocks and the seam the game bridge replaces: `game.ts` (modes, rules, factions, maps with start spots, community maps), `lobbies.ts`, `missions.ts`, `units.ts`, `tips.ts`, `matches.ts`, `saves.ts`, `recordings.ts` (matches to watch), `session.ts` (what is being loaded or played), `workshop.ts`, `emojis.ts` (the game's emojis and their codes), `events.json`, `art.ts`, `music.ts` |
+| `src/data` | mocks and the seam the game bridge replaces: `game.ts` (modes, rules, factions, maps with start spots, community maps), `lobbies.ts`, `missions.ts`, `units.ts` (generated), `unitStats.ts` (bars, Overrun), `tips.ts`, `matches.ts`, `saves.ts`, `recordings.ts` (matches to watch), `session.ts` (what is being loaded or played), `workshop.ts`, `emojis.ts` (the game's emojis and their codes), `events.json`, `art.ts`, `music.ts` |
 | `src/hooks` | useMusic, useUiSounds, useArrowNavigation, useIdle, usePageActive |
-| `public/music`, `public/sfx` | the game's menu playlist and menu sounds |
+| `public/music`, `public/sfx` | the game's menu playlist, menu sounds and unit lines (`sfx/units`, loaded when played) |
 
 ## Routing
 
@@ -31,7 +31,7 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Chakra Petch (Fon
 | `node scripts/shots.mjs [--sizes 4x3,16x9,16x10,21x9,32x9] [--frames N] [--eval js] route…` | headless screenshots (Chrome) of the dev server into `.shots/` |
 | `node scripts/perf.mjs [--url] route…` | whole-browser CPU per route, idle and with the pointer moving |
 | `node scripts/steam-events.mjs` | snapshots the game's Steam announcements into `events.json` (the store endpoint blocks browsers) |
-| `python3 scripts/units.py <folder with pak01_dir.vpk>` | builds `units.ts` and portraits from the game files (needs `vpk`, `srctools`, `Pillow`) |
+| `python3 scripts/units.py <Lambda Wars folder>` | builds `units.ts`, portraits and unit lines from the game files (needs `Pillow`, `ffmpeg`) |
 
 - Music and UI sounds start on the first input (autoplay policy); volumes come from settings. Music fades out during loading and play, and whenever the window is hidden or unfocused (`usePageActive`).
 

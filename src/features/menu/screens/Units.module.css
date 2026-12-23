@@ -103,32 +103,42 @@
 
 .facts dl {
   display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 58px;
   align-content: start;
-  grid-auto-rows: 56px;
+  gap: 0 32px;
   margin: 0;
-  font-size: 24px;
+  font-size: 22px;
+  line-height: 1.2;
 }
 
 .facts dl > div {
   display: grid;
-  grid-template-columns: 160px 1fr;
-  align-items: center;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  align-items: baseline;
+  column-gap: 12px;
 }
 
 .facts dt {
-  display: flex;
-  align-items: center;
-  gap: 14px;
   color: var(--soft);
+  white-space: nowrap;
 }
 
 .facts dd {
   margin: 0;
-  line-height: 1.15;
+  font-weight: 600;
+  text-align: right;
+}
+
+.facts dd small {
+  color: var(--soft);
+  font-size: 18px;
+  font-weight: 400;
 }
 
 .facts i {
-  display: block;
+  grid-column: 1 / -1;
   height: 6px;
   margin-top: 6px;
   background: rgb(243 238 230 / 0.15);
@@ -137,7 +147,20 @@
 .facts u {
   display: block;
   height: 100%;
+  background: rgb(243 238 230 / 0.75);
+  transition: width 0.25s ease-out;
+}
+
+.facts .differs dd {
+  color: var(--amber);
+}
+
+.facts .differs u {
   background: var(--amber);
+}
+
+.facts .word dd {
+  line-height: 1.1;
 }
 
 .matchup h3 {
@@ -209,6 +232,29 @@
   object-position: 50% 50%;
 }
 
+.talk {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 330px;
+}
+
+.talk svg {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+
+.talk:hover svg {
+  opacity: 1;
+}
+
+.talking svg {
+  color: var(--amber);
+  opacity: 1;
+}
+
 .about {
   position: absolute;
   z-index: 1;
@@ -252,6 +298,10 @@
 
 .cost b {
   font-weight: 600;
+}
+
+.cost.differs b {
+  color: var(--amber);
 }
 
 .about ul {

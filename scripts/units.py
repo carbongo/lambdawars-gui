@@ -1,34 +1,52 @@
-# pip install vpk srctools Pillow
-"""Extract Rebel and Combine unit data and portraits from an installed Lambda Wars.
+"""Extract Rebel and Combine unit data, portraits and voice lines from an installed Lambda Wars.
 
-Usage: python scripts/units.py <game folder (the one holding pak01_dir.vpk)>
-Writes src/data/units.ts, and src/assets/units/<id>.png.
+Usage: python3 scripts/units.py <Lambda Wars folder>
+Writes src/data/units.ts, src/assets/units/<id>.png and public/sfx/units/<line>.ogg. Needs Pillow and ffmpeg.
 """
+import array
 import ast
-import io
 import re
+import shutil
+import subprocess
 import sys
 import warnings
 from pathlib import Path
 
-import vpk
 from PIL import Image
-from srctools.vtf import VTF
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'render'))
+from game import Game, texture  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_TS = ROOT / 'src/data/units.ts'
 OUT_IMG = ROOT / 'src/assets/units'
+OUT_SFX = ROOT / 'public/sfx/units'
 PORTRAIT_MAX = 256
 PNG_BUDGET = 40_000
 
 FACTIONS = {'rebels': 'FactionRebelsInfo', 'combine': 'FactionCombineInfo'}
-RESOURCE_LABELS = {'requisition': 'Requisition', 'power': 'Power', 'scrap': 'Scrap'}
+RESOURCE_LABELS = {'requisition': 'Requisition', 'power': 'Power', 'scrap': 'Scrap', 'kills': 'Kills'}
 SKIP_ABILITIES = {
     'cancel', 'attackmove', 'holdposition', 'patrol', 'garrison', 'ungarrisonall', 'mountturret',
     'noattack', 'allowattack', 'rallypoint', 'switch_formation',
 }
 # The game names both Partisans the same.
 NAME_OVERRIDES = {'unit_rebel_partisan_molotov': 'Partisan (Molotov)'}
+# Bullet damage lives in the game's C++ code (hl2wars_gamerules.cpp, AddAmmoType).
+AMMO_DAMAGE = {'smg1': 4, 'pistol': 5, 'ar2': 8}
+# A beam that deals its damage every 0.1 s.
+BEAMS = {'stalker': dict(damage=1, rate=10)}
+ARMOUR_WORDS = {'light': 'Light', 'medium': 'Medium', 'heavy': 'Heavy', 'synth': 'Synth', 'creature': 'Creature',
+                'metal': 'Metal', 'mechanic': 'Machine'}
+# Units drawn as women in scripts/render/pictures.py.
+WOMEN = {'rebel-scout', 'rebel-saboteur', 'rebel-medic'}
+# These say nothing when selected in the game, so they get the noises they make in a fight.
+NOISES = {
+    'manhack': ['npc/manhack/mh_blade_snick1.wav', 'npc/manhack/bat_away.wav', 'npc/manhack/grind1.wav'],
+    'rollermine': [f'npc/roller/mine/rmine_{n}.wav' for n in ('chirp_quest1', 'chirp_answer1', 'taunt1', 'taunt2')],
+}
+RADIO_CLICK = re.compile(r'/vo/(on|off)\d')
+LOUDNESS, PEAK = -19, -1.5
 # Attribute names that classify a unit's body rather than its attack.
 ARMOUR = {'light', 'medium', 'heavy', 'large', 'creature', 'synth', 'metal', 'mechanic', 'building', 'defence'}
 # Hand-written: the game has no role field.
@@ -89,6 +107,8 @@ def literal(node):
             return literal(node.args[0])
         if isinstance(node, ast.Call) and getattr(node.func, 'id', '') == 'SubMenu':
             return {k.arg: literal(k.value) for k in node.keywords}
+        if isinstance(node, ast.Call) and (base_name(node.func) or '').endswith('Field'):
+            return next((literal(k.value) for k in node.keywords if k.arg == 'value'), None)
         return None
 
 
@@ -138,11 +158,11 @@ def collect(src, path, registry):
 
 
 class Model:
-    def __init__(self, pak):
+    def __init__(self, game):
         self.classes = {}
-        for f in pak:
+        for f in game.packs[0].files:
             if f.startswith(('python/wars_game/', 'python/core/')) and f.endswith('.py'):
-                collect(pak.get_file(f).read().decode('utf-8', 'replace'), f, self.classes)
+                collect(game.read(f).decode('utf-8', 'replace'), f, self.classes)
         self.infos, self.entities = {}, {}
         for group in self.classes.values():
             for c in group:
@@ -191,25 +211,63 @@ def first_costs(costs):
     return {RESOURCE_LABELS.get(r, r.title()): n for r, n in costs or []}
 
 
-def attacks_of(model, unit_cls, attrs, nested):
+def ability_attack(model, unit_cls):
+    """The attack of a unit whose class says `attacks = SomeAttack`."""
+    node = next((s.value for s in unit_cls.node.body if isinstance(s, ast.Assign)
+                 and getattr(s.targets[0], 'id', '') == 'attacks'), None)
+    name = base_name(node) if isinstance(node, ast.Name) else None
+    if not name:
+        entity = model.entities.get(model.resolve(unit_cls)[0].get('cls_name'))
+        name = 'MolotovAttack' if entity and 'Molotov' in entity.name else None
+    attack = name and model.lookup(name)
+    if not attack:
+        return None
+    attrs, _ = model.resolve(attack)
+    speed = next((s.value for s in attack.node.body if isinstance(s, ast.Assign)
+                  and getattr(s.targets[0], 'id', '') == 'attackspeed'), None)
+    if isinstance(speed, ast.Attribute):
+        attrs['attackspeed'] = model.resolve(model.lookup(speed.value.id))[0][speed.attr]
+    return attrs
+
+
+def rate_of(a):
+    """Shots per second, pauses between bursts included."""
+    gap = a.get('attackspeed')
+    if not gap:
+        return None
+    if a.get('usesbursts'):
+        burst, rest = (a['minburst'] + a['maxburst']) / 2, (a['minresttime'] + a['maxresttime']) / 2
+        return burst / (burst * gap + rest)
+    return 1 / gap
+
+
+def ammo_damage(game, weapon):
+    script = game.folder / f'lambdawars/scripts/{weapon}.txt'
+    ammo = re.search(r'"primary_ammo"\s+"([^"]+)"', script.read_text('latin1'))
+    return AMMO_DAMAGE.get(ammo[1].lower()) if ammo else None
+
+
+def attacks_of(game, model, unit_cls, attrs, nested):
     out = []
+
+    def add(kind, a, damage):
+        out.append(dict(kind=kind, damage=damage or None, range=a.get('maxrange'), rate=rate_of(a),
+                        attributes=a.get('attributes') or []))
+
     for wname in attrs.get('weapons') or []:
         w = model.entities.get(wname)
-        if not w:
-            continue
-        _, wn = model.resolve(w)
-        p = wn.get('AttackPrimary')
+        p = w and model.resolve(w)[1].get('AttackPrimary')
         if p:
             pa, _ = model.resolve(p)
-            out.append(dict(kind='weapon', weapon=wname, damage=pa.get('damage'), range=pa.get('maxrange'),
-                            rate=pa.get('attackspeed'), attributes=pa.get('attributes') or []))
+            add(wname, pa, pa.get('damage') or ammo_damage(game, wname))
     for key in ('AttackMelee', 'AttackRange'):
         a = nested.get(key)
         if a:
             aa, _ = model.resolve(a)
             if aa.get('damage'):
-                out.append(dict(kind=key, damage=aa.get('damage'), range=aa.get('maxrange'),
-                                rate=aa.get('attackspeed'), attributes=aa.get('attributes') or []))
+                add(key, aa, aa['damage'])
+    if not out and (a := ability_attack(model, unit_cls)):
+        add('ability', a, a.get('damage'))
     return out
 
 
@@ -271,24 +329,56 @@ def walk_faction(model, faction_cls):
     return units, producers
 
 
-def portrait(pak, image_name, dest):
-    image_name = re.sub(r'\.vmt$', '', image_name.lower())
-    for suffix in ('',):
-        path = f'materials/{image_name}{suffix}.vtf'
-        try:
-            data = pak.get_file(path).read()
-        except KeyError:
-            continue
-        img = VTF.read(io.BytesIO(data)).get().to_PIL().convert('RGBA')
-        bbox = img.getchannel('A').getbbox()
-        if bbox:
-            img = img.crop(bbox)
-        img.thumbnail((PORTRAIT_MAX, PORTRAIT_MAX), Image.LANCZOS)
-        img.save(dest, optimize=True)
-        if dest.stat().st_size > PNG_BUDGET:
-            img.quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG).save(dest, optimize=True)
-        return True
-    return False
+def portrait(game, image_name, dest):
+    data = game.read(f"materials/{re.sub(r'[.]vmt$', '', image_name.lower())}.vtf")
+    if not data:
+        return False
+    img = texture(data)
+    bbox = img.getchannel('A').getbbox()
+    if bbox:
+        img = img.crop(bbox)
+    img.thumbnail((PORTRAIT_MAX, PORTRAIT_MAX), Image.LANCZOS)
+    img.save(dest, optimize=True)
+    if dest.stat().st_size > PNG_BUDGET:
+        img.quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG).save(dest, optimize=True)
+    return True
+
+
+def sound_scripts(game):
+    text = re.sub(r'//.*', '', (game.folder / 'lambdawars/scripts/unit_sounds.txt').read_text('latin1'))
+    blocks = re.findall(r'"([^"]+)"\s*\{((?:[^{}]|\{[^{}]*\})*)\}', text)
+    return {name.lower(): [w.lower().replace('\\', '/').lstrip(')*#@>^<!') for w in re.findall(r'"wave"\s+"([^"]+)"', body)]
+            for name, body in blocks}
+
+
+def voice(uid, attrs, scripts):
+    """What the unit says when it is selected, sent somewhere or told to attack."""
+    end = '_f' if uid in WOMEN else ''
+    waves = NOISES.get(uid) or [w for order in ('select', 'move', 'attack')
+                                for w in scripts.get(attrs.get(f'sound_{order}{end}') or '', [])]
+    return list(dict.fromkeys(w for w in waves if not RADIO_CLICK.search('/' + w)))
+
+
+def line_name(wave):
+    parts = [p for p in wave.removesuffix('.wav').split('/') if p not in ('npc', 'vo')]
+    return '-'.join(parts).replace('_', '-')
+
+
+def write_line(game, wave):
+    """Saves a line at the same loudness as every other one."""
+    data = game.read(f'sound/{wave}')
+    if not data:
+        return False
+    raw = ['-f', 's16le', '-ar', '22050', '-ac', '1']
+    ffmpeg = ['ffmpeg', '-v', 'error', '-y']
+    samples = array.array('h', subprocess.run([*ffmpeg, '-i', '-', *raw, '-'], input=data, capture_output=True, check=True).stdout)
+    peak = max(map(abs, samples))
+    loud = [x * x for x in samples if abs(x) > peak / 50]
+    gain = min(10 ** (LOUDNESS / 20) * 32768 / (sum(loud) / len(loud)) ** 0.5, 10 ** (PEAK / 20) * 32768 / peak)
+    subprocess.run([*ffmpeg, *raw, '-i', '-', '-c:a', 'libopus', '-b:a', '40k', '-map_metadata', '-1',
+                    OUT_SFX / f'{line_name(wave)}.ogg'],
+                   input=array.array('h', (int(x * gain) for x in samples)).tobytes(), check=True)
+    return True
 
 
 def ts_id(name):
@@ -300,20 +390,12 @@ def camel(s):
     return parts[0] + ''.join(p.title() for p in parts[1:])
 
 
-def plain_range(units):
-    if units is None:
-        return None
-    if units <= 100:
-        return 'melee'
-    return 'short' if units < 600 else 'medium' if units < 900 else 'long'
-
-
 def main():
     warnings.filterwarnings('ignore', category=SyntaxWarning)
-    game = Path(sys.argv[1])
-    pak = vpk.open(str(game / 'pak01_dir.vpk'))
-    model = Model(pak)
-    tokens = load_tokens(game / 'resource/lambdawars_english.txt')
+    game = Game(sys.argv[1])
+    model = Model(game)
+    scripts = sound_scripts(game)
+    tokens = load_tokens(game.folder / 'lambdawars/resource/lambdawars_english.txt')
     mods = modifiers(model)
 
     def loc(key):
@@ -321,7 +403,42 @@ def main():
             return tokens.get(key[1:].lower())
         return key
 
+    def abilities_of(attrs):
+        found = []
+        for a in ability_names(attrs.get('abilities')):
+            if a not in SKIP_ABILITIES and not a.startswith(('destroyhq_', 'build_')):
+                ac, aa, _ = model.info(a)
+                if not ac or '/buildings/' in ac.path or a == 'menuup':
+                    continue
+                label = loc(aa.get('displayname'))
+                label = label and label.rstrip('.')
+                if label and label not in found:
+                    found.append(label)
+        return found
+
+    def made_at(buildings):
+        return sorted({loc(model.info(b)[1].get('displayname')) for b in buildings} - {None})
+
+    def stats(attrs, producers, costs):
+        entity = model.entities.get(attrs.get('cls_name'))
+        speed = attrs.get('maxspeed') or entity and model.resolve(entity)[0].get('maxspeed')
+        return dict(cost=costs, population=attrs.get('population', 1), health=attrs.get('health'),
+                    speed=speed, vision=attrs.get('viewdistance'), abilities=abilities_of(attrs), producedAt=made_at(producers))
+
+    def in_overrun(name, usual):
+        """What differs in Overrun, or None when the unit cannot be had there."""
+        c, attrs, _ = model.info(f'overrun_{name}')
+        shops = [b for b in ('overrun_build_reb_hq', 'overrun_build_comb_hq')
+                 if f'overrun_{name}' in ability_names(model.info(b)[1].get('abilities'))]
+        if not c or not shops:
+            return None
+        there = stats(attrs, shops, {RESOURCE_LABELS[r]: n for r, n in attrs.get('costs')})
+        return {k: v for k, v in there.items() if v != usual[k]}
+
     OUT_IMG.mkdir(parents=True, exist_ok=True)
+    shutil.rmtree(OUT_SFX, ignore_errors=True)
+    OUT_SFX.mkdir(parents=True)
+    said = {}
     units = []
     for faction, fcls in FACTIONS.items():
         names, producers = walk_faction(model, fcls)
@@ -331,28 +448,19 @@ def main():
             if not display or name not in producers:
                 continue
             uid = ts_id(name)
-            if not portrait(pak, attrs.get('image_name', ''), OUT_IMG / f'{uid}.png'):
+            if not portrait(game, attrs.get('image_name', ''), OUT_IMG / f'{uid}.png'):
                 print('no portrait for', name, file=sys.stderr)
                 continue
-            abil = []
-            for a in ability_names(attrs.get('abilities')):
-                if a not in SKIP_ABILITIES and not a.startswith(('destroyhq_', 'build_')):
-                    ac, aa, _ = model.info(a)
-                    if not ac or '/buildings/' in ac.path or a == 'menuup':
-                        continue
-                    label = loc(aa.get('displayname'))
-                    label = label and label.rstrip('.')
-                    if label and label not in abil:
-                        abil.append(label)
-            body = [a for a in attrs.get('attributes') or [] if a in ARMOUR]
+            lines = voice(uid, attrs, scripts)
+            for wave in lines:
+                if wave not in said:
+                    said[wave] = write_line(game, wave)
+            usual = stats(attrs, producers[name], first_costs(attrs.get('costs')))
             units.append(dict(
-                key=name, id=uid, name=display, faction=faction,
-                description=loc(attrs.get('description')),
-                armour=body, cost=first_costs(attrs.get('costs')),
-                population=attrs.get('population', 1), health=attrs.get('health'),
-                speed=attrs.get('maxspeed'), abilities=abil,
-                producedAt=sorted({loc(model.info(b)[1].get('displayname')) for b in producers[name]} - {None}),
-                attacks=attacks_of(model, c, attrs, nested),
+                usual, id=uid, name=display, faction=faction, description=loc(attrs.get('description')),
+                armour=[a for a in attrs.get('attributes') or [] if a in ARMOUR],
+                attacks=attacks_of(game, model, c, attrs, nested),
+                overrun=in_overrun(name, usual), voice=[line_name(w) for w in lines if said[w]],
             ))
 
     for u in units:
@@ -375,23 +483,20 @@ def main():
             u['weakAgainst'] = weak
             hand.append(u['id'])
     write_ts(units, sorted(set(hand)))
-    for u in units:
-        print(u['faction'], u['id'], u['name'], u['cost'], u['population'], u['health'], u['speed'],
-              [(a.get('weapon') or a['kind'], a['damage'], a['range'], a['attributes']) for a in u['attacks']],
-              u['armour'], u['producedAt'], u['abilities'], 'S:', u['strongAgainst'], 'W:', u['weakAgainst'],
-              file=sys.stderr)
 
 
-def attack_summary(u):
-    atk = next((a for a in u['attacks'] if a['range'] and a['range'] > 100), None) or \
-        next((a for a in u['attacks']), None)
+def main_attack(u):
+    """The weapon the unit holds: the last one it is given, or the one that reaches furthest."""
+    weapons = [a for a in u['attacks'] if a['kind'].startswith(('weapon', 'wars_weapon'))]
+    atk = weapons[-1] if weapons else max(u['attacks'], key=lambda a: a['range'] or 0, default=None)
     if not atk:
         return None
-    rng = plain_range(atk['range'] or 0)
-    text = 'Melee' if rng == 'melee' else f'Ranged, {rng} range'
-    if atk['damage']:
-        text += f", {js(atk['damage'])} damage per hit"
-    return text
+    shown = {**atk, **BEAMS.get(u['id'], {})}
+    return {k: round(shown[k], 2) for k in ('damage', 'rate', 'range') if shown[k] is not None}
+
+
+def armour_word(u):
+    return next((word for key, word in ARMOUR_WORDS.items() if key in u['armour']), None)
 
 
 def js(v):
@@ -402,6 +507,8 @@ def js(v):
     if isinstance(v, list):
         return '[' + ', '.join(js(x) for x in v) + ']'
     if isinstance(v, dict):
+        if not v:
+            return '{}'
         return '{ ' + ', '.join(f'{k if re.match(r"^[A-Za-z_]\w*$", k) else js(k)}: {js(x)}' for k, x in v.items()) + ' }'
     return 'undefined'
 
@@ -428,24 +535,37 @@ def write_ts(units, hand):
         '  cost: Record<string, number>',
         '  population: number',
         '  health: number',
-        '  attack?: string',
-        '  /** game units per second */',
-        '  speed?: number',
+        "  /** rate: hits per second; range and vision: the game's own distance units */",
+        '  attack?: { damage?: number; rate?: number; range: number }',
+        '  armour: string',
+        '  speed: number',
+        '  vision: number',
         '  abilities: string[]',
         '  producedAt: string[]',
         '  strongAgainst: string[]',
         '  weakAgainst: string[]',
         '  portrait: string',
+        '  /** key in `voices` */',
+        '  voice: string',
+        '  /** what differs in Overrun; missing when the unit cannot be had there */',
+        "  overrun?: Partial<Pick<Unit, 'cost' | 'population' | 'health' | 'speed' | 'vision' | 'abilities' | 'producedAt'>>",
         '}',
         '',
-        'export const units: Unit[] = [',
     ]
+    voices = {}
+    for u in units:
+        u['voice'] = voices.setdefault(tuple(u['voice']), u['id'])
+    lines += ['/** What a unit says: files in public/sfx/units. */', 'export const voices: Record<string, string[]> = {']
+    lines += [f'  {js(key)}: {js(list(said))},' for said, key in voices.items()]
+    lines += ['}', '', 'export const units: Unit[] = [']
     for u in units:
         role = ROLES.get(u['id'], 'Infantry')
         fields = dict(id=u['id'], name=u['name'], faction=u['faction'], role=role,
                       description=u['description'] or '', cost=u['cost'], population=u['population'],
-                      health=u['health'], attack=attack_summary(u), speed=u['speed'], abilities=u['abilities'],
-                      producedAt=u['producedAt'], strongAgainst=u['strongAgainst'], weakAgainst=u['weakAgainst'])
+                      health=u['health'], attack=main_attack(u), armour=armour_word(u), speed=u['speed'],
+                      vision=u['vision'], abilities=u['abilities'],
+                      producedAt=u['producedAt'], strongAgainst=u['strongAgainst'], weakAgainst=u['weakAgainst'],
+                      voice=u['voice'], overrun=u['overrun'])
         lines.append('  {')
         for k, v in fields.items():
             if v is not None:
