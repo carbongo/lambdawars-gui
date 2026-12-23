@@ -1,6 +1,6 @@
 import { settings } from '../features/settings/store'
 
-const SOUNDS = { hover: 0.03, click: 0.045, report: 0.8, respond: 0.8, pulse: 0.42 }
+const SOUNDS = { hover: 0.03, click: 0.045, report: 0.8, respond: 0.8, pulse: 0.58 }
 export type Sound = keyof typeof SOUNDS
 
 let ctx: AudioContext | undefined
@@ -40,7 +40,7 @@ function source(name: Sound) {
 
 export const playSound = (name: Sound) => source(name)?.start()
 
-export const PULSE = 1.3
+export const PULSE = 1.6
 let pulse: { since: number; node?: AudioBufferSourceNode } | undefined
 
 /** How far into a pulse the sound is, in seconds. */
@@ -55,7 +55,7 @@ function sound() {
   pulse.node.start(0, pulsePhase())
 }
 
-/** Beeps until stopped. It loops inside the audio itself, so it keeps time while the window is in the background. */
+/** Sounds until stopped. It loops inside the audio itself, so it keeps time while the window is in the background. */
 export function startPulse() {
   pulse = { since: performance.now() }
   sound()
