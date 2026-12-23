@@ -26,7 +26,7 @@ References: Half-Life 2's menu and Combine terminals for the look, Civilization 
 | Campaign | `mission/<id>` | mission list with added player missions, story, goals with progress, difficulty with a line each, Continue / Start over |
 | Saved games | `saves` | shot, mission or map, difficulty, when |
 | Guide | `factions` | Rebels and Combine side by side: pitch, three play-style traits; opens the unit guide |
-| Unit guide | `units/<id>` | every unit; cost, stats, abilities, good against / watch out for, from the game files |
+| Unit guide | `units/<id>` | every unit; cost, bars with exact numbers, armour, abilities, good against / watch out for, from the game files. Standard / Overrun switch: units missing in Overrun leave, what differs is amber. Pressing the picture plays one of the unit's lines, never the same twice in a row |
 | Watch | `watch/<everyone or yours>/<id>` | recorded matches as fixtures (who vs whom); friends first, newest or most liked, search, mode filter, likes. Results stay hidden until Reveal. Beside the list: the map with start spots, players by team with faction. Sharing with everyone and like counts need a service the replay system (`lambdawars/replay-system`) does not have; it saves on the host's computer |
 | Watching | `game/watch-<id>` | play and pause (Space), time, speed, free camera or a player's view, fog of war, Leave (Esc): the controls of the replay system |
 | News | `events/<id>` | opened from the main menu's latest news; the game's Steam announcements; the list stays beside the article; its picture is shown whole over a blurred copy of itself |

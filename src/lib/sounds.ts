@@ -18,27 +18,56 @@ export function unlockSounds() {
   setVolume()
   settings.subscribe(setVolume)
   for (const name of Object.keys(SOUNDS) as Sound[])
-    fetch(`${import.meta.env.BASE_URL}sfx/${name}.ogg`)
-      .then(r => r.arrayBuffer())
-      .then(data => ctx!.decodeAudioData(data))
-      .then(buffer => {
-        buffers.set(name, buffer)
-        if (name === 'pulse') sound()
-      })
+    load(name).then(buffer => {
+      buffers.set(name, buffer)
+      if (name === 'pulse') sound()
+    })
 }
+
+const load = (path: string) =>
+  fetch(`${import.meta.env.BASE_URL}sfx/${path}.ogg`)
+    .then(r => r.arrayBuffer())
+    .then(data => ctx!.decodeAudioData(data))
 
 function source(name: Sound) {
   const buffer = buffers.get(name)
-  if (!ctx || !buffer) return
+  return buffer && wire(buffer, SOUNDS[name])
+}
+
+function wire(buffer: AudioBuffer, volume: number) {
+  if (!ctx) return
   const node = ctx.createBufferSource()
   const gain = ctx.createGain()
-  gain.gain.value = SOUNDS[name]
+  gain.gain.value = volume
   node.buffer = buffer
   node.connect(gain).connect(out)
   return node
 }
 
 export const playSound = (name: Sound) => source(name)?.start()
+
+let speaking: { node?: AudioBufferSourceNode } | undefined
+
+export function hush() {
+  speaking?.node?.stop()
+  speaking = undefined
+}
+
+/** Says a unit's line, cutting off the one before; resolves when it ends. */
+export async function speak(line: string) {
+  hush()
+  if (!ctx) return
+  const turn: typeof speaking = (speaking = {})
+  const buffer = await load(`units/${line}`)
+  if (speaking !== turn) return
+  const node = wire(buffer, SOUNDS.report)
+  if (!node) return
+  turn.node = node
+  await new Promise(done => {
+    node.onended = done
+    node.start()
+  })
+}
 
 export const PULSE = 1.6
 let pulse: { since: number; node?: AudioBufferSourceNode } | undefined

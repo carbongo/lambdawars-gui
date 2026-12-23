@@ -184,6 +184,10 @@
   font-size: 21px;
 }
 
+.scene header .choice button {
+  padding: 0 22px;
+}
+
 .scene .choice button:hover {
   color: var(--bone);
 }
