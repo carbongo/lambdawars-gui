@@ -1,40 +1,22 @@
-.units, .symbols, .poster, .tinted, .plan {
+.picture {
   position: absolute;
   inset: 0;
   overflow: hidden;
 }
 
-.units::after, .poster::after, .tinted::after, .plan::after {
+.picture::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 42%, rgb(12 11 9 / 0.88));
+  background: linear-gradient(transparent 42%, rgb(12 11 9 / 0.9));
 }
 
-.units > img, .poster > img, .tinted > img:first-child, .plan > img, .plan > svg, .symbol {
-  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-:hover > * > .symbol:not(.ghost), :hover > .units > img {
-  transform: scale(1.06);
-}
-
-.symbol, .plan > svg {
-  transform-origin: 50% 0;
-}
-
-:not(:first-child):is(:hover, :focus-visible) > * > .symbol:not(.ghost),
-:not(:first-child):is(:hover, :focus-visible) > .plan > svg {
-  transform: scale(0.76);
-}
-
-/* Units */
-.units {
-  background: radial-gradient(circle at 68% 34%, var(--colour), color-mix(in srgb, var(--colour) 34%, #11110f) 78%);
-}
-
-.units > img {
+.unit, .back {
   position: absolute;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.unit {
   right: 4%;
   bottom: 0;
   width: 62%;
@@ -44,44 +26,34 @@
   transform-origin: 50% 100%;
 }
 
-/* Symbols */
-.symbols {
-  background: linear-gradient(160deg, var(--colour), color-mix(in srgb, var(--colour) 55%, #11110f));
+:is(:hover, :focus-visible) > * > .unit {
+  transform: scale(1.07);
 }
 
-.symbol {
-  position: absolute;
-  inset: 13% 0 auto;
-  width: 46%;
-  height: 46%;
-  margin: auto;
-  color: #fff;
-  object-fit: contain;
+:is(:hover, :focus-visible) > * > .back {
+  transform: translateX(-2.5%);
 }
 
-.symbol.ghost {
-  inset: -20% -30% auto auto;
-  width: 100%;
-  height: 130%;
-  opacity: 0.07;
+.army {
+  background:
+    radial-gradient(60% 55% at 64% 40%, color-mix(in oklch, var(--colour) 62%, white), transparent),
+    linear-gradient(color-mix(in srgb, var(--colour) 38%, #11110f), var(--colour) 45%, color-mix(in srgb, var(--colour) 40%, #11110f));
 }
 
-/* Posters and tinted shots */
-.poster > img, .tinted > img:first-child {
-  position: absolute;
-  top: -6%;
-  left: -9%;
-  width: 118%;
-  height: 112%;
+.army > .back {
+  inset: 0 -4%;
+  width: 108%;
+  height: 100%;
   object-fit: cover;
+  object-position: 50% 22%;
 }
 
-:hover > .poster > img, :hover > .tinted > img:first-child, :hover > .plan > img {
-  transform: scale(1.05);
-}
-
-.poster::after {
-  background: linear-gradient(transparent 25%, rgb(12 11 9 / 0.72) 62%, rgb(12 11 9 / 0.94));
+.battlefield > .back {
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  filter: blur(3px) brightness(0.72) contrast(1.1);
 }
 
 .wash {
@@ -91,79 +63,25 @@
   mix-blend-mode: color;
 }
 
-.tinted > img:first-child {
-  filter: brightness(0.8) contrast(1.1);
-}
-
 .wash::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--colour) 45%, transparent);
+  background: color-mix(in srgb, var(--colour) 40%, transparent);
 }
 
-.tinted .symbol {
-  z-index: 1;
+.emblem {
+  background: linear-gradient(150deg, var(--colour), color-mix(in srgb, var(--colour) 45%, #11110f));
 }
 
-.wash {
-  transition: opacity 0.35s;
-}
-
-:hover > .tinted > .wash {
-  opacity: 0.25;
-}
-
-/* Battle plans */
-.plan {
-  background: #14140f;
-}
-
-.plan > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1) sepia(0.35) brightness(0.5) contrast(1.15);
-}
-
-.plan > svg {
-  position: absolute;
-  z-index: 1;
-  inset: 4% 4% 24%;
-  width: 92%;
-  height: 72%;
-  fill: none;
-  stroke-width: 1.8;
-}
-
-.own { fill: var(--amber); }
-.foe { fill: #e2553a; }
-.line { stroke: var(--amber); }
-.foeline { stroke: #e2553a; }
-
-.ring, .flag {
-  stroke: var(--amber);
-  stroke-width: 1.4;
-}
-
-.ring {
-  stroke-dasharray: 4 3;
-}
-
-.line > path:first-child, .foeline > path:first-child {
-  stroke-dasharray: 1;
-}
-
-:hover > .plan > svg path:first-child {
-  animation: draw 0.7s ease-out;
-}
-
-@keyframes draw {
-  from { stroke-dashoffset: 1; }
+.emblem > .back {
+  inset: -14% -6% auto auto;
+  width: 84%;
+  height: 118%;
+  object-fit: contain;
+  opacity: 0.2;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .units > img, .poster > img, .tinted > img:first-child, .plan > img, .plan > svg, .symbol { transition: none; }
+  .unit, .back { transition: none; }
 }
