@@ -4,6 +4,7 @@ import { Avatar } from '../../../components/ui/Avatar'
 import { FactionEmblem } from '../../../components/ui/FactionEmblem'
 import { colourHex, mapById, modeById } from '../../../data/game'
 import { matchById, type Match, type MatchPlayer } from '../../../data/matches'
+import { recordingById } from '../../../data/recordings'
 import { when } from '../../../data/saves'
 import { units } from '../../../data/units'
 import { cx } from '../../../lib/cx'
@@ -13,6 +14,7 @@ import { Head } from '../Head'
 import { Choice, Scroll } from '../kit'
 import { backTo, open, visit } from '../open'
 import { figure, scene } from '../pictures'
+import { ProfileLink } from '../ProfileLink'
 import { Swap } from '../Swap'
 import { Tabs } from '../Tabs'
 import p from '../panes.module.css'
@@ -45,16 +47,18 @@ const format = new Intl.NumberFormat('en').format
 const called = (x: MatchPlayer) => (x.me ? 'You' : x.name)
 
 export function Results({ arg }: { arg: string }) {
-  const [match] = useState(() => matchById(arg))
+  const [id, who] = arg.split('/')
+  const [match] = useState(() => (who ? recordingById(id) : matchById(id)))
   const [view, setView] = useState<View>('summary')
-  const leave = arg.startsWith('now') ? () => visit('play', { replace: true }) : backTo('profile')
-  const me = match.players.find(x => x.me)!
-  const best = units.find(u => u.id === me.built[0]?.unit)
+  const leave = arg.startsWith('now') ? () => visit('play', { replace: true }) : backTo(who ? `profile/${who}` : 'profile')
+  const seen = match.players.find(x => (who ? x.name === who : x.me)) ?? match.players[0]
+  const verdict = who ? `${who} ${seen.won ? 'won' : 'lost'}` : seen.won ? 'Victory' : 'Defeat'
+  const best = units.find(u => u.id === seen.built[0]?.unit)
   const setup = match.setup === 'FFA' ? (modeById(match.mode).teams ? 'Everyone alone' : 'Together') : match.setup
 
   return (
     <>
-      <Head title={<h1 className={cx(s.verdict, match.won && s.won)}>{match.won ? 'Victory' : 'Defeat'}</h1>} onBack={leave}>
+      <Head title={<h1 className={cx(s.verdict, seen.won && s.won)}>{verdict}</h1>} onBack={leave}>
         <p className={s.meta}>
           {modeById(match.mode).name} · {setup} · {mapById(match.map).name} · {match.minutes} min · {when(match.date)}
         </p>
@@ -63,20 +67,24 @@ export function Results({ arg }: { arg: string }) {
       <section className={p.main}>
         <Tabs tabs={[...views]} value={view} onChange={setView} className={s.tabs} />
         <Swap id={view} rank={id => views.findIndex(v => v.id === id)} className={s.body}>
-          {shown => (shown === 'summary' ? <Summary match={match} /> : shown === 'units' ? <Armies match={match} /> : <OverTime match={match} />)}
+          {shown => (shown === 'summary' ? <Summary match={match} seen={seen} /> : shown === 'units' ? <Armies match={match} seen={seen} /> : <OverTime match={match} seen={seen} />)}
         </Swap>
       </section>
 
       <aside className={cx(p.side, s.side)}>
-        <img src={scene(`side-${me.faction}`)} alt="" className={s.scene} />
+        <img src={scene(`side-${seen.faction}`)} alt="" className={s.scene} />
         {best && <img src={figure(best.id)} alt="" className={s.figure} />}
         <div className={s.about}>
-          <small>{best ? `You made ${me.built[0].count}` : 'Your army'}</small>
-          <h2>{best?.name ?? (me.faction === 'rebels' ? 'Rebels' : 'Combine')}</h2>
+          <small>{best ? `${called(seen)} made ${seen.built[0].count}` : who ? `${who}'s army` : 'Your army'}</small>
+          <h2>{best?.name ?? (seen.faction === 'rebels' ? 'Rebels' : 'Combine')}</h2>
         </div>
         <div className={cx(p.foot, s.foot)}>
           <Plain label="Done" onClick={leave} />
-          <Act label="Play again" note="Same mode, new game" onClick={open(`lobby/host-${match.mode}`)} />
+          {who ? (
+            <Act label="Watch" note="From the start" onClick={open(`loading/watch-${match.id}`)} />
+          ) : (
+            <Act label="Play again" note="Same mode, new game" onClick={open(`lobby/host-${match.mode}`)} />
+          )}
         </div>
       </aside>
     </>
@@ -89,14 +97,16 @@ function Who({ player: x, award }: { player: MatchPlayer; award?: string }) {
       <i style={{ background: colourHex(x.colour) }} />
       {x.ai ? <Bot size={40} aria-hidden /> : <Avatar name={x.name} src={x.avatar} size={44} />}
       <span>
-        {called(x)} {award && <small>{award}</small>}
+        {x.ai || x.me ? called(x) : <ProfileLink name={x.name} />} {award && <small>{award}</small>}
       </span>
       <FactionEmblem faction={x.faction} size={28} />
     </span>
   )
 }
 
-function Summary({ match }: { match: Match }) {
+type Part = { match: Match; seen: MatchPlayer }
+
+function Summary({ match, seen }: Part) {
   const given = give(match)
   const teams = [...new Set(match.players.map(x => x.team))].map(t => match.players.filter(x => x.team === t))
   return (
@@ -114,7 +124,7 @@ function Summary({ match }: { match: Match }) {
             {match.setup === 'FFA' ? 'Players' : `Team ${i + 1}`} {team[0].won && <b>Won</b>}
           </h3>
           {team.map((x, j) => (
-            <div key={j} className={cx(s.row, x.me && s.mine)}>
+            <div key={j} className={cx(s.row, x === seen && s.mine)}>
               <Who player={x} award={given.get(x)} />
               <b>{format(x.score)}</b>
               <span>{x.kills}</span>
@@ -128,11 +138,11 @@ function Summary({ match }: { match: Match }) {
   )
 }
 
-function Armies({ match }: { match: Match }) {
+function Armies({ match, seen }: Part) {
   return (
     <Scroll>
       {match.players.map((x, i) => (
-        <div key={i} className={cx(s.army, x.me && s.mine)}>
+        <div key={i} className={cx(s.army, x === seen && s.mine)}>
           <Who player={x} award={`${x.built.reduce((n, b) => n + b.count, 0)} made, ${x.lost} lost`} />
           <div>
             {x.built.map(b => {
@@ -158,7 +168,7 @@ function Armies({ match }: { match: Match }) {
 
 const spending = ['units', 'buildings', 'upgrades'] as const
 
-function OverTime({ match }: { match: Match }) {
+function OverTime({ match, seen }: Part) {
   const [metric, setMetric] = useState<'army' | 'bank'>('army')
   const totals = match.players.map(x => x.spent.units + x.spent.buildings + x.spent.upgrades)
   const most = Math.max(...totals)
@@ -174,7 +184,7 @@ function OverTime({ match }: { match: Match }) {
           onChange={m => setMetric(m as typeof metric)}
         />
       </div>
-      <Chart key={metric} label={metric === 'army' ? 'Army size' : 'Requisition'} series={match.players.map(x => ({ name: called(x), colour: colourHex(x.colour), values: x[metric], me: x.me }))} />
+      <Chart key={metric} label={metric === 'army' ? 'Army size' : 'Requisition'} series={match.players.map(x => ({ name: called(x), colour: colourHex(x.colour), values: x[metric], me: x === seen }))} />
       <h3 className={s.key}>
         Where the requisition went
         {spending.map(k => (

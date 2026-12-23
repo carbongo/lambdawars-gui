@@ -44,7 +44,7 @@ export const screens: Entry[] = [
   { route: 'saves', Screen: Saves, section: 'play', parent: 'play' },
   { route: 'units', Screen: Units, section: 'factions', parent: 'factions' },
   { route: 'publish', Screen: Publish, section: 'workshop', parent: 'workshop', keyed: true },
-  { route: 'profile', Screen: Profile, parent: 'home' },
+  { route: 'profile', Screen: Profile, parent: 'home', keyed: true },
   { route: 'loading', Screen: Loading, parent: 'play', full: true, keyed: true },
   { route: 'game', Screen: Game, parent: 'play', full: true, keyed: true },
   { route: 'results', Screen: Results, parent: 'profile', keyed: true },

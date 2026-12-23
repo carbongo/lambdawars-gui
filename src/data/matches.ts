@@ -40,7 +40,7 @@ export interface Match {
 
 const others = colours.filter(c => c.id !== 'orange')
 
-function random(seed: number) {
+export function random(seed: number) {
   return () => {
     seed = (seed * 16807) % 2147483647
     return (seed - 1) / 2147483646

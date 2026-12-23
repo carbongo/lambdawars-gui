@@ -1,16 +1,15 @@
-import { Crown, UserRound, X } from 'lucide-react'
+import { Crown, LogIn, Send, UserRound, X } from 'lucide-react'
 import { use, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Ask } from './Ask'
 import { Drop } from './kit'
+import { openProfile } from './open'
 import { Stage } from './stage'
 
-type PlayerProps = { name: string; ai?: boolean; children: ReactNode; onHost?: () => void; onRemove?: () => void }
-
-const seeProfile = (name: string) => window.open(`https://steamcommunity.com/search/users/#text=${encodeURIComponent(name)}`, '_blank', 'noopener')
+type PlayerProps = { name: string; ai?: boolean; row?: boolean; children: ReactNode; onJoin?: () => void; onInvite?: () => void; onHost?: () => void; onRemove?: () => void }
 
 /** A player's name that opens what you can do with them. */
-export function Player({ name, ai, children, onHost, onRemove }: PlayerProps) {
+export function Player({ name, ai, row, children, onJoin, onInvite, onHost, onRemove }: PlayerProps) {
   const [asking, setAsking] = useState<'host' | 'remove'>()
   const stage = use(Stage)
   const close = () => setAsking(undefined)
@@ -21,14 +20,24 @@ export function Player({ name, ai, children, onHost, onRemove }: PlayerProps) {
   if (ai && !onRemove) return children
   return (
     <>
-      <Drop quiet label={name} value={children}>
+      <Drop on={row ? 'row' : 'name'} label={name} value={children}>
+        {onJoin && (
+          <button type="button" onClick={onJoin}>
+            <LogIn size={24} aria-hidden /> Join
+          </button>
+        )}
+        {onInvite && (
+          <button type="button" onClick={onInvite}>
+            <Send size={24} aria-hidden /> Invite
+          </button>
+        )}
         {onHost && (
           <button type="button" onClick={() => setAsking('host')}>
             <Crown size={24} aria-hidden /> Make host
           </button>
         )}
         {!ai && (
-          <button type="button" title="Opens Steam in your browser" onClick={() => seeProfile(name)}>
+          <button type="button" onClick={openProfile(name)}>
             <UserRound size={24} aria-hidden /> View profile
           </button>
         )}

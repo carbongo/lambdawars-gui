@@ -4,6 +4,7 @@ import { career } from '../../data/matches'
 import { friends, player } from '../../data/mock'
 import type { Person, Presence } from '../../data/types'
 import { cx } from '../../lib/cx'
+import { Friend } from './Friend'
 import { Scroll } from './kit'
 import { open } from './open'
 import s from './People.module.css'
@@ -24,31 +25,23 @@ export function People({ className }: { className?: string }) {
         <span>
           {player.name} <small>{career.wins} wins</small>
         </span>
-        <em>Your profile</em>
+        <em>View my profile</em>
       </button>
       <Scroll>
         {groups.map(({ label, are }) => (
-          <div key={label}>
+          <div key={label} className={cx(are.includes('offline') && s.gone)}>
             <h3>{label}</h3>
             {friends
               .filter(f => are.includes(f.presence))
               .map(f => (
-                <div key={f.id} className={cx(s.friend, f.presence === 'offline' && s.gone)}>
-                  <Avatar name={f.name} src={f.avatar} size={44} />
-                  <span>
-                    {f.name} <small>{doing(f)}</small>
-                  </span>
-                  {f.presence === 'playing' && (
-                    <button type="button" onClick={open('lobby/friends')}>
-                      Join
-                    </button>
-                  )}
-                  {are.includes('online') && (
-                    <button type="button" disabled={invited.includes(f.id)} onClick={() => setInvited(i => [...i, f.id])}>
-                      {invited.includes(f.id) ? 'Invited' : 'Invite'}
-                    </button>
-                  )}
-                </div>
+                <Friend
+                  key={f.id}
+                  friend={f}
+                  note={doing(f)}
+                  invited={invited.includes(f.id)}
+                  onJoin={f.presence === 'playing' ? open('lobby/friends') : undefined}
+                  onInvite={are.includes('online') ? () => setInvited(i => [...i, f.id]) : undefined}
+                />
               ))}
           </div>
         ))}

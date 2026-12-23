@@ -12,6 +12,7 @@ import { Ground } from '../Ground'
 import { Drop, Scroll } from '../kit'
 import { ModeFilter } from '../ModeFilter'
 import { visit } from '../open'
+import { ProfileLink } from '../ProfileLink'
 import { Tabs } from '../Tabs'
 import { teamsLabel } from '../teams'
 import p from '../panes.module.css'
@@ -188,7 +189,7 @@ function Chosen({ match, shown }: { match: Match; shown: boolean }) {
                 .filter(x => x.team === t)
                 .map(({ id, occupant: o }) => (
                   <li key={id} className={cx(hovered === id && s.lit)} onPointerEnter={() => setHovered(id)} onPointerLeave={() => setHovered(undefined)}>
-                    <u style={{ background: colourHex(o!.colour) }} /> <span className={cx(friendNames.has(o!.name) && s.friend)}>{o!.name}</span>
+                    <u style={{ background: colourHex(o!.colour) }} /> {o!.ai ? <span>{o!.name}</span> : <ProfileLink name={o!.name} className={cx(friendNames.has(o!.name) && s.friend)} />}
                     {shown && !titled && teams.length > 1 && won.has(o!.name) && <b>Won</b>}
                     <FactionEmblem faction={o!.faction} size={24} />
                   </li>

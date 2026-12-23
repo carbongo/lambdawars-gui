@@ -1,6 +1,7 @@
 import { buildSlots, initialRules, type Lobby } from '../features/lobby/model'
-import { modeById } from './game'
-import { match, matches, type Match, type MatchPlayer, type Seat } from './matches'
+import { mapById, modeById, type ModeId } from './game'
+import { match, matches, random, type Match, type MatchPlayer, type Seat } from './matches'
+import { player } from './mock'
 
 const seats = (...teams: string[]): Seat[] =>
   teams.flatMap((team, t) =>
@@ -36,7 +37,39 @@ export const recordings = {
   yours: () => matches.filter(m => m.recorded),
 }
 
-export const recordingById = (id: string) => [...matches, ...everyone].find(m => m.id === id) ?? everyone[0]
+const regulars = ['Odessa', 'Laszlo', 'Breen', 'Vance', 'Magnusson', 'Uriah', 'Griggs', 'Leon', 'Cubbage', 'Winston']
+const grounds = ['hlw_village', 'hlw_slums', 'hlw_woodland', 'hlw_city16', 'hlw_waste', 'hlw_aurora']
+
+/** Older example matches, the same ones every time for a name. */
+function older(name: string): Match[] {
+  const rnd = random([...name].reduce((a, c) => a * 33 + c.charCodeAt(0), 11))
+  rnd()
+  const pick = <T,>(from: T[]) => from[Math.floor(rnd() * from.length)]
+  return Array.from({ length: 6 }, (_, i) => {
+    const map = pick(grounds)
+    const size = rnd() < 0.5 || !mapById(map).setups.includes('2v2') ? 1 : 2
+    const others = regulars.filter(x => x !== name).sort(() => rnd() - 0.5)
+    const people = [name, ...others].slice(0, size * 2)
+    return match(
+      `${name}.${i}`,
+      6 + i * 2.7 + rnd(),
+      pick<ModeId>(['annihilation', 'annihilation', 'destroyhq']),
+      map,
+      `${size}v${size}`,
+      14 + Math.round(rnd() * 24),
+      1 + Math.round(rnd()),
+      people.map((x, n) => ({ name: x, faction: rnd() < 0.5 ? 'rebels' : 'combine', team: n < size ? 1 : 2 })),
+    )
+  })
+}
+
+export function playedBy(name: string): Match[] {
+  if (name === player.name) return matches
+  const seen = [...matches, ...everyone].filter(m => m.players.some(x => x.name === name && !x.ai))
+  return [...seen, ...older(name)].sort((a, b) => b.date.localeCompare(a.date))
+}
+
+export const recordingById = (id: string) => [...matches, ...everyone, ...(id.includes('.') ? older(id.split('.')[0]) : [])].find(m => m.id === id) ?? everyone[0]
 
 export const sidesOf = (m: Match): MatchPlayer[][] => [...new Set(m.players.map(x => x.team))].map(t => m.players.filter(x => x.team === t))
 

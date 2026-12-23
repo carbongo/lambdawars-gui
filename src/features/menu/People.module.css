@@ -9,7 +9,7 @@
   align-items: center;
   gap: 20px;
   height: 104px;
-  padding: 0 28px;
+  padding: 0 20px 0 28px;
   border-bottom: 1px solid var(--line);
   font-size: 30px;
   line-height: 1.2;
@@ -24,13 +24,16 @@
 
 .me em {
   margin-left: auto;
-  color: var(--soft);
+  padding: 0 20px;
+  background: rgb(243 238 230 / 0.09);
   font-size: 22px;
   font-style: normal;
+  line-height: 46px;
 }
 
 .me:hover em {
-  color: var(--amber);
+  background: var(--amber);
+  color: var(--ink);
 }
 
 .people h3 {
@@ -41,35 +44,6 @@
   font-weight: 400;
 }
 
-.friend {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  height: 72px;
-  padding: 0 20px 0 28px;
-  border-bottom: 1px solid var(--line);
-  font-size: 25px;
-  line-height: 1.2;
-}
-
 .gone {
   opacity: 0.6;
-}
-
-.friend button {
-  height: 46px;
-  margin-left: auto;
-  padding: 0 20px;
-  background: rgb(243 238 230 / 0.09);
-  font-size: 22px;
-}
-
-.friend button:hover:enabled {
-  background: var(--amber);
-  color: var(--ink);
-}
-
-.friend button:disabled {
-  background: none;
-  color: var(--soft);
 }

@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from 'react'
+import { player } from '../../data/mock'
+import { game } from '../lobby/current'
 
 const read = () => location.hash.replace(/^#\/?/, '')
 const listeners = new Set<() => void>()
@@ -32,6 +34,7 @@ export function visit(path: string, { replace = false } = {}) {
   arrive(path)
 }
 export const open = (path: string) => () => visit(path)
+export const openProfile = (name: string) => open(name === player.name ? 'profile' : `profile/${name}`)
 
 const isGame = (path: string) => /^(lobby|loading|game)\//.test(path)
 
@@ -40,9 +43,9 @@ export function before() {
   for (let i = at - 1; i >= 0 && trail[i] !== undefined; i--) if (!isGame(trail[i]!) && trail[i] !== trail[at]) return { path: trail[i]!, steps: i - at }
 }
 
-/** One step back, or to the parent when nothing was open before. */
+/** One step back, to your game too while it is still on, or to the parent when nothing was open before. */
 export const backTo = (parent: string) => () => {
-  const last = before()
+  const last = trail[at - 1] === `lobby/${game.get()?.arg}` ? { steps: -1 } : before()
   if (last) history.go(last.steps)
   else visit(parent, { replace: true })
 }

@@ -11,6 +11,7 @@ import { occupants, type Lobby as Game, type Occupant, type Slot } from '../../l
 import { status } from '../../lobby/status'
 import { isAdded, useWorkshop } from '../../workshop/store'
 import { Act, Plain } from '../controls'
+import { Friend } from '../Friend'
 import { Ground } from '../Ground'
 import { Head } from '../Head'
 import { Choice, Drop, Scroll } from '../kit'
@@ -409,17 +410,13 @@ function Friends({ lobby, invited }: { lobby: Game; invited: string[] }) {
           .map(f => {
             const here = occupants(lobby).some(o => o.name === f.name)
             return (
-              <div key={f.id} className={s.friend}>
-                <Avatar name={f.name} src={f.avatar} size={44} />
-                <span>
-                  {f.name} <small>{here ? 'In this game' : about[f.presence]}</small>
-                </span>
-                {!here && (
-                  <button type="button" disabled={invited.includes(f.id)} onClick={() => game.invite(f.id)}>
-                    {invited.includes(f.id) ? 'Invited' : 'Invite'}
-                  </button>
-                )}
-              </div>
+              <Friend
+                key={f.id}
+                friend={f}
+                note={here ? 'In this game' : about[f.presence]}
+                invited={invited.includes(f.id)}
+                onInvite={here ? undefined : () => game.invite(f.id)}
+              />
             )
           })}
       </Scroll>
