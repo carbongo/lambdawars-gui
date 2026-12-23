@@ -408,7 +408,9 @@ def render(path, quality):
     r.resolution_x, r.resolution_y = 1920, 1080
     r.resolution_percentage = 100 if quality == 'final' else 50
     bpy.context.scene.cycles.samples = 220 if quality == 'final' else 40
-    r.image_settings.file_format = 'JPEG'
-    r.image_settings.quality = 90
+    if r.film_transparent:
+        r.image_settings.file_format, r.image_settings.color_mode, path = 'PNG', 'RGBA', path.with_suffix('.png')
+    else:
+        r.image_settings.file_format, r.image_settings.quality = 'JPEG', 90
     r.filepath = str(path)
     bpy.ops.render.render(write_still=True)

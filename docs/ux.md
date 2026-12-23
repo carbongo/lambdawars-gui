@@ -77,6 +77,6 @@ Browse: Everything / Added / Yours, maps or missions, search, sort; the side pan
 
 Graphics, Sound, Voice, Mouse, Keyboard, Gameplay. Each tab shows the few options most players touch; "N more options" opens the rest (every option of the game) under its technical name (Anti-aliasing, V-Sync, Shader detail, …) with a plain hint, its choices naming the technology (MSAA, anisotropic, deferred). Screen sizes cover 4:3 to 32:9; picking one sets the screen shape. Blood: lots, a little or none. Keyboard is a picture of the keys coloured by action group, for commanding and playing a unit; click a key, press the new one.
 
-## Looks (`#/looks/<1-5>`)
+## Looks (`#/looks/<1-3>`)
 
-Drafts of the main menu at 16:9, side by side; open one, then arrow keys flip through them. Menus sit on rendered scenes.
+The new look on three screens at 16:9 (main menu, Play, hosting), side by side; open one, then arrow keys flip through them. Screens are loose steel plates, amber buttons and neon over a rendered wall; on the main menu the TV continues the campaign, the radio opens friends, the switch, knob and red button are music, volume and quit.
