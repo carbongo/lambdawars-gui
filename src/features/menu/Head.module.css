@@ -1,0 +1,38 @@
+.head {
+  position: absolute;
+  top: 106px;
+  right: var(--x);
+  left: var(--x);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 56px;
+}
+
+.head h1 {
+  margin: 0;
+  font-size: 46px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.head button.back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  background: rgb(243 238 230 / 0.09);
+}
+
+.head button.back:hover {
+  color: var(--amber);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}

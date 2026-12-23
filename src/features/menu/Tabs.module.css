@@ -1,0 +1,40 @@
+.tabs {
+  position: relative;
+  display: flex;
+  gap: 48px;
+}
+
+.tabs button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 64px;
+  color: var(--soft);
+  font-size: 32px;
+  transition: color 0.2s;
+}
+
+.tabs button:hover,
+.tabs button[aria-selected='true'] {
+  color: var(--bone);
+}
+
+.tabs svg {
+  opacity: 0.6;
+}
+
+.tabs small {
+  color: var(--soft);
+  font-size: 22px;
+}
+
+.line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1000px;
+  height: 4px;
+  background: var(--amber);
+  transform-origin: left;
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}

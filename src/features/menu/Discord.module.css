@@ -1,0 +1,12 @@
+.discord {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  color: var(--soft);
+  font-size: 24px;
+}
+
+.discord:hover {
+  color: var(--amber);
+}

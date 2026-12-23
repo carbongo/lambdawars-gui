@@ -1,0 +1,143 @@
+.bar {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: flex;
+  height: 88px;
+  padding: 0 var(--x);
+  background: rgb(17 17 15 / 0.94);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.away {
+  transform: translateY(-100%);
+}
+
+.bar button {
+  height: 88px;
+  margin-right: 52px;
+  color: var(--soft);
+  font-size: 28px;
+}
+
+.bar button:hover {
+  color: var(--bone);
+}
+
+.bar .home {
+  display: grid;
+  place-items: center;
+  color: var(--amber);
+}
+
+.bar .here {
+  box-shadow: inset 0 -5px 0 var(--amber);
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.corner {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: var(--x);
+  display: flex;
+  gap: 36px;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.athome {
+  --soft: var(--bone);
+  transform: translate(66px, 20px);
+}
+
+.corner button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 88px;
+  color: var(--soft);
+  font-size: 24px;
+  transition: color 0.2s, opacity 0.3s;
+}
+
+.corner button:hover {
+  color: var(--amber);
+}
+
+.athome .inbar {
+  opacity: 0;
+}
+
+.corner button.on {
+  color: var(--amber);
+}
+
+.talk {
+  position: absolute;
+  z-index: 3;
+  top: 88px;
+  right: var(--x);
+  width: 640px;
+  height: 560px;
+  background: #171715;
+  animation: open 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.low {
+  top: 116px;
+}
+
+.bubble {
+  position: relative;
+  display: grid;
+}
+
+.unread {
+  animation: nudge 1.4s ease-in-out 2;
+}
+
+.unread::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+@keyframes nudge {
+  50% { color: var(--amber); }
+}
+
+@keyframes open {
+  from { opacity: 0; transform: translateY(-20px); }
+}
+
+.song {
+  position: absolute;
+  z-index: 2;
+  right: var(--x);
+  bottom: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  color: rgb(243 238 230 / 0.75);
+  font-size: 24px;
+}
+
+.song:hover {
+  color: var(--amber);
+}
+
+.channels {
+  gap: 36px;
+}
+
+.channels button {
+  height: 54px;
+  font-size: 26px;
+}

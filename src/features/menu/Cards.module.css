@@ -1,0 +1,141 @@
+.grid {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / 1.22fr 1fr 1fr;
+  gap: 20px;
+  height: 100%;
+}
+
+.few {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* A mask clips every layer at once; overflow clips each on its own and leaves a 1px seam while they move. */
+.grid button.card {
+  position: relative;
+  display: flex;
+  align-items: end;
+  mask: linear-gradient(#000, #000);
+  text-align: left;
+  transition: transform 0.12s;
+}
+
+.grid .card::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: -2px;
+  box-shadow: inset 0 0 0 7px var(--amber);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.grid .card:hover::after,
+.grid .card:focus-visible::after {
+  opacity: 1;
+}
+
+.grid .card:active {
+  transform: scale(0.985);
+}
+
+.card:first-child {
+  grid-row: span 2;
+}
+
+.card:nth-child(4):last-child {
+  grid-column: span 2;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: -2px;
+  background: linear-gradient(transparent 42%, rgb(12 11 9 / 0.9));
+}
+
+.unit,
+.scene {
+  position: absolute;
+  object-fit: contain;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.unit {
+  right: 4%;
+  bottom: 0;
+  width: calc(62% * (1 + var(--taller) * 1.6));
+  height: 92%;
+  object-position: 60% 100%;
+  transform-origin: 50% 100%;
+}
+
+.scene {
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  object-fit: cover;
+}
+
+.card:is(:hover, :focus-visible) .unit {
+  transform: scale(1.07);
+}
+
+.card:is(:hover, :focus-visible) .scene {
+  transform: translateX(-2.5%);
+}
+
+.text {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 100%;
+  padding: 0 28px 22px;
+}
+
+.text small {
+  color: #ffc04d;
+  font-size: 23px;
+}
+
+.text b {
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.card:first-child b {
+  font-size: 68px;
+}
+
+.card:first-child small {
+  font-size: 28px;
+}
+
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  font-size: 24px;
+  line-height: 1.3;
+  transition: grid-template-rows 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s;
+}
+
+.more > span {
+  overflow: hidden;
+}
+
+.card:first-child .more,
+.card:hover .more,
+.card:focus-visible .more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.card:first-child .more {
+  font-size: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid button.card, .more, .unit, .scene { transition: none; }
+}

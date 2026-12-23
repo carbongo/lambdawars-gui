@@ -1,0 +1,163 @@
+.scene {
+  --amber: #e49812;
+  --bone: #f3eee6;
+  --soft: rgb(243 238 230 / 0.62);
+  --line: rgb(243 238 230 / 0.13);
+  --panel: rgb(17 17 15 / 0.86);
+  --ink: #191003;
+  --tall: calc(var(--taller) * 1080px);
+  --side: calc(612px + var(--tall) * 0.25);
+  --main: calc(var(--w) - var(--side) - 20px);
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  color: var(--bone);
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.scene :where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.drop {
+  position: relative;
+}
+
+.scene .drop > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  background: rgb(243 238 230 / 0.07);
+  font-size: 24px;
+}
+
+.scene .drop > button:disabled {
+  background: none;
+}
+
+.scene .drop > button:not(:disabled):hover {
+  background: rgb(243 238 230 / 0.16);
+}
+
+.drop > button:not(:disabled) > svg:last-child {
+  flex: none;
+  margin-left: auto;
+}
+
+.options {
+  position: absolute;
+  z-index: 4;
+  overflow: auto;
+  background: #262623;
+  outline: 1px solid var(--line);
+  animation: unfold 0.14s ease-out;
+}
+
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+.mark {
+  display: block;
+}
+
+@property --above {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --below {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+.scroll {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  mask:
+    linear-gradient(rgb(0 0 0 / var(--above)), #000 32px calc(100% - 32px), rgb(0 0 0 / var(--below))) 0 / calc(100% - 8px) 100% no-repeat,
+    linear-gradient(#000, #000) 100% / 8px 100% no-repeat;
+  transition: --above 0.2s, --below 0.2s;
+}
+
+.scroll[data-above] {
+  --above: 0.55;
+}
+
+.scroll[data-below] {
+  --below: 0.55;
+}
+
+.latest {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  background: rgb(243 238 230 / 0.25);
+}
+
+.scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--amber);
+}
+
+.scene .options button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  font-size: 24px;
+  white-space: nowrap;
+}
+
+.scene .options button:hover {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.choice {
+  display: flex;
+  background: rgb(243 238 230 / 0.07);
+}
+
+.scene .choice button {
+  flex: 1 1 auto;
+  height: 52px;
+  padding: 0 6px;
+  color: var(--soft);
+  font-size: 21px;
+}
+
+.scene .choice button:hover {
+  color: var(--bone);
+}
+
+.scene .choice .chosen,
+.scene .choice .chosen:hover {
+  background: var(--bone);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* These all end; a paused entrance would leave the screen blank. */
+:root[data-idle] .scene * {
+  animation-play-state: running !important;
+}

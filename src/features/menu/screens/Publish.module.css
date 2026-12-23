@@ -1,0 +1,200 @@
+.steps {
+  position: absolute;
+  top: 180px;
+  bottom: 124px;
+  left: var(--x);
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  gap: 20px;
+  width: var(--main);
+}
+
+.steps > section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 20px 28px 24px;
+  background: var(--panel);
+}
+
+.steps h2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 4px;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.steps h2 i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: rgb(243 238 230 / 0.13);
+  font-size: 24px;
+  font-style: normal;
+}
+
+.done h2 i {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.files {
+  display: grid;
+  gap: 8px;
+}
+
+.files button {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 84px;
+  background: rgb(243 238 230 / 0.06);
+  font-size: 26px;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.files button:hover {
+  background: rgb(243 238 230 / 0.15);
+}
+
+.files img {
+  width: 84px;
+  height: 84px;
+}
+
+.files small {
+  display: block;
+  color: var(--soft);
+  font-size: 20px;
+}
+
+.files button.picked,
+.pictures button.picked {
+  outline: 4px solid var(--amber);
+}
+
+.linked,
+.hint {
+  margin: 0;
+  color: var(--soft);
+  font-size: 25px;
+}
+
+.linked b {
+  color: var(--bone);
+  font-weight: 500;
+}
+
+.steps input,
+.steps textarea {
+  flex: none;
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  border: 0;
+  outline: 0;
+  background: rgb(243 238 230 / 0.09);
+  color: inherit;
+  font: inherit;
+  font-size: 24px;
+  resize: none;
+}
+
+.steps textarea {
+  flex: 1;
+  padding: 12px 16px;
+  line-height: 1.35;
+}
+
+.steps :is(input, textarea):focus {
+  box-shadow: inset 0 -3px 0 var(--amber);
+}
+
+.steps ::placeholder {
+  color: var(--soft);
+}
+
+.pictures {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.pictures img {
+  display: block;
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+}
+
+.pictures button:hover:not(.picked) {
+  outline: 3px solid var(--bone);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.tools > button {
+  padding: 0 8px;
+  font-size: 20px;
+}
+
+.tools > button.next {
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tools > button.next:hover {
+  background: #f7ae2c;
+}
+
+.preview {
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1.545;
+  object-fit: cover;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  min-height: 280px;
+}
+
+.card > :first-child {
+  min-width: 0;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.blank {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 280px;
+  height: 280px;
+  padding: 40px;
+  background: rgb(243 238 230 / 0.05);
+  color: var(--soft);
+  font-size: 23px;
+  text-align: center;
+}
+
+.making {
+  color: var(--amber);
+}

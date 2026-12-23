@@ -1,8 +1,0 @@
-.dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--status-online);
-  box-shadow: 0 0 8px var(--status-online);
-}

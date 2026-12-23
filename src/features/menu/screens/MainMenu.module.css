@@ -1,0 +1,125 @@
+.head {
+  position: absolute;
+  top: calc(96px + var(--tall) * 0.35);
+  left: calc(var(--x) + 12px);
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  color: var(--amber);
+}
+
+.head h1 {
+  margin: 0;
+  color: var(--bone);
+  font-size: 58px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.menu {
+  position: absolute;
+  top: calc(230px + var(--tall) * 0.35);
+  left: calc(var(--x) + 12px);
+  width: 600px;
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 90px;
+  padding: 0 34px 0 44px;
+  border-bottom: 1px solid var(--line);
+  font-size: 40px;
+}
+
+.menu button:hover {
+  background: rgb(243 238 230 / 0.08);
+  color: var(--amber);
+}
+
+.menu svg {
+  opacity: 0.35;
+}
+
+.menu small {
+  color: var(--soft);
+  font-size: 24px;
+}
+
+.menu button.play,
+.menu button.play:hover {
+  height: 168px;
+  margin-bottom: 14px;
+  border: 0;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: 96px;
+  font-weight: 600;
+  clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%);
+}
+
+.menu button.play:hover {
+  background: #f7ae2c;
+}
+
+.play small {
+  color: inherit;
+  font-weight: 500;
+}
+
+.menu button.quit {
+  border: 0;
+  color: var(--soft);
+}
+
+.aside {
+  --soft: rgb(243 238 230 / 0.75);
+  position: absolute;
+  right: var(--x);
+  bottom: 48px;
+  width: 560px;
+}
+
+.aside h2 {
+  margin: 0 0 6px;
+  color: var(--soft);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.aside > button:not(:last-child) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  height: 56px;
+  border-bottom: 1px solid var(--line);
+  font-size: 25px;
+  white-space: nowrap;
+}
+
+.aside > button:hover {
+  color: var(--amber);
+}
+
+.aside > button span::first-letter {
+  text-transform: uppercase;
+}
+
+.aside > button span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aside small {
+  color: var(--soft);
+  font-size: 21px;
+}
+
+.aside > :last-child {
+  margin-top: 14px;
+}

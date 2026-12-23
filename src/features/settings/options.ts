@@ -32,6 +32,16 @@ export const qualityPresets: Record<number, Record<string, Value>> = {
   3: { antialias: 8, filtering: 5, shader: 3, effect: 2, model: 2, pagedpool: 2, lighting: 'detailed' },
 }
 
+export const matchesPreset = (values: Record<string, Value>) =>
+  Object.entries(qualityPresets[values.quality as number] ?? {}).every(([k, v]) => values[k] === v)
+
+const shapes = [4 / 3, 16 / 9, 16 / 10, 21 / 9, 32 / 9]
+/** The aspect ratio option a resolution belongs to. */
+export const shapeOf = (resolution: string) => {
+  const [w, h] = resolution.split(' × ').map(Number)
+  return shapes.reduce((best, r, i) => (Math.abs(r - w / h) < Math.abs(shapes[best] - w / h) ? i : best), 0)
+}
+
 export const tabs: SettingsTab[] = [
   {
     id: 'graphics',
