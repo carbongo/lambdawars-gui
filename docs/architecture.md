@@ -5,7 +5,7 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Chakra Petch (Fon
 | Path | Holds |
 |---|---|
 | `src/features/menu` | the menu: `Shell` (what stays while screens change), `Frame` (fits the window), `screens.ts` (every route), `screens/` and the pieces they share (`kit`, `controls`, `panes`, Tabs, Cards, Talk, …) |
-| other `src/features/<area>` | logic without looks: lobby (reducer, status, countdown), settings (options, keys, store), workshop (store), play (modes), factions, events |
+| other `src/features/<area>` | logic without looks: lobby (reducer, `current.ts` the game being set up, `useRunning` its timers, status), settings (options, keys, store), workshop (store), play (modes), factions, events |
 | `src/components/ui` | Avatar, FactionEmblem, DiscordIcon, `toast()` |
 | `src/assets/figures`, `src/assets/modes` | units cut out and places in one colour ([pictures](pictures.md)) |
 | `src/data` | mocks and the seam the game bridge replaces: `game.ts` (modes, rules, factions, maps with start spots, community maps), `lobbies.ts`, `missions.ts`, `units.ts`, `tips.ts`, `matches.ts`, `saves.ts`, `session.ts` (what is being loaded or played), `workshop.ts`, `emojis.ts` (the game's emojis and their codes), `events.json`, `art.ts`, `music.ts` |
@@ -14,7 +14,7 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Chakra Petch (Fon
 
 ## Routing
 
-`#/<route>/<arg>`; the arg is the rest of the path (`lobby/host-annihilation@hlw_village`). `screens.ts` lists the routes, their parent and top bar section; an unknown one shows the main menu. `open.ts` moves between them; Back follows history, else the parent.
+`#/<route>/<arg>`; the arg is the rest of the path (`lobby/host-annihilation@hlw_village`). `screens.ts` lists the routes, their parent and top bar section; an unknown one shows the main menu. `open.ts` moves between them; Back follows history past finished games, else the parent. `useGameQuestions` holds back a visit to another game until the player has answered.
 
 ## Screen shapes
 
@@ -22,7 +22,7 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Chakra Petch (Fon
 
 ## Stores
 
-`useSyncExternalStore` modules: settings (`localStorage` `lw-settings`), toasts, workshop (added items, uploads).
+`useSyncExternalStore` modules: settings (`localStorage` `lw-settings`), toasts, the game being set up, workshop (added items, uploads).
 
 ## Scripts
 

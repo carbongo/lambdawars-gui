@@ -60,6 +60,12 @@
   clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%);
 }
 
+
+.menu button.yours,
+.menu button.yours:hover {
+  font-size: 64px;
+}
+
 .menu button.play:hover {
   background: #f7ae2c;
 }

@@ -2,25 +2,29 @@ import { MessageSquare, Music, Power, VolumeX } from 'lucide-react'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Avatar } from '../../components/ui/Avatar'
 import { chat, friends, player } from '../../data/mock'
+import type { Line } from '../../data/types'
 import { cx } from '../../lib/cx'
+import { useGame } from '../lobby/current'
+import { glance, waitsForYou } from '../lobby/useRunning'
 import { settings, useSettings } from '../settings/store'
 import { Ask } from './Ask'
 import { Backdrop } from './Backdrop'
+import { useGameQuestions } from './useGameQuestions'
 import { Mark } from './kit'
 import { Notes } from './Notes'
 import { backTo, open } from './open'
 import { People } from './People'
 import { find, screens } from './screens'
-import { Leave, Stage } from './stage'
+import { Pulse } from './Pulse'
+import { Leave, LeaveGame, Stage } from './stage'
 import { Swap } from './Swap'
 import { Tabs } from './Tabs'
 import { Talk } from './Talk'
-import { useTalk, type Line } from './useTalk'
+import { useTalk } from './useTalk'
 import kit from './kit.module.css'
 import s from './Shell.module.css'
 
 const links = [
-  { label: 'Play', to: 'play' },
   { label: 'Factions', to: 'factions' },
   { label: 'News', to: 'events' },
   { label: 'Workshop', to: 'workshop' },
@@ -46,6 +50,7 @@ const here = friends.filter(f => f.presence !== 'offline').length
 export function Shell({ path, playing, track }: { path: string; playing: boolean; track?: string }) {
   const { entry, id } = find(path)
   const [leaving, setLeaving] = useState(false)
+  const { questions, leaveGame, quit } = useGameQuestions(entry.route)
   const stage = useRef<HTMLDivElement>(null)
   const everyone = useTalk(said.everyone)
   const close = useTalk(said.friends)
@@ -77,7 +82,7 @@ export function Shell({ path, playing, track }: { path: string; playing: boolean
   }
 
   const onKey = useEffectEvent((e: KeyboardEvent) => {
-    if (entry.full || leaving) return
+    if (entry.full || leaving || questions) return
     if (e.key === 'Escape') {
       if (panel) return setPanel(undefined)
       if (isField(e.target)) return (e.target as HTMLElement).blur()
@@ -95,49 +100,54 @@ export function Shell({ path, playing, track }: { path: string; playing: boolean
     return () => removeEventListener('keydown', listen)
   }, [])
 
+  const onQuit = () => quit() || setLeaving(true)
   const talk = channel === 'everyone' ? everyone : close
   return (
     <Stage value={stage}>
-      <Leave value={() => setLeaving(true)}>
-        <div ref={stage} className={kit.scene}>
-          <Backdrop playing={playing && !entry.full} dim={!home} />
-          <Swap id={id} rank={rank}>
-            {shown => <View id={shown} path={path} />}
-          </Swap>
-          <header className={cx(s.bar, (home || entry.full) && s.away)} inert={home || entry.full}>
-            <button type="button" aria-label="Main menu" className={s.home} onClick={open('home')}>
-              <Mark size={52} />
-            </button>
-            {links.map(l => (
-              <button key={l.to} type="button" className={cx(l.to === entry.section && s.here)} onClick={open(l.to)}>
-                {l.label}
+      <Leave value={onQuit}>
+        <LeaveGame value={leaveGame}>
+          <div ref={stage} className={kit.scene}>
+            <Backdrop playing={playing && !entry.full} dim={!home} />
+            <Swap id={id} rank={rank}>
+              {shown => <View id={shown} path={path} />}
+            </Swap>
+            <header className={cx(s.bar, (home || entry.full) && s.away)} inert={home || entry.full}>
+              <button type="button" aria-label="Main menu" className={s.home} onClick={open('home')}>
+                <Mark size={52} />
               </button>
-            ))}
-          </header>
-          {!entry.full && (
-            <>
-              <Corner home={home} panel={panel} unread={unread} onPanel={p => show(panel === p ? undefined : p)} onQuit={() => setLeaving(true)} />
-              {home && <Song track={track} />}
-            </>
-          )}
-          {panel === 'chat' && (
-            <Talk
-              key={channel}
-              title={<Tabs tabs={channels} value={channel} onChange={setChannel} className={s.channels} />}
-              hint={channel === 'everyone' ? 'Message everyone' : 'Message your friends'}
-              focused
-              className={cx(s.talk, home && s.low)}
-              {...talk}
-            />
-          )}
-          {panel === 'friends' && <People className={cx(s.talk, home && s.low)} />}
-          <Notes />
-          {leaving && (
-            <Ask title="Leave Lambda Wars?" stay="Stay" go="Quit game" onGo={() => setLeaving(false)} onClose={() => setLeaving(false)}>
-              Your settings are saved. See you on the battlefield.
-            </Ask>
-          )}
-        </div>
+              <Playing section={entry.section} route={entry.route} />
+              {links.map(l => (
+                <button key={l.to} type="button" className={cx(l.to === entry.section && s.here)} onClick={open(l.to)}>
+                  {l.label}
+                </button>
+              ))}
+            </header>
+            {!entry.full && (
+              <>
+                <Corner home={home} panel={panel} unread={unread} onPanel={p => show(panel === p ? undefined : p)} onQuit={onQuit} />
+                {home && <Song track={track} />}
+              </>
+            )}
+            {panel === 'chat' && (
+              <Talk
+                key={channel}
+                title={<Tabs tabs={channels} value={channel} onChange={setChannel} className={s.channels} />}
+                hint={channel === 'everyone' ? 'Message everyone' : 'Message your friends'}
+                focused
+                className={cx(s.talk, home && s.low)}
+                {...talk}
+              />
+            )}
+            {panel === 'friends' && <People className={cx(s.talk, home && s.low)} />}
+            <Notes />
+            {questions}
+            {leaving && (
+              <Ask title="Leave Lambda Wars?" stay="Stay" go="Quit game" onGo={() => setLeaving(false)} onClose={() => setLeaving(false)}>
+                Your settings are saved. See you on the battlefield.
+              </Ask>
+            )}
+          </div>
+        </LeaveGame>
       </Leave>
     </Stage>
   )
@@ -152,6 +162,22 @@ function View({ id, path }: { id: string; path: string }) {
   if (now.id === id && kept !== path) setKept(path)
   const { entry, arg } = find(kept)
   return <entry.Screen arg={arg} />
+}
+
+/** Play, or the game being set up while the player looks around. */
+function Playing({ section, route }: { section?: string; route: string }) {
+  const current = useGame()
+  return current ? (
+    <Pulse on={route !== 'lobby' && route !== 'home' && waitsForYou(current.lobby)}>
+      <button type="button" className={cx(s.yours, route === 'lobby' && s.here)} onClick={open(`lobby/${current.arg}`)}>
+        Your game <small>{glance(current)}</small>
+      </button>
+    </Pulse>
+  ) : (
+    <button type="button" className={cx(section === 'play' && s.here)} onClick={open('play')}>
+      Play
+    </button>
+  )
 }
 
 type CornerProps = { home: boolean; panel?: 'chat' | 'friends'; unread: number; onPanel: (panel: 'chat' | 'friends') => void; onQuit: () => void }

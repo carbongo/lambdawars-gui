@@ -27,3 +27,9 @@ export interface ChatMessage {
   text: string
   channel?: 'everyone' | 'friends'
 }
+
+/** Something said; without `who`, a note about what happened. */
+export interface Line {
+  who?: string
+  text: string
+}

@@ -30,6 +30,23 @@
   color: var(--amber);
 }
 
+.head button.exit {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 20px;
+  background: rgb(214 84 58 / 0.24);
+  color: #f0a18e;
+  font-size: 26px;
+}
+
+.head button.exit:hover {
+  background: #b8452f;
+  color: var(--bone);
+}
+
 .tools {
   display: flex;
   align-items: center;

@@ -7,7 +7,7 @@ References: Half-Life 2's menu and Combine terminals for the look, Civilization 
 | | |
 |---|---|
 | Background | the game's two menu videos in one loop, dimmed behind everything but the main menu |
-| Top bar, left | main menu, Play, Factions, News, Workshop, Settings; stays while screens slide; hidden on the main menu |
+| Top bar, left | main menu, Play, Factions, News, Workshop, Settings; stays while screens slide; hidden on the main menu. While a game is being set up, Play (here and on the main menu) is "Your game" with its players, "Waiting for you" or the countdown. When everyone is ready and only the player holds the game up, it pulses to a distant strider's call and the game's radio voice calls ("Report, please"), again when the player goes to another screen or window; both go on in the background; on the game's own screen Start or Ready pulses instead, without the call while the player sees it |
 | Top bar, right | chat (Enter; everyone or friends), friends and profile, quit (asks first) |
 | Music | plays on every screen; the current track, which turns it off and on, stands only on the main menu |
 | Messages | the smile icon beside Send opens the game's emojis; pointing at one shows the code that types it (`#gg`) |
@@ -22,7 +22,7 @@ References: Half-Life 2's menu and Combine terminals for the look, Civilization 
 | Main menu | `home` | Play first and biggest, Continue, then one list ending in Quit; bottom right: three latest news and "Join us" with the Discord icon (only here), which opens Discord in the browser |
 | Play | `play` | tabs Multiplayer, Co-op, Versus AI, Campaign, Training; each mode is a rectangle with a unit, its description shown when pointed at |
 | Browse games | `browse` | search, mode filter, hide full; games with friends first. Beside the list: the map with seats, players and Join (Watch when full). Missing maps are fetched on join; games on a newer version say to update |
-| Set up a game | `lobby/<kind>` | `host-<mode>`, `ai-<mode>`, `offline-<mode>`, `join-<id>`, `quick`, `friends`. Rules / Players tabs over game chat and friends; beside them the map with start spots over Start or Ready. Starting counts down 5 seconds (cancellable). A player's name opens Make host, View profile (Steam) and Remove; the first and last ask first, and a new host is noted in the game chat. A host who goes back while others are there picks who hosts next. A removed player is pointed to other games |
+| Set up a game | `lobby/<kind>` | `host-<mode>`, `ai-<mode>`, `offline-<mode>`, `join-<id>`, `quick`, `friends`. Rules / Players tabs over game chat and friends; beside them the map with start spots over Start or Ready. Starting counts down 5 seconds (cancellable). A player's name opens Make host, View profile (Steam) and Remove; the first and last ask first, and a new host is noted in the game chat. The game stays while the player looks around, and the match opens from any screen; only Leave ends it, and joining another game or quitting asks first. A host who leaves others behind picks who hosts next. A removed player is pointed to other games |
 | Campaign | `mission/<id>` | mission list with added player missions, story, goals with progress, difficulty with a line each, Continue / Start over |
 | Saved games | `saves` | shot, mission or map, difficulty, when |
 | Factions | `factions` | Rebels and Combine side by side: pitch, three play-style traits; opens the unit guide |

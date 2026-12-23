@@ -1,40 +1,50 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 const read = () => location.hash.replace(/^#\/?/, '')
-const visited = [location.hash]
+const listeners = new Set<() => void>()
+let at: number = history.state?.at ?? 0
+/** The address at each step of the browser's history; unknown for steps from before a reload. */
+const trail: (string | undefined)[] = []
+trail[at] = read()
+
+const arrive = (path: string) => {
+  trail[at] = path
+  listeners.forEach(l => l())
+}
+
+addEventListener('popstate', () => {
+  if (history.state) at = history.state.at
+  else {
+    trail.length = ++at
+    history.replaceState({ at }, '')
+  }
+  arrive(read())
+})
+
+let gate: ((path: string) => boolean) | undefined
+/** Asked before every visit; true holds it back. */
+export const setGate = (ask: typeof gate) => void (gate = ask)
 
 export function visit(path: string, { replace = false } = {}) {
-  const hash = `#/${path}`
-  if (!replace) return void (location.hash = hash)
-  visited.pop()
-  location.replace(hash)
+  if (gate?.(path)) return
+  if (!replace) trail.length = ++at
+  history[replace ? 'replaceState' : 'pushState']({ at }, '', `#/${path}`)
+  arrive(path)
 }
 export const open = (path: string) => () => visit(path)
 
+const isGame = (path: string) => /^(lobby|loading|game)\//.test(path)
+
+/** The last place before this one that isn't a game. */
+export function before() {
+  for (let i = at - 1; i >= 0 && trail[i] !== undefined; i--) if (!isGame(trail[i]!) && trail[i] !== trail[at]) return { path: trail[i]!, steps: i - at }
+}
+
 /** One step back, or to the parent when nothing was open before. */
-export const leaveTo = (parent: string) => () => (visited.length > 1 ? history.back() : visit(parent, { replace: true }))
-
-let question: (() => void) | undefined
-export const backTo = (parent: string) => () => (question ? question() : leaveTo(parent)())
-
-/** Going back asks this first, while there is something to ask. */
-export function useBeforeBack(ask: (() => void) | undefined) {
-  useEffect(() => {
-    question = ask
-    return () => void (question = undefined)
-  })
+export const backTo = (parent: string) => () => {
+  const last = before()
+  if (last) history.go(last.steps)
+  else visit(parent, { replace: true })
 }
 
-export function usePath() {
-  const [path, setPath] = useState(read)
-  useEffect(() => {
-    const onChange = () => {
-      if (visited.at(-2) === location.hash) visited.pop()
-      else visited.push(location.hash)
-      setPath(read())
-    }
-    addEventListener('hashchange', onChange)
-    return () => removeEventListener('hashchange', onChange)
-  }, [])
-  return path
-}
+export const usePath = () => useSyncExternalStore(l => (listeners.add(l), () => void listeners.delete(l)), () => trail[at]!)

@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 import { player } from '../../data/mock'
+import type { Line } from '../../data/types'
 import { cx } from '../../lib/cx'
 import { Said } from './Emojis'
 import { Scroll } from './kit'
 import { Say } from './Say'
-import type { useTalk } from './useTalk'
 import s from './Talk.module.css'
 
-type TalkProps = Pick<ReturnType<typeof useTalk>, 'lines' | 'onSay'> & { title: ReactNode; hint: string; focused?: boolean; className?: string }
+type TalkProps = { lines: Line[]; onSay: (text: string) => void; title: ReactNode; hint: string; focused?: boolean; className?: string }
 
 export function Talk({ title, hint, focused, className, lines, onSay }: TalkProps) {
   return (

@@ -36,6 +36,25 @@
   font-weight: 600;
 }
 
+.bar .yours,
+.bar .yours:hover {
+  color: var(--amber);
+}
+
+.bar .yours {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 6px;
+  line-height: 1;
+}
+
+.yours small {
+  font-size: 18px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
 .corner {
   position: absolute;
   z-index: 2;
