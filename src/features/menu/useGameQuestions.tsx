@@ -1,7 +1,8 @@
-import { useEffect, useEffectEvent, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { toast } from '../../components/ui/toast'
 import { startLobby } from '../../data/session'
-import { playSound } from '../../lib/sounds'
+import { usePageActive } from '../../hooks/usePageActive'
+import { playSound, startPulse } from '../../lib/sounds'
 import { game, leavesOthers, others, useGame } from '../lobby/current'
 import { useRunning, waitsForYou } from '../lobby/useRunning'
 import { Ask } from './Ask'
@@ -31,15 +32,28 @@ export function useGameQuestions(route: string) {
     visit(`loading/lobby-${arg}`, { replace: true })
   })
 
-  const calls = !!current && route !== 'lobby' && waitsForYou(current.lobby)
+  const calls = !!current && !current.removed && waitsForYou(current.lobby)
   useEffect(() => {
-    if (!calls) return
-    const id = setTimeout(() => {
-      playSound(voice)
-      voice = voice === 'report' ? 'respond' : 'report'
-    }, 700)
-    return () => clearTimeout(id)
+    if (calls) return startPulse()
   }, [calls])
+
+  /** The voice calls once, and again each time the player walks further away. */
+  const active = usePageActive()
+  const distance = !active ? 2 : route === 'lobby' ? 0 : 1
+  const called = useRef({ distance: -1, at: -Infinity })
+  useEffect(() => {
+    if (!calls) return void (called.current.distance = -1)
+    if (distance <= called.current.distance) return void (called.current.distance = distance)
+    const id = setTimeout(
+      () => {
+        playSound(voice)
+        voice = voice === 'report' ? 'respond' : 'report'
+        called.current = { distance, at: performance.now() }
+      },
+      Math.max(700, called.current.at + 2500 - performance.now()),
+    )
+    return () => clearTimeout(id)
+  }, [calls, distance])
 
   const matchOn = route === 'loading' || route === 'game'
   useEffect(() => {
