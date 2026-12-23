@@ -8,7 +8,7 @@
 
 .roster {
   top: 180px;
-  bottom: 404px;
+  bottom: calc(var(--foot) + 280px);
   display: flex;
   flex-direction: column;
 }
@@ -93,7 +93,7 @@
 }
 
 .facts {
-  bottom: 124px;
+  bottom: var(--foot);
   display: grid;
   grid-template-columns: 1fr 240px 240px;
   gap: 26px;

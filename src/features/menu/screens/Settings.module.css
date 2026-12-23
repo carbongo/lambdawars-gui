@@ -26,7 +26,7 @@ button.back:hover {
 .stage {
   position: absolute;
   top: 226px;
-  bottom: 124px;
+  bottom: var(--foot);
   left: var(--x);
   width: var(--w);
 }
@@ -64,6 +64,22 @@ button.back:hover {
   display: block;
   color: var(--amber);
   font-size: 20px;
+}
+
+.row em {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--soft);
+  font-size: 22px;
+  font-style: normal;
+}
+
+.row:has(em) {
+  align-items: end;
+}
+
+.row:has(em) > span {
+  padding-bottom: 11px;
 }
 
 .row > :last-child {

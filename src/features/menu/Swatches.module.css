@@ -1,0 +1,15 @@
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 44px);
+  gap: 8px;
+  padding: 10px;
+}
+
+.swatches button {
+  height: 44px !important;
+}
+
+.swatches button:hover,
+.swatches button.chosen {
+  outline: 3px solid var(--bone);
+}

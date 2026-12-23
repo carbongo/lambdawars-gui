@@ -6,7 +6,7 @@
 
 .setup {
   top: 180px;
-  bottom: calc(424px + var(--tall) * 0.4);
+  bottom: calc(var(--foot) + 300px + var(--tall) * 0.4);
   left: var(--x);
   display: flex;
   flex-direction: column;
@@ -56,7 +56,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 84px 210px 90px 150px 70px 44px;
+  grid-template-columns: minmax(0, 1fr) 84px 210px 90px 150px 70px;
   align-items: center;
   gap: 15px;
   height: 74px;
@@ -131,21 +131,6 @@
   height: 28px;
 }
 
-.swatches {
-  display: grid;
-  grid-template-columns: repeat(4, 44px);
-  gap: 8px;
-  padding: 10px;
-}
-
-.swatches button {
-  height: 44px !important;
-}
-
-.swatches button:hover {
-  outline: 3px solid var(--bone);
-}
-
 .ready {
   display: grid;
   justify-items: center;
@@ -154,17 +139,6 @@
 
 .yes {
   color: #8fc763;
-}
-
-.row button.remove {
-  display: grid;
-  place-items: center;
-  height: 44px;
-  color: var(--soft);
-}
-
-.row button.remove:hover {
-  color: #ff6a4d;
 }
 
 .rules {
@@ -225,7 +199,7 @@
 
 .chat,
 .friends {
-  bottom: 124px;
+  bottom: var(--foot);
   height: calc(280px + var(--tall) * 0.4);
 }
 
@@ -341,7 +315,7 @@
 }
 
 .setup.alone {
-  bottom: 124px;
+  bottom: var(--foot);
 }
 
 .watching {
@@ -354,14 +328,14 @@
   font-size: 24px;
 }
 
-.watching button {
+.watching .watch {
   height: 44px;
   margin-left: auto;
   padding: 0 20px;
   background: rgb(243 238 230 / 0.07);
 }
 
-.watching button:hover {
+.watching .watch:hover {
   background: var(--amber);
   color: var(--ink);
 }

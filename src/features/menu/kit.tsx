@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react'
-import { use, useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react'
+import { use, useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import mark from '../../assets/mark.png'
 import { cx } from '../../lib/cx'
@@ -30,12 +30,17 @@ export function Scroll({ className, latest, children }: { className?: string; la
 }
 
 /** A list that opens over everything, so scrolling panels never cut it off. */
-export function Drop({ label, value, disabled, children }: { label: string; value: ReactNode; disabled?: boolean; children: ReactNode }) {
+export function Drop({ label, value, disabled, quiet, children }: { label: string; value: ReactNode; disabled?: boolean; quiet?: boolean; children: ReactNode }) {
   const [shown, setShown] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLDivElement>(null)
   const stage = use(Stage)
   const close = () => setShown(false)
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key !== 'Escape' || !shown) return
+    e.stopPropagation()
+    close()
+  }
   const onBlur = (e: FocusEvent) => {
     const to = e.relatedTarget as Node | null
     if (!box.current?.contains(to) && !list.current?.contains(to)) close()
@@ -63,7 +68,7 @@ export function Drop({ label, value, disabled, children }: { label: string; valu
   }, [shown, stage])
 
   return (
-    <div ref={box} className={s.drop} onBlur={onBlur} onKeyDown={e => e.key === 'Escape' && close()}>
+    <div ref={box} className={cx(s.drop, quiet && s.quiet)} onBlur={onBlur} onKeyDown={onKey}>
       <button type="button" aria-label={label} aria-expanded={shown} disabled={disabled} onClick={() => setShown(!shown)}>
         {value}
         {!disabled && <ChevronDown size={20} aria-hidden />}

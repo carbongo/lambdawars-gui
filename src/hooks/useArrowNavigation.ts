@@ -5,6 +5,7 @@ const DIRECTIONS: Record<string, [number, number]> = { ArrowUp: [0, -1], ArrowDo
 
 const usesArrows = (el: Element | null, key: string) =>
   el instanceof HTMLTextAreaElement ||
+  (el instanceof HTMLElement && el.isContentEditable) ||
   (el instanceof HTMLInputElement && (el.type === 'range' ? key === 'ArrowLeft' || key === 'ArrowRight' : !['checkbox', 'radio', 'button'].includes(el.type)))
 
 const scope = () => {

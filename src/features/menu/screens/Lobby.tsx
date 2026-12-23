@@ -1,13 +1,13 @@
-import { Bot, Check, Ellipsis, Eye, Map, Plus, Users, X } from 'lucide-react'
-import { use, useEffect, useEffectEvent, useReducer, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { Bot, Check, Ellipsis, Eye, Map, Plus, Users } from 'lucide-react'
+import { useEffect, useEffectEvent, useReducer, useRef, useState } from 'react'
 import { Avatar } from '../../../components/ui/Avatar'
 import { FactionEmblem } from '../../../components/ui/FactionEmblem'
-import { access, colourHex, colours, communityMaps, difficulties, factions, mapById, maps, modeById, modes, type Access, type GameMap, type ModeId, type Rule } from '../../../data/game'
+import { access, colourHex, communityMaps, difficulties, factions, mapById, maps, modeById, modes, type Access, type GameMap, type ModeId, type Rule } from '../../../data/game'
 import { me, resolveLobby } from '../../../data/lobbies'
 import { friends } from '../../../data/mock'
 import { startLobby } from '../../../data/session'
 import { cx } from '../../../lib/cx'
+import { toast } from '../../../components/ui/toast'
 import { occupants, reduce, type Action, type Lobby as Game, type Occupant, type Slot } from '../../lobby/model'
 import { status } from '../../lobby/status'
 import { useCountdown } from '../../lobby/useCountdown'
@@ -17,8 +17,10 @@ import { Act, Plain } from '../controls'
 import { Ground } from '../Ground'
 import { Head } from '../Head'
 import { Choice, Drop, Scroll } from '../kit'
-import { backTo, visit } from '../open'
-import { Stage } from '../stage'
+import { NextHost } from '../NextHost'
+import { backTo, leaveTo, useBeforeBack, visit } from '../open'
+import { Player } from '../Player'
+import { Swatches } from '../Swatches'
 import { Swap } from '../Swap'
 import { Tabs } from '../Tabs'
 import { Talk } from '../Talk'
@@ -76,13 +78,21 @@ type Part = { lobby: Game; dispatch: (a: Action) => void }
 
 export function Lobby({ arg }: { arg: string }) {
   const [lobby, dispatch] = useReducer(reduce, arg, openLobby)
-  const { lines, onSay } = useTalk(banter(lobby))
+  const { lines, add, onSay } = useTalk(banter(lobby))
   const [tab, setTab] = useState<(typeof order)[number]>('players')
   const [hovered, setHovered] = useState<string>()
   const [removed, setRemoved] = useState(false)
+  const [leaving, setLeaving] = useState(false)
   const map = mapById(lobby.map)
   const mode = modeById(lobby.mode)
   const host = isHost(lobby)
+  const others = [...occupants(lobby), ...lobby.watching].filter(x => x.id !== me.id && !('ai' in x && x.ai))
+  useBeforeBack(host && !lobby.offline && others.length ? () => setLeaving(true) : undefined)
+
+  const onHost = (id: string, name: string) => {
+    dispatch({ type: 'host', id })
+    add({ text: `${name} is now the host` })
+  }
 
   useEffect(() => {
     const waiting = lobby.slots.find(x => x.occupant && x.occupant.id !== me.id && !x.occupant.ready)
@@ -132,7 +142,7 @@ export function Lobby({ arg }: { arg: string }) {
         <Swap id={tab} rank={id => order.indexOf(id)} className={s.body}>
           {shown =>
             shown === 'players' ? (
-              <Players lobby={lobby} dispatch={dispatch} hovered={hovered} onHover={setHovered} />
+              <Players lobby={lobby} dispatch={dispatch} onHost={onHost} hovered={hovered} onHover={setHovered} />
             ) : host ? (
               <Rules lobby={lobby} dispatch={dispatch} />
             ) : (
@@ -163,6 +173,16 @@ export function Lobby({ arg }: { arg: string }) {
         </div>
       </section>
 
+      {leaving && (
+        <NextHost
+          people={others}
+          onClose={() => setLeaving(false)}
+          onLeave={next => {
+            toast(`${next.name} is now the host`, { text: `You left ${lobby.name}.` })
+            leaveTo('play')()
+          }}
+        />
+      )}
       {removed && (
         <Ask title="The host removed you" go="Find another game" onGo={() => visit('browse', { replace: true })} onClose={backTo('play')}>
           You’re no longer in {lobby.name}. Plenty of other games are waiting.
@@ -172,7 +192,9 @@ export function Lobby({ arg }: { arg: string }) {
   )
 }
 
-function Players({ lobby, dispatch, hovered, onHover }: Part & { hovered?: string; onHover: (slot?: string) => void }) {
+type Hosted = Part & { onHost: (id: string, name: string) => void }
+
+function Players({ lobby, dispatch, onHost, hovered, onHover }: Hosted & { hovered?: string; onHover: (slot?: string) => void }) {
   const list = useRef<HTMLDivElement>(null)
   const pointed = useRef(false)
 
@@ -200,23 +222,34 @@ function Players({ lobby, dispatch, hovered, onHover }: Part & { hovered?: strin
               onPointerEnter={() => onHover(slot.id)}
               onPointerLeave={() => onHover()}
             >
-              <Seat lobby={lobby} slot={slot} dispatch={dispatch} />
+              <Seat lobby={lobby} slot={slot} dispatch={dispatch} onHost={onHost} />
             </div>
           ))}
-          {!lobby.offline && <Watching lobby={lobby} dispatch={dispatch} />}
+          {!lobby.offline && <Watching lobby={lobby} dispatch={dispatch} onHost={onHost} />}
         </Scroll>
       </div>
     </>
   )
 }
 
-function Watching({ lobby, dispatch }: Part) {
+function Watching({ lobby, dispatch, onHost }: Hosted) {
+  const manages = isHost(lobby) && !lobby.starting
   return (
     <div className={s.watching}>
       <Eye size={28} aria-hidden /> Watching
-      <span>{lobby.watching.length ? lobby.watching.map(w => w.name).join(', ') : 'Nobody'}</span>
+      {lobby.watching.length
+        ? lobby.watching.map(w =>
+            w.id === me.id ? (
+              <span key={w.id}>{w.name}</span>
+            ) : (
+              <Player key={w.id} name={w.name} onHost={manages ? () => onHost(w.id, w.name) : undefined} onRemove={manages ? () => dispatch({ type: 'leave', id: w.id }) : undefined}>
+                {w.name}
+              </Player>
+            ),
+          )
+        : <span>Nobody</span>}
       {seated(lobby) && !lobby.starting && (
-        <button type="button" onClick={() => dispatch({ type: 'watch', me })}>
+        <button type="button" className={s.watch} onClick={() => dispatch({ type: 'watch', me })}>
           Watch instead
         </button>
       )}
@@ -224,9 +257,8 @@ function Watching({ lobby, dispatch }: Part) {
   )
 }
 
-function Seat({ lobby, slot, dispatch }: Part & { slot: Slot }) {
+function Seat({ lobby, slot, dispatch, onHost }: Hosted & { slot: Slot }) {
   const o = slot.occupant
-  const [removing, setRemoving] = useState(false)
   if (!o)
     return (
       <>
@@ -249,19 +281,34 @@ function Seat({ lobby, slot, dispatch }: Part & { slot: Slot }) {
 
   const mine = o.id === me.id
   const host = isHost(lobby)
+  const manages = host && !mine && !lobby.starting
   const editable = !lobby.starting && (mine ? host || !o.ready : host && !!o.ai)
   const update = (patch: Partial<Occupant>) => dispatch({ type: 'update', slot: slot.id, patch })
   const taken = occupants(lobby).map(x => x.colour)
   const free = lobby.slots.filter(x => !x.occupant && x.team !== slot.team)
   const teams = [...new Set(free.map(x => x.team))]
+  const who = (
+    <>
+      {o.ai ? <Bot size={36} aria-hidden /> : <Avatar name={o.name} src={o.avatar} size={40} />}
+      <b>{o.name}</b>
+      {lobby.host === o.id && !lobby.offline ? <small>Host</small> : mine && <small>You</small>}
+    </>
+  )
 
   return (
     <>
-      <span className={s.who}>
-        {o.ai ? <Bot size={36} aria-hidden /> : <Avatar name={o.name} src={o.avatar} size={40} />}
-        <b>{o.name}</b>
-        {lobby.host === o.id && !lobby.offline ? <small>Host</small> : mine && <small>You</small>}
-      </span>
+      {mine ? (
+        <span className={s.who}>{who}</span>
+      ) : (
+        <Player
+          name={o.name}
+          ai={!!o.ai}
+          onHost={manages && !o.ai && !lobby.offline ? () => onHost(o.id, o.name) : undefined}
+          onRemove={manages ? () => dispatch({ type: 'remove', slot: slot.id }) : undefined}
+        >
+          <span className={s.who}>{who}</span>
+        </Player>
+      )}
       <Drop label="Team" value={slot.team || '–'} disabled={!editable || !teams.length}>
         {teams.map(t => (
           <button key={t} type="button" onClick={() => dispatch({ type: 'take', slot: free.find(x => x.team === t)!.id, me: o })}>
@@ -277,13 +324,7 @@ function Seat({ lobby, slot, dispatch }: Part & { slot: Slot }) {
         ))}
       </Drop>
       <Drop label="Colour" disabled={!editable} value={<i className={s.swatch} style={{ background: colourHex(o.colour) }} />}>
-        <div className={s.swatches}>
-          {colours
-            .filter(c => !taken.includes(c.id) || c.id === o.colour)
-            .map(c => (
-              <button key={c.id} type="button" title={c.name} style={{ background: c.hex }} onClick={() => update({ colour: c.id })} />
-            ))}
-        </div>
+        <Swatches value={colourHex(o.colour)} without={taken} onPick={c => update({ colour: c.id })} />
       </Drop>
       {o.ai ? (
         <Drop label="AI level" disabled={!editable} value={difficulties.find(d => d.id === o.ai)!.name}>
@@ -297,26 +338,7 @@ function Seat({ lobby, slot, dispatch }: Part & { slot: Slot }) {
         <span />
       )}
       <span className={cx(s.ready, o.ready && s.yes)}>{!lobby.offline && !(mine && host) && (o.ready ? <Check size={28} aria-label="Ready" /> : <Ellipsis size={28} aria-label="Not ready" />)}</span>
-      {mine || !host || lobby.starting ? (
-        <span />
-      ) : (
-        <button type="button" className={s.remove} aria-label={`Remove ${o.name}`} title={`Remove ${o.name}`} onClick={() => (o.ai ? dispatch({ type: 'remove', slot: slot.id }) : setRemoving(true))}>
-          <X size={26} />
-        </button>
-      )}
-      {removing && <Remove name={o.name} onClose={() => setRemoving(false)} onRemove={() => dispatch({ type: 'remove', slot: slot.id })} />}
     </>
-  )
-}
-
-/** On the stage, because the scrolling list would cut it off. */
-function Remove({ name, onRemove, onClose }: { name: string; onRemove: () => void; onClose: () => void }) {
-  const stage = use(Stage)
-  return createPortal(
-    <Ask title={`Remove ${name}?`} stay="Keep" go="Remove" onGo={onRemove} onClose={onClose}>
-      {name} leaves this game and can’t join it again.
-    </Ask>,
-    stage.current!,
   )
 }
 

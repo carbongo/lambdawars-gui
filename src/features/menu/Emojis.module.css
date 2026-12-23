@@ -1,0 +1,47 @@
+.emoji {
+  vertical-align: middle;
+  image-rendering: pixelated;
+  zoom: 2;
+}
+
+.emojis {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 60px;
+  display: grid;
+  grid-template-columns: repeat(9, 56px);
+  padding: 10px;
+  background: #262623;
+  outline: 1px solid var(--line);
+  animation: rise 0.14s ease-out;
+}
+
+.emojis button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 56px;
+}
+
+.emojis button:hover,
+.emojis button:focus-visible {
+  background: rgb(243 238 230 / 0.14);
+}
+
+.emojis button:is(:hover, :focus-visible)::after {
+  content: attr(data-code);
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  padding: 0 10px;
+  background: var(--bone);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 32px;
+  pointer-events: none;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}

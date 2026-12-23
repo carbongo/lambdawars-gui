@@ -18,7 +18,7 @@ export function Ask({ title, children, stay, go, onGo, onClose }: AskProps) {
     <div className={s.veil} role="dialog" aria-label={title}>
       <div className={s.ask}>
         <h2>{title}</h2>
-        {children && <p>{children}</p>}
+        {children && <div className={s.text}>{children}</div>}
         <div className={s.answers}>
           {stay && (
             <button type="button" autoFocus onClick={onClose}>
