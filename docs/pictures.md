@@ -11,7 +11,7 @@ Needs `numpy`, `Pillow`, Blender 5 (`BLENDER=path` if not found) and `ffmpeg` (t
 | `--only` | Writes | Shows |
 |---|---|---|
 | `units` | `figures/<unit>.webp` | whole unit: factions, unit guide, profile, results |
-| `modes` | `modes/<mode>-unit.webp` | unit on a Play rectangle, missions, loading |
+| `modes` | `modes/<mode>-unit.webp` | unit on a Play rectangle, missions, loading, settings |
 | `places` | `modes/<place>-scene.webp` | the background in one colour |
 
 | File in `scripts/render` | |
