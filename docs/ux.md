@@ -77,13 +77,18 @@ Browse: Everything / Added / Yours, maps or missions, search, sort; the side pan
 
 Graphics, Sound, Voice, Mouse, Keyboard, Gameplay. Each tab shows the few options most players touch; "N more options" opens the rest (every option of the game) under its technical name (Anti-aliasing, V-Sync, Shader detail, …) with a plain hint, its choices naming the technology (MSAA, anisotropic, deferred). Screen sizes cover 4:3 to 32:9; picking one sets the screen shape. Blood: lots, a little or none. Keyboard is a picture of the keys coloured by action group, for commanding and playing a unit; click a key, press the new one.
 
-## Looks (`#/looks/<1-3>`)
+## Looks (`#/looks/<route>/<arg>`)
 
-The new look on three screens at 16:9; open one, then arrow keys flip through them. Flat dark panels, straight rectangles, one amber (`#e49812`), Chakra Petch, underlined tabs.
+The new look of every screen, on the routes above with the same content, at 16:9. `#/looks` shows them all; in one, arrow keys flip through them. Flat dark panels, straight rectangles, one amber (`#e49812`), Chakra Petch, underlined tabs.
 
-| Screen | Shows |
+| Screen | How it differs |
 |---|---|
-| All | the game's two menu videos in one loop, dimmed behind Play and hosting; bottom right: current track (click turns music off and on); top right: global chat (Enter), folded away, its icon blinks twice and keeps a dot on new messages, friends. The top bar and its quit button slide in on leaving the main menu and stay; screens and tabs slide in the direction of travel |
-| Main menu | Play first and biggest, Continue, then the rest as one list ending in Quit, which asks first; bottom right: the three latest news and a Discord link that opens in the player's browser |
-| Play | category tabs; each mode is a rectangle with a unit in front of a place from the game in one colour, its description shown when pointed at (`src/assets/modes/<mode>-unit`, `-scene`) |
-| Host | after Civilization VI: Rules / Players tabs over game chat and friends, each scrolling on its own; beside them the map with start spots over Start |
+| All | the game's two menu videos in one loop, dimmed behind everything but the main menu. Top bar (stays while screens slide): sections, global chat (Enter; everyone or friends), friends, quit. Bottom right: current track, click turns music off and on. Esc closes what is open, then goes back |
+| Main menu | Play first and biggest, Continue, then one list ending in Quit; bottom right: three latest news and Discord, which opens in the browser |
+| Play | category tabs; each mode is a unit in front of a place from the game in one colour, its description shown when pointed at |
+| Browse, saves, workshop, profile, results | list on the left, what is picked on the right with the one amber action under it |
+| Lobby | Rules / Players tabs over game chat and friends; beside them the map with start spots over Start |
+| Campaign, factions, units | the unit large, in front of its place |
+| News | the list stays beside the article |
+| Settings | the side pane explains the setting pointed at |
+| Loading, in the game | full screen, no top bar; the pause menu mirrors the main menu, its settings, save and load open in place |

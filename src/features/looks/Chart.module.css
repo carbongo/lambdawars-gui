@@ -1,0 +1,70 @@
+.chart ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin: 18px 0 12px;
+  padding: 0;
+  color: var(--soft);
+  font-size: 23px;
+  list-style: none;
+}
+
+.chart li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart li i {
+  width: 24px;
+  height: 8px;
+  outline: 1px solid rgb(243 238 230 / 0.4);
+}
+
+.chart li b {
+  min-width: 40px;
+  color: var(--bone);
+  font-weight: 500;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+}
+
+.chart text {
+  fill: var(--soft);
+  font-size: 19px;
+}
+
+.rule {
+  stroke: var(--line);
+}
+
+.at {
+  stroke: rgb(243 238 230 / 0.5);
+}
+
+.line polyline {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.me polyline {
+  stroke-width: 5;
+}
+
+.line polyline.edge {
+  stroke: rgb(243 238 230 / 0.35);
+  stroke-width: 5;
+}
+
+.me polyline.edge {
+  stroke-width: 7;
+}
+
+.line circle {
+  stroke: var(--bone);
+  stroke-width: 2;
+}

@@ -10,6 +10,8 @@
 }
 
 .card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px 320px;
   display: grid;
   gap: 12px;
   padding: 0;

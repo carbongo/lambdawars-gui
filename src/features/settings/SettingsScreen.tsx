@@ -12,13 +12,10 @@ import { cx } from '../../lib/cx'
 import { Brightness } from './Brightness'
 import { KeysPanel } from './KeysPanel'
 import { MicTest } from './MicTest'
-import { defaults, qualityPresets, tabs, type Row, type TabId, type Value } from './options'
+import { defaults, matchesPreset, qualityPresets, shapeOf, tabs, type Row, type TabId, type Value } from './options'
 import { settings, useSettings } from './store'
 import { defaultBinds } from './keys'
 import styles from './SettingsScreen.module.css'
-
-const matchesPreset = (values: Record<string, Value>) =>
-  Object.entries(qualityPresets[values.quality as number] ?? {}).every(([k, v]) => values[k] === v)
 
 export function SettingsScreen({ initialTab }: { initialTab?: string }) {
   const [tabId, setTabId] = useState<TabId>((tabs.find(t => t.id === initialTab)?.id ?? 'graphics') as TabId)
@@ -102,12 +99,6 @@ export function SettingsScreen({ initialTab }: { initialTab?: string }) {
       </div>
     </section>
   )
-}
-
-const shapes = [4 / 3, 16 / 9, 16 / 10, 21 / 9, 32 / 9]
-const shapeOf = (resolution: string) => {
-  const [w, h] = resolution.split(' × ').map(Number)
-  return shapes.reduce((best, r, i) => (Math.abs(r - w / h) < Math.abs(shapes[best] - w / h) ? i : best), 0)
 }
 
 type RowProps = { row: Row; values: Record<string, Value>; onChange: (row: Row, value: Value) => void }

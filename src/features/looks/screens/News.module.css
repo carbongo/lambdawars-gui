@@ -1,0 +1,126 @@
+.list,
+.article {
+  position: absolute;
+  top: 128px;
+  display: flex;
+  height: 828px;
+  background: var(--panel);
+}
+
+.list {
+  left: 96px;
+  width: 486px;
+}
+
+.list button {
+  display: block;
+  width: 100%;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--line);
+  font-size: 25px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.list button:hover {
+  background: rgb(243 238 230 / 0.09);
+}
+
+.list button.picked {
+  background: rgb(228 152 18 / 0.14);
+  box-shadow: inset 5px 0 0 var(--amber);
+}
+
+.list small {
+  display: block;
+  color: var(--soft);
+  font-size: 20px;
+}
+
+.article {
+  left: 602px;
+  width: 1222px;
+  animation: show 0.25s ease-out;
+}
+
+.cover {
+  display: block;
+  width: 1214px;
+  height: 420px;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+
+.text {
+  width: 900px;
+  padding: 36px 0 48px 56px;
+  font-size: 26px;
+  line-height: 1.5;
+}
+
+.text > small {
+  color: var(--amber);
+  font-size: 23px;
+}
+
+.text h1 {
+  margin: 0 0 20px;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.text h2 {
+  margin: 36px 0 10px;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.text p {
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+
+.text p.lead {
+  color: var(--soft);
+  font-size: 30px;
+}
+
+.text p.item {
+  position: relative;
+  margin-bottom: 8px;
+  padding-left: 28px;
+}
+
+.item::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 4px;
+  width: 8px;
+  height: 8px;
+  background: var(--amber);
+}
+
+.text img {
+  display: block;
+  max-width: 100%;
+  margin: 24px 0;
+}
+
+.text a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  color: var(--soft);
+  text-decoration: none;
+}
+
+.text a:hover {
+  color: var(--amber);
+}
+
+@keyframes show {
+  from { opacity: 0; }
+}

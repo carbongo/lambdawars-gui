@@ -20,7 +20,7 @@ export function Play() {
   return (
     <>
       <Tabs tabs={tabs} value={id} onChange={setId} className={s.tabs} />
-      <Swap id={id} order={order} className={s.stage}>
+      <Swap id={id} rank={id => order.indexOf(id)} className={s.stage}>
         {shown => <Cards modes={categories.find(c => c.id === shown)!.modes} />}
       </Swap>
     </>

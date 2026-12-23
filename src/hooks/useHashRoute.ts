@@ -41,6 +41,21 @@ function read(): Location {
 
 const visited: string[] = [location.hash]
 
+export function go(to: Route, arg?: string, { replace = false } = {}) {
+  const hash = arg ? `#/${to}/${arg}` : `#/${to}`
+  if (!replace) return void (location.hash = hash)
+  visited.pop()
+  location.replace(hash)
+}
+
+export function back() {
+  if (visited.length > 1) return history.back()
+  go(parents[read().route] ?? 'home', undefined, { replace: true })
+}
+
+/** The address one step back, if this visit has one. */
+export const before = () => visited.at(-2)
+
 export function useHashRoute() {
   const [where, setWhere] = useState(read)
 
@@ -58,18 +73,6 @@ export function useHashRoute() {
     addEventListener('hashchange', onChange)
     return () => removeEventListener('hashchange', onChange)
   }, [])
-
-  const go = (to: Route, arg?: string, { replace = false } = {}) => {
-    const hash = arg ? `#/${to}/${arg}` : `#/${to}`
-    if (!replace) return void (location.hash = hash)
-    visited.pop()
-    location.replace(hash)
-  }
-
-  const back = () => {
-    if (visited.length > 1) return history.back()
-    go(parents[where.route] ?? 'home', undefined, { replace: true })
-  }
 
   return [where, go, back] as const
 }

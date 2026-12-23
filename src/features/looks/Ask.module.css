@@ -1,0 +1,59 @@
+.veil {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.75);
+  animation: veil 0.2s;
+}
+
+.ask {
+  width: 680px;
+  padding: 40px;
+  background: #171715;
+}
+
+.ask h2 {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 500;
+}
+
+.ask p {
+  margin: 12px 0 0;
+  color: var(--soft);
+  font-size: 26px;
+  line-height: 1.35;
+}
+
+.answers {
+  display: flex;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.answers button {
+  flex: 1;
+  height: 76px;
+  background: rgb(243 238 230 / 0.1);
+  font-size: 30px;
+}
+
+.answers button:hover {
+  background: rgb(243 238 230 / 0.2);
+}
+
+.answers .go {
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.answers .go:hover {
+  background: #f7ae2c;
+}
+
+@keyframes veil {
+  from { opacity: 0; }
+}

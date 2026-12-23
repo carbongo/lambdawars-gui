@@ -22,7 +22,7 @@ export const saves: Save[] = [
 const day = 86400000
 export function when(iso: string, now = Date.UTC(2026, 11, 11, 21)) {
   const d = new Date(iso)
-  const days = Math.floor((now - d.getTime()) / day)
+  const days = Math.floor(now / day) - Math.floor(d.getTime() / day)
   const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })
   if (days < 1) return `Today, ${time}`
   if (days < 2) return `Yesterday, ${time}`

@@ -1,0 +1,111 @@
+.cols {
+  grid-template-columns: minmax(0, 1fr) 270px 130px 210px;
+}
+
+.cols small {
+  display: block;
+  color: var(--soft);
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+button.match {
+  height: 86px;
+}
+
+.cols b {
+  color: var(--soft);
+  font-weight: 600;
+}
+
+.cols b.won {
+  color: var(--amber);
+}
+
+.where {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.where img {
+  width: 64px;
+  height: 64px;
+}
+
+.where svg {
+  margin: 0 24px 0 auto;
+}
+
+.when {
+  color: var(--soft);
+  font-size: 23px;
+}
+
+.side {
+  overflow: hidden;
+}
+
+.side::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(rgb(12 11 9 / 0.7), transparent 30%, transparent 45%, rgb(12 11 9 / 0.92) 72%);
+}
+
+.scene {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.figure {
+  position: absolute;
+  top: 130px;
+  right: 30px;
+  height: 740px;
+}
+
+.me {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+  font-size: 24px;
+}
+
+.me h2 {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.side dl {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px 32px;
+  margin: auto 0 0;
+  padding: 32px;
+}
+
+.side dd {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.side dt {
+  color: rgb(243 238 230 / 0.8);
+  font-size: 23px;
+}

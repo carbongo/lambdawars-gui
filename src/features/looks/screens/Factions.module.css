@@ -1,0 +1,136 @@
+.sides {
+  position: absolute;
+  top: 128px;
+  left: 96px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 1728px;
+  height: 828px;
+}
+
+.sides button.side {
+  position: relative;
+  display: flex;
+  align-items: end;
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.12s;
+}
+
+.side:active {
+  transform: scale(0.99);
+}
+
+.side::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(transparent 26%, rgb(12 11 9 / 0.86) 58%, rgb(12 11 9 / 0.95));
+}
+
+.side::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  box-shadow: inset 0 0 0 5px var(--amber);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.side:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+.scene {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.side:is(:hover, :focus-visible) .scene {
+  transform: translateX(-2%);
+}
+
+.squad {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 60%;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.side:is(:hover, :focus-visible) .squad {
+  transform: scale(1.04);
+}
+
+.squad img {
+  position: absolute;
+  top: 44px;
+  height: 620px;
+}
+
+.squad img:nth-child(1) {
+  left: 24px;
+  height: 560px;
+  opacity: 0.92;
+}
+
+.squad img:nth-child(2) {
+  top: 70px;
+  right: 60px;
+  height: 590px;
+}
+
+.squad img:nth-child(3) {
+  top: 32px;
+  left: 330px;
+  height: 680px;
+}
+
+.text {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+  padding: 0 40px 34px;
+  font-size: 25px;
+  line-height: 1.35;
+}
+
+.text > small {
+  color: #ffc04d;
+  font-size: 26px;
+}
+
+.text b {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 84px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.trait {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.trait svg {
+  flex: none;
+  color: var(--amber);
+}
+
+.text em {
+  margin-top: 8px;
+  color: var(--amber);
+  font-size: 28px;
+  font-style: normal;
+  font-weight: 600;
+}

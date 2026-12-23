@@ -6,7 +6,8 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Barlow (Fontsourc
 |---|---|
 | `src/components/ui` | generic pieces: Logo (shapes from `scripts/logo.mjs`), ArtCard, Panel, Button, Dialog, Picker (popover), Segmented, Toggle, Slider, Toasts (`toast()` in `toast.ts`), Avatar, PersonRow, Tabs, KeyHint |
 | `src/components/layout` | TopNav, HintBar, KeyArt (crossfading backdrop), Fx (embers, heat flash) |
-| `src/features/<area>` | one folder per screen: home, play, factions, social, lobby, browse, campaign (missions), units, saves, match (loading, game with pause menu), results, profile, events, workshop (browse, publish), settings, looks (drafts of the new look) |
+| `src/features/<area>` | one folder per screen: home, play, factions, social, lobby, browse, campaign (missions), units, saves, match (loading, game with pause menu), results, profile, events, workshop (browse, publish), settings, looks (the new look of every screen) |
+| `src/assets/figures`, `src/assets/modes` | for the looks: every unit cut out, rendered from the game's models; mode units (`-unit`) and places in one colour (`-scene`) |
 | `src/data` | mocks and the seam the game bridge replaces: `game.ts` (modes, rules, factions, maps with start spots, community maps), `lobbies.ts`, `missions.ts`, `units.ts`, `tips.ts`, `matches.ts`, `saves.ts`, `session.ts` (what is being loaded or played), `workshop.ts`, `events.json`, `art.ts`, `music.ts` |
 | `src/hooks` | useHashRoute, useMusic, useUiSounds, useUiScale, useHotkeys, useArrowNavigation, useIdle, usePageActive |
 | `src/styles/tokens.css` | design tokens (Ember look) and shared keyframes |
@@ -14,7 +15,9 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Barlow (Fontsourc
 
 ## Routing
 
-`#/<route>/<arg>`; the arg is the rest of the path (`lobby/host-annihilation@hlw_village`). Back follows app history, else the route's parent (lobby, browse, mission, units, saves → play; publish → workshop; results → profile). Loading, game and looks hide the nav and hint bar.
+`#/<route>/<arg>`; the arg is the rest of the path (`lobby/host-annihilation@hlw_village`). Back follows app history, else the route's parent (lobby, browse, mission, units, saves → play; publish → workshop; results → profile). Loading and game hide the nav and hint bar.
+
+The looks have the same routes under `#/looks/`, listed in `features/looks/screens.ts`; they share the data and stores and draw their own bar, chat and toasts (`Shell`). In the gallery's small pictures `Live` is false: no timers, no navigation.
 
 ## Stores
 

@@ -1,0 +1,99 @@
+.mode {
+  width: 230px;
+}
+
+.mode > div > button:only-of-type {
+  height: 56px;
+}
+
+.cols {
+  grid-template-columns: minmax(0, 1fr) 200px 210px 220px;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cols small {
+  display: block;
+  color: var(--soft);
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.name small {
+  color: var(--amber);
+}
+
+.where {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.where img {
+  width: 52px;
+  height: 52px;
+}
+
+.seats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--soft);
+  font-size: 22px;
+}
+
+.seats i {
+  display: flex;
+  gap: 4px;
+}
+
+.seats u,
+.top u {
+  width: 12px;
+  height: 22px;
+  outline: 1px solid rgb(243 238 230 / 0.35);
+  outline-offset: -1px;
+}
+
+.full {
+  color: var(--soft);
+}
+
+.top {
+  display: flex;
+  height: 396px;
+}
+
+.top ul {
+  flex: 1;
+  margin: 0;
+  padding: 10px 0;
+  list-style: none;
+}
+
+.top li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 47px;
+  padding: 0 18px;
+  font-size: 23px;
+}
+
+.top li small {
+  margin-left: auto;
+  color: var(--amber);
+  font-size: 18px;
+}
+
+.open {
+  color: var(--soft);
+}
+
+.lit {
+  background: rgb(243 238 230 / 0.09);
+}

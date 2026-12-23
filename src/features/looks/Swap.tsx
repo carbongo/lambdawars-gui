@@ -5,9 +5,9 @@ import s from './Swap.module.css'
 const LEAVING = 130
 
 /** Slides from one view to the next, in the direction of travel. */
-export function Swap<Id extends string | number>({ id, order, className, children }: { id: Id; order: readonly Id[]; className?: string; children: (id: Id) => ReactNode }) {
+export function Swap<Id extends string | number>({ id, rank, className, children }: { id: Id; rank: (id: Id) => number; className?: string; children: (id: Id) => ReactNode }) {
   const [view, setView] = useState<{ id: Id; old?: Id; way: number }>({ id, way: 0 })
-  if (view.id !== id) setView({ id, old: view.id, way: order.indexOf(id) > order.indexOf(view.id) ? 1 : -1 })
+  if (view.id !== id) setView({ id, old: view.id, way: rank(id) >= rank(view.id) ? 1 : -1 })
 
   useEffect(() => {
     if (view.old === undefined) return

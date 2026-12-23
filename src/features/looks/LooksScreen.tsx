@@ -1,18 +1,20 @@
 import { ChevronLeft, ChevronRight, LayoutGrid } from 'lucide-react'
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react'
+import { visit } from './open'
+import { find, looks, pathOf } from './screens'
 import { Shell } from './Shell'
-import { looks } from './looks'
 import styles from './LooksScreen.module.css'
 import './fonts'
 
-const show = (n?: number) => location.replace(n === undefined ? '#/looks' : `#/looks/${n + 1}`)
+const isTyping = (el: EventTarget | null) => el instanceof Element && el !== document.body
 
 export function LooksScreen({ arg, playing, track }: { arg: string; playing: boolean; track?: string }) {
-  const index = looks[Number(arg) - 1] ? Number(arg) - 1 : -1
-  const step = (by: number) => show((index + by + looks.length) % looks.length)
+  const look = find(arg)?.look
+  const index = look ? looks.indexOf(look) : -1
+  const step = (by: number) => visit(pathOf(looks[(index + by + looks.length) % looks.length]), { replace: true })
 
   const onKey = useEffectEvent((e: KeyboardEvent) => {
-    if (index < 0 || e.target instanceof HTMLInputElement || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return
+    if (index < 0 || isTyping(e.target) || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return
     e.preventDefault()
     e.stopImmediatePropagation()
     step(e.key === 'ArrowLeft' ? -1 : 1)
@@ -23,13 +25,13 @@ export function LooksScreen({ arg, playing, track }: { arg: string; playing: boo
     return () => removeEventListener('keydown', listen, true)
   }, [])
 
-  if (index < 0)
+  if (!look)
     return (
       <section className={styles.gallery}>
         {looks.map((l, i) => (
-          <button key={l.name} type="button" className={styles.card} onClick={() => (location.hash = `/looks/${i + 1}`)}>
+          <button key={l.route} type="button" className={styles.card} onClick={() => visit(pathOf(l))}>
             <Frame still>
-              <Shell index={i} />
+              <Shell path={pathOf(l)} />
             </Frame>
             <span className={styles.caption}>
               <b>{i + 1}</b>
@@ -43,11 +45,10 @@ export function LooksScreen({ arg, playing, track }: { arg: string; playing: boo
       </section>
     )
 
-  const { name, idea } = looks[index]
   return (
     <section className={styles.single}>
       <header className={styles.bar}>
-        <button type="button" onClick={() => show()}>
+        <button type="button" onClick={() => location.replace('#/looks')}>
           <LayoutGrid size={18} aria-hidden /> All looks
         </button>
         <span className={styles.current}>
@@ -55,16 +56,16 @@ export function LooksScreen({ arg, playing, track }: { arg: string; playing: boo
             <ChevronLeft size={22} />
           </button>
           <b>
-            {index + 1}. {name}
+            {index + 1}. {look.name}
           </b>
           <button type="button" aria-label="Next look" onClick={() => step(1)}>
             <ChevronRight size={22} />
           </button>
         </span>
-        <span className={styles.idea}>{idea}</span>
+        <span className={styles.idea}>{look.idea}</span>
       </header>
       <Frame>
-        <Shell index={index} playing={playing} track={track} />
+        <Shell path={arg} playing={playing} track={track} />
       </Frame>
     </section>
   )

@@ -133,44 +133,11 @@
   color: var(--amber);
 }
 
-.veil {
-  position: absolute;
-  z-index: 5;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: rgb(0 0 0 / 0.75);
-  animation: veil 0.2s;
+.channels {
+  gap: 36px;
 }
 
-.ask {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  width: 640px;
-  padding: 40px;
-  background: #171715;
-}
-
-.ask h2 {
-  grid-column: span 2;
-  margin: 0 0 20px;
-  font-size: 42px;
-  font-weight: 500;
-}
-
-.ask button {
-  height: 76px;
-  background: rgb(243 238 230 / 0.1);
-  font-size: 30px;
-}
-
-.ask .go {
-  background: var(--amber);
-  color: var(--ink);
-  font-weight: 600;
-}
-
-@keyframes veil {
-  from { opacity: 0; }
+.channels button {
+  height: 54px;
+  font-size: 26px;
 }

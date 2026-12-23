@@ -1,0 +1,50 @@
+.notes {
+  position: absolute;
+  z-index: 4;
+  bottom: 28px;
+  left: 96px;
+  display: flex;
+  gap: 16px;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 76px;
+  padding-right: 28px;
+  background: #262623;
+  box-shadow: inset 0 -3px 0 var(--amber);
+  font-size: 23px;
+  animation: rise 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.note svg {
+  margin-left: 24px;
+  color: var(--amber);
+}
+
+.note img {
+  width: 122px;
+  height: 73px;
+  align-self: start;
+  object-fit: cover;
+}
+
+.note p {
+  max-width: 560px;
+  margin: 0;
+  color: var(--soft);
+  line-height: 1.25;
+}
+
+.note b {
+  display: block;
+  color: var(--bone);
+  font-size: 26px;
+  font-weight: 500;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}

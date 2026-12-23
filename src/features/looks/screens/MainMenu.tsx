@@ -24,7 +24,7 @@ export function MainMenu() {
         <h1>Lambda Wars</h1>
       </div>
       <nav className={s.menu}>
-        <button type="button" className={s.play} onClick={open('looks/2')}>
+        <button type="button" className={s.play} onClick={open('play')}>
           Play <small>23 games open</small>
         </button>
         <button type="button" className={s.resume} onClick={open('mission/sp_radio_tower')}>
