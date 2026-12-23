@@ -16,7 +16,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(1200px 640px at 100% 100%, rgb(8 8 7 / 0.92) 55%, transparent),
+    radial-gradient(1200px 640px at calc(100% - var(--x) + 96px) 100%, rgb(8 8 7 / 0.92) 55%, transparent),
     linear-gradient(rgb(8 8 7 / 0.8), transparent 22%),
     linear-gradient(90deg, rgb(8 8 7 / 0.94) 12%, rgb(8 8 7 / 0.72) 36%, transparent 62%);
   transition: opacity 0.6s;

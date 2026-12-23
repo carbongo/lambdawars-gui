@@ -1,11 +1,13 @@
 import { ChevronLeft, ChevronRight, LayoutGrid } from 'lucide-react'
-import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useEffectEvent, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { visit } from './open'
 import { find, looks, pathOf } from './screens'
 import { Shell } from './Shell'
 import styles from './LooksScreen.module.css'
 import './fonts'
 
+const MARGIN = 96
+const WIDEST = 2330
 const isTyping = (el: EventTarget | null) => el instanceof Element && el !== document.body
 
 export function LooksScreen({ arg, playing, track }: { arg: string; playing: boolean; track?: string }) {
@@ -71,17 +73,32 @@ export function LooksScreen({ arg, playing, track }: { arg: string; playing: boo
   )
 }
 
+/** Screens are drawn for 1920 × 1080; other shapes get more width or height, never less. */
+const fitted = (width: number, height: number) => {
+  const scale = Math.min(width / 1920, height / 1080)
+  const [w, h] = [width / scale, height / scale]
+  const content = Math.min(w - 2 * MARGIN, WIDEST)
+  return {
+    width: w,
+    height: h,
+    transform: `scale(${scale})`,
+    '--w': `${content}px`,
+    '--x': `${(w - content) / 2}px`,
+    '--taller': h / 1080 - 1,
+  } as CSSProperties
+}
+
 function Frame({ still, children }: { still?: boolean; children: ReactNode }) {
   const frame = useRef<HTMLDivElement>(null)
-  const [scale, setScale] = useState(0)
+  const [fit, setFit] = useState<CSSProperties>()
   useEffect(() => {
-    const observer = new ResizeObserver(([e]) => setScale(Math.min(e.contentRect.width / 1920, e.contentRect.height / 1080)))
+    const observer = new ResizeObserver(([e]) => setFit(fitted(e.contentRect.width, e.contentRect.height)))
     observer.observe(frame.current!)
     return () => observer.disconnect()
   }, [])
   return (
     <div ref={frame} className={styles.frame} inert={still}>
-      <div className={styles.stage} style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+      <div className={styles.stage} style={fit}>
         {children}
       </div>
     </div>

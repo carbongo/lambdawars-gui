@@ -1,7 +1,7 @@
 .head {
   position: absolute;
-  top: 96px;
-  left: 108px;
+  top: calc(96px + var(--tall) * 0.35);
+  left: calc(var(--x) + 12px);
   display: flex;
   align-items: center;
   gap: 26px;
@@ -18,8 +18,8 @@
 
 .menu {
   position: absolute;
-  top: 230px;
-  left: 108px;
+  top: calc(230px + var(--tall) * 0.35);
+  left: calc(var(--x) + 12px);
   width: 600px;
 }
 
@@ -77,8 +77,8 @@
 .aside {
   --soft: rgb(243 238 230 / 0.75);
   position: absolute;
-  right: 96px;
-  bottom: 48px;
+  right: var(--x);
+  bottom: 120px;
   width: 560px;
 }
 
@@ -101,7 +101,7 @@
   white-space: nowrap;
 }
 
-.aside > button:hover {
+.aside > button:not(:last-child):hover {
   color: var(--amber);
 }
 
@@ -115,11 +115,12 @@
   text-overflow: ellipsis;
 }
 
-.aside small {
+.aside > button:not(:last-child) small {
   color: var(--soft);
   font-size: 21px;
 }
 
 .aside > :last-child {
-  margin-top: 14px;
+  width: 100%;
+  margin-top: 24px;
 }

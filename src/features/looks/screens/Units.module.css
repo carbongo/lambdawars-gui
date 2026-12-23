@@ -1,14 +1,16 @@
 .roster,
 .facts {
   position: absolute;
-  left: 96px;
-  width: 1096px;
+  left: var(--x);
+  width: var(--main);
   background: var(--panel);
 }
 
 .roster {
   top: 180px;
-  height: 496px;
+  bottom: 404px;
+  display: flex;
+  flex-direction: column;
 }
 
 .tabs {
@@ -44,21 +46,22 @@
 
 .body {
   position: relative;
-  height: 420px;
+  flex: 1;
   overflow: clip;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  grid-auto-rows: 128px;
+  grid-template-columns: repeat(auto-fill, minmax(max(130px, var(--main) * 0.09), 1fr));
+  grid-auto-rows: minmax(128px, 1fr);
   gap: 6px;
+  height: 100%;
   padding: 12px 20px;
 }
 
 .grid button {
   display: grid;
-  align-content: start;
+  grid-template-rows: minmax(0, 1fr) 40px;
   justify-items: center;
   gap: 3px;
   padding-top: 4px;
@@ -73,8 +76,8 @@
 }
 
 .grid img {
-  width: 80px;
-  height: 80px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
@@ -90,10 +93,10 @@
 }
 
 .facts {
-  top: 696px;
+  bottom: 124px;
   display: grid;
-  grid-template-columns: 1fr 260px 260px;
-  gap: 32px;
+  grid-template-columns: 1fr 240px 240px;
+  gap: 26px;
   height: 260px;
   padding: 18px 28px;
 }
@@ -108,7 +111,7 @@
 
 .facts dl > div {
   display: grid;
-  grid-template-columns: 170px 1fr;
+  grid-template-columns: 160px 1fr;
   align-items: center;
 }
 
@@ -193,16 +196,16 @@
 .figure {
   position: absolute;
   top: 28px;
-  left: 36px;
-  width: 540px;
-  height: 700px;
+  left: 0;
+  width: 100%;
+  height: calc(700px + var(--tall) * 0.9);
   object-fit: contain;
   object-position: 50% 0;
 }
 
 .floats {
   top: 60px;
-  height: 400px;
+  height: calc(400px + var(--tall) * 0.9);
   object-position: 50% 50%;
 }
 

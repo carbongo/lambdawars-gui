@@ -1,12 +1,12 @@
 .sides {
   position: absolute;
   top: 128px;
-  left: 96px;
+  bottom: 124px;
+  left: var(--x);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
-  width: 1728px;
-  height: 828px;
+  width: var(--w);
 }
 
 .sides button.side {
@@ -59,7 +59,10 @@
 
 .squad {
   position: absolute;
-  inset: 0;
+  top: calc(var(--tall) * 0.35);
+  left: calc(50% - 427px);
+  width: 854px;
+  height: 828px;
   transform-origin: 50% 60%;
   transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }

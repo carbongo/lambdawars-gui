@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Avatar } from '../../components/ui/Avatar'
 import { career } from '../../data/matches'
-import { discord, friends, player } from '../../data/mock'
+import { friends, player } from '../../data/mock'
 import type { Person, Presence } from '../../data/types'
 import { cx } from '../../lib/cx'
 import { Discord } from './Discord'
@@ -54,9 +54,7 @@ export function People({ className }: { className?: string }) {
           </div>
         ))}
       </Scroll>
-      <footer>
-        <Discord /> <small>{discord.online} there now</small>
-      </footer>
+      <Discord />
     </section>
   )
 }

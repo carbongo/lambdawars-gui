@@ -1,12 +1,12 @@
 .steps {
   position: absolute;
   top: 180px;
-  left: 96px;
+  bottom: 124px;
+  left: var(--x);
   display: grid;
   grid-template: 1fr 1fr / 1fr 1fr;
   gap: 20px;
-  width: 1096px;
-  height: 776px;
+  width: var(--main);
 }
 
 .steps > section {
@@ -160,14 +160,15 @@
 
 .preview {
   flex: none;
-  width: 612px;
-  height: 396px;
+  width: 100%;
+  aspect-ratio: 1.545;
   object-fit: cover;
 }
 
 .card {
   display: flex;
-  height: 280px;
+  flex: 1;
+  min-height: 280px;
 }
 
 .card > :first-child {

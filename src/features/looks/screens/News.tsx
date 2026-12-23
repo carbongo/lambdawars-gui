@@ -31,7 +31,12 @@ function Article({ event: e }: { event: SteamEvent }) {
   return (
     <article className={s.article}>
       <Scroll>
-        {e.image && <img className={s.cover} src={e.image} alt="" />}
+        {e.image && (
+          <div className={s.cover}>
+            <img src={e.image} alt="" className={s.blurred} />
+            <img src={e.image} alt="" />
+          </div>
+        )}
         <div className={s.text}>
           <small>
             {kindLabel[e.kind]} · {eventDate(e.date)}

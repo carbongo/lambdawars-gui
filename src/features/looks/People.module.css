@@ -73,13 +73,3 @@
   background: none;
   color: var(--soft);
 }
-
-.people footer {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-between;
-  height: 72px;
-  padding: 0 28px;
-  border-top: 1px solid var(--line);
-}

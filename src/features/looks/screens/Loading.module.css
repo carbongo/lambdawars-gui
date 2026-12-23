@@ -31,8 +31,8 @@
 }
 
 .loading header {
-  top: 104px;
-  left: 96px;
+  top: calc(104px + var(--tall) * 0.35);
+  left: var(--x);
 }
 
 .loading header small {
@@ -48,8 +48,8 @@
 }
 
 .teams {
-  top: 320px;
-  left: 96px;
+  top: calc(320px + var(--tall) * 0.35);
+  left: var(--x);
   display: grid;
   grid-template-columns: 440px 440px;
   gap: 28px;
@@ -83,20 +83,20 @@
 }
 
 .map {
-  top: 144px;
-  right: 96px;
+  top: calc(144px + var(--tall) * 0.35);
+  right: var(--x);
 }
 
 .unit {
-  right: 180px;
+  right: calc(var(--x) + 84px);
   bottom: 0;
-  height: 900px;
+  height: calc(900px * (1 + var(--taller) * 0.5));
 }
 
 .loading footer {
-  right: 96px;
+  right: var(--x);
   bottom: 56px;
-  left: 96px;
+  left: var(--x);
   color: var(--soft);
   font-size: 26px;
 }

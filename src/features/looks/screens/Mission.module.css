@@ -1,11 +1,11 @@
 .list {
   position: absolute;
   top: 180px;
-  left: 96px;
+  bottom: 124px;
+  left: var(--x);
   display: flex;
   flex-direction: column;
   width: 426px;
-  height: 776px;
   background: var(--panel);
 }
 
@@ -61,9 +61,9 @@
 .brief {
   position: absolute;
   top: 180px;
-  left: 542px;
-  width: 1282px;
-  height: 776px;
+  right: var(--x);
+  bottom: 124px;
+  left: calc(var(--x) + 446px);
   overflow: hidden;
   animation: show 0.3s ease-out;
 }
@@ -88,7 +88,7 @@
   right: 56px;
   bottom: 100px;
   width: 460px;
-  height: 640px;
+  height: calc(640px * (1 + var(--taller)));
   object-fit: contain;
   object-position: 50% 100%;
 }

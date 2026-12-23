@@ -17,7 +17,7 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Barlow (Fontsourc
 
 `#/<route>/<arg>`; the arg is the rest of the path (`lobby/host-annihilation@hlw_village`). Back follows app history, else the route's parent (lobby, browse, mission, units, saves → play; publish → workshop; results → profile). Loading and game hide the nav and hint bar.
 
-The looks have the same routes under `#/looks/`, listed in `features/looks/screens.ts`; they share the data and stores and draw their own bar, chat and toasts (`Shell`). In the gallery's small pictures `Live` is false: no timers, no navigation.
+The looks have the same routes under `#/looks/`, listed in `features/looks/screens.ts`; they share the data and stores and draw their own bar, chat and toasts (`Shell`). In the gallery's small pictures `Live` is false: no timers, no navigation. `LooksScreen` scales a stage of at least 1920×1080 to the window and gives it `--w` (content width), `--x` (side margin) and `--taller` (extra height, as a share of 1080); screens are laid out with these and `--main`, `--side`, `--tall` (`kit.module.css`).
 
 ## Stores
 

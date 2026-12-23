@@ -1,8 +1,8 @@
 .head {
   position: absolute;
   top: 106px;
-  right: 96px;
-  left: 96px;
+  right: var(--x);
+  left: var(--x);
   display: flex;
   align-items: center;
   gap: 24px;

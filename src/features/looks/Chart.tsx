@@ -1,10 +1,9 @@
-import { useState, type PointerEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { cx } from '../../lib/cx'
 import s from './Chart.module.css'
 
 type Series = { name: string; colour: string; values: number[]; me?: boolean }
 
-const W = 1040
 const H = 330
 const [LEFT, RIGHT, TOP, BOTTOM] = [56, 16, 12, 40]
 
@@ -16,6 +15,13 @@ const nice = (max: number) => {
 /** Lines over the minutes of a match; pointing at it reads one minute. */
 export function Chart({ series, label }: { series: Series[]; label: string }) {
   const [minute, setMinute] = useState<number>()
+  const box = useRef<HTMLDivElement>(null)
+  const [W, setW] = useState(1040)
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver(([e]) => setW(e.contentRect.width))
+    observer.observe(box.current!)
+    return () => observer.disconnect()
+  }, [])
   const last = Math.max(...series.map(x => x.values.length)) - 1
   const max = nice(Math.max(...series.flatMap(x => x.values)))
   const x = (i: number) => LEFT + (i / last) * (W - LEFT - RIGHT)
@@ -28,7 +34,7 @@ export function Chart({ series, label }: { series: Series[]; label: string }) {
   const at = minute ?? last
 
   return (
-    <div className={s.chart}>
+    <div ref={box} className={s.chart}>
       <ul>
         {series.map((l, i) => (
           <li key={i}>

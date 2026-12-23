@@ -151,13 +151,14 @@ export function Lobby({ arg }: { arg: string }) {
       )}
 
       <section className={p.side}>
-        <Ground lobby={lobby} size={612} hovered={hovered} onHover={setHovered} onTake={lobby.starting ? undefined : slot => dispatch({ type: 'take', slot, me: seat(lobby) })} />
+        <Ground lobby={lobby} size="100%" hovered={hovered} onHover={setHovered} onTake={lobby.starting ? undefined : slot => dispatch({ type: 'take', slot, me: seat(lobby) })} />
         <div className={s.about}>
           <h2>{map.name}</h2>
           <p>
             <b>{mode.name}</b> {teamsLabel(lobby)}
           </p>
         </div>
+        <Glance lobby={lobby} />
         <div className={p.foot}>
           <Start arg={arg} lobby={lobby} dispatch={dispatch} />
         </div>
@@ -377,15 +378,28 @@ function Rules({ lobby, dispatch }: Part) {
   )
 }
 
+const details = (lobby: Game) => [
+  ...modeById(lobby.mode).rules.map(r => [r.label, r.options.find(o => o.value === lobby.rules[r.id])!.label]),
+  ...(lobby.offline ? [] : [['Who can join', access.find(a => a.id === lobby.access)!.name]]),
+]
+
+/** Fills the room under the map on tall screens; what doesn't fit whole stays out. */
+function Glance({ lobby }: { lobby: Game }) {
+  return (
+    <div className={s.glance}>
+      <p>{modeById(lobby.mode).summary}</p>
+      {details(lobby).map(([label, value]) => (
+        <p key={label}>
+          {label} <b>{value}</b>
+        </p>
+      ))}
+    </div>
+  )
+}
+
 function TheirRules({ lobby }: { lobby: Game }) {
   const mode = modeById(lobby.mode)
-  const facts = [
-    ['Mode', mode.name, mode.summary],
-    ['Map', mapById(lobby.map).name],
-    ['Teams', teamsLabel(lobby)],
-    ...mode.rules.map(r => [r.label, r.options.find(o => o.value === lobby.rules[r.id])!.label]),
-    ['Who can join', access.find(a => a.id === lobby.access)!.name],
-  ]
+  const facts = [['Mode', mode.name, mode.summary], ['Map', mapById(lobby.map).name], ['Teams', teamsLabel(lobby)], ...details(lobby)]
   return (
     <Scroll>
       {facts.map(([label, value, note]) => (

@@ -49,8 +49,8 @@
 
 .menu {
   position: absolute;
-  top: 104px;
-  left: 108px;
+  top: calc(104px + var(--tall) * 0.35);
+  left: calc(var(--x) + 12px);
   width: 700px;
 }
 

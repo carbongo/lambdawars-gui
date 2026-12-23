@@ -4,13 +4,13 @@ import { cx } from '../../lib/cx'
 import type { Lobby } from '../lobby/model'
 import s from './Ground.module.css'
 
-type GroundProps = { lobby: Lobby; size: number; hovered?: string; onHover?: (slot?: string) => void; onTake?: (slot: string) => void }
+type GroundProps = { lobby: Lobby; size: number | string; hovered?: string; onHover?: (slot?: string) => void; onTake?: (slot: string) => void }
 
 /** The map from above with who starts where. */
 export function Ground({ lobby, size, hovered, onHover, onTake }: GroundProps) {
   const map = mapById(lobby.map)
   return (
-    <div className={s.ground} style={{ width: size, height: size }}>
+    <div className={s.ground} style={{ width: size }}>
       <img src={map.image} alt={`${map.name} from above`} />
       {lobby.slots.map(({ id, spot, occupant: o }) => (
         <button

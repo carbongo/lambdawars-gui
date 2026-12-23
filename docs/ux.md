@@ -79,16 +79,16 @@ Graphics, Sound, Voice, Mouse, Keyboard, Gameplay. Each tab shows the few option
 
 ## Looks (`#/looks/<route>/<arg>`)
 
-The new look of every screen, on the routes above with the same content, at 16:9. `#/looks` shows them all; in one, arrow keys flip through them. Flat dark panels, straight rectangles, one amber (`#e49812`), Chakra Petch, underlined tabs.
+The new look of every screen, on the routes above with the same content. `#/looks` shows them all; in one, arrow keys flip through them. Flat dark panels, straight rectangles, one amber (`#e49812`), Chakra Petch, underlined tabs. Every screen shape from 4:3 to 32:9 is filled: taller screens give panels more height, wider ones more width up to 21:9, then the content stays centred.
 
 | Screen | How it differs |
 |---|---|
 | All | the game's two menu videos in one loop, dimmed behind everything but the main menu. Top bar (stays while screens slide): sections, global chat (Enter; everyone or friends), friends, quit. Bottom right: current track, click turns music off and on. Esc closes what is open, then goes back |
-| Main menu | Play first and biggest, Continue, then one list ending in Quit; bottom right: three latest news and Discord, which opens in the browser |
+| Main menu | Play first and biggest, Continue, then one list ending in Quit; bottom right: three latest news and "Join our community" (also under the friends list), which opens Discord in the browser |
 | Play | category tabs; each mode is a unit in front of a place from the game in one colour, its description shown when pointed at |
 | Browse, saves, workshop, profile, results | list on the left, what is picked on the right with the one amber action under it |
 | Lobby | Rules / Players tabs over game chat and friends; beside them the map with start spots over Start |
 | Campaign, factions, units | the unit large, in front of its place |
-| News | the list stays beside the article |
+| News | the list stays beside the article; its picture is shown whole over a blurred copy of itself |
 | Settings | the side pane explains the setting pointed at |
 | Loading, in the game | full screen, no top bar; the pause menu mirrors the main menu, its settings, save and load open in place |

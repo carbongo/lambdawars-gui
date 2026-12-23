@@ -65,7 +65,7 @@ button.match {
   position: absolute;
   top: 130px;
   right: 30px;
-  height: 740px;
+  height: calc(740px * (1 + var(--taller)));
 }
 
 .me {

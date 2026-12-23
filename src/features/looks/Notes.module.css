@@ -2,7 +2,7 @@
   position: absolute;
   z-index: 4;
   bottom: 28px;
-  left: 96px;
+  left: var(--x);
   display: flex;
   gap: 16px;
 }

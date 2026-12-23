@@ -1,17 +1,17 @@
 .tabs {
   position: absolute;
   top: 128px;
-  left: 96px;
+  left: var(--x);
 }
 
 .shifted {
-  left: 184px;
+  left: calc(var(--x) + 88px);
 }
 
 button.back {
   position: absolute;
   top: 132px;
-  left: 96px;
+  left: var(--x);
   display: grid;
   place-items: center;
   width: 56px;
@@ -26,23 +26,23 @@ button.back:hover {
 .stage {
   position: absolute;
   top: 226px;
-  left: 96px;
-  width: 1728px;
-  height: 730px;
+  bottom: 124px;
+  left: var(--x);
+  width: var(--w);
 }
 
 .rows,
 .side {
   position: absolute;
   top: 0;
-  height: 730px;
+  bottom: 0;
   background: var(--panel);
 }
 
 .rows {
   left: 0;
   display: flex;
-  width: 1096px;
+  width: var(--main);
 }
 
 .row {
@@ -105,7 +105,7 @@ button.more:hover {
   right: 0;
   display: flex;
   flex-direction: column;
-  width: 612px;
+  width: var(--side);
 }
 
 .picture {
@@ -125,7 +125,7 @@ button.more:hover {
 .picture > img.unit {
   position: absolute;
   top: 24px;
-  left: 136px;
+  left: calc(50% - 170px);
   width: 340px;
   height: 480px;
   object-fit: contain;

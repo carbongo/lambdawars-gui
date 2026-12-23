@@ -1,8 +1,8 @@
 .head {
   position: absolute;
   top: 102px;
-  right: 96px;
-  left: 96px;
+  right: var(--x);
+  left: var(--x);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -59,7 +59,7 @@ button.share:hover {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   align-content: start;
   gap: 24px 20px;
   padding: 24px 20px 24px 28px;

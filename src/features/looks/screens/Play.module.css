@@ -1,13 +1,13 @@
 .tabs {
   position: absolute;
   top: 128px;
-  left: 96px;
+  left: var(--x);
 }
 
 .stage {
   position: absolute;
   top: 226px;
-  left: 96px;
-  width: 1728px;
-  height: 730px;
+  left: var(--x);
+  bottom: 124px;
+  width: var(--w);
 }

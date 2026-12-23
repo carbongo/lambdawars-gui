@@ -221,9 +221,9 @@ i.upgrades {
 .figure {
   position: absolute;
   top: 40px;
-  left: 56px;
-  width: 500px;
-  height: 640px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 136px);
   object-fit: contain;
 }
 

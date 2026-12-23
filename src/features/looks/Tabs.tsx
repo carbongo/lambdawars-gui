@@ -12,7 +12,7 @@ export function Tabs<Id extends string>({ tabs, value, onChange, className }: Ta
   useLayoutEffect(() => {
     const place = () => {
       const on = row.current!.querySelector<HTMLElement>('[aria-selected=true]')!
-      line.current!.style.transform = `translateX(${on.offsetLeft}px) scaleX(${on.offsetWidth})`
+      line.current!.style.transform = `translateX(${on.offsetLeft}px) scaleX(${on.offsetWidth / 1000})`
     }
     place()
     const observer = new ResizeObserver(place)

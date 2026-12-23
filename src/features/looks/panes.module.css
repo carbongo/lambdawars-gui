@@ -5,18 +5,18 @@
   top: 180px;
   display: flex;
   flex-direction: column;
-  height: 776px;
+  bottom: 124px;
   background: var(--panel);
 }
 
 .main {
-  left: 96px;
-  width: 1096px;
+  left: var(--x);
+  width: var(--main);
 }
 
 .side {
-  left: 1212px;
-  width: 612px;
+  right: var(--x);
+  width: var(--side);
 }
 
 .titles {

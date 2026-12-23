@@ -1,5 +1,5 @@
 .picture {
-  width: 612px;
-  height: 440px;
+  width: 100%;
+  aspect-ratio: 1.39;
   object-fit: cover;
 }

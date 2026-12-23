@@ -5,6 +5,9 @@
   --line: rgb(243 238 230 / 0.13);
   --panel: rgb(17 17 15 / 0.86);
   --ink: #191003;
+  --tall: calc(var(--taller) * 1080px);
+  --side: calc(612px + var(--tall) * 0.25);
+  --main: calc(var(--w) - var(--side) - 20px);
   position: absolute;
   inset: 0;
   overflow: clip;
