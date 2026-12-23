@@ -7,6 +7,7 @@ import { glance, waitsForYou } from '../../lobby/useRunning'
 import { Discord } from '../Discord'
 import { Mark } from '../kit'
 import { open } from '../open'
+import { Pulse } from '../Pulse'
 import { Leave } from '../stage'
 import s from './MainMenu.module.css'
 
@@ -54,11 +55,11 @@ export function MainMenu() {
 function PlayButton() {
   const current = useGame()
   return current ? (
-    <div className={cx(waitsForYou(current.lobby) && s.calls)}>
+    <Pulse filled on={waitsForYou(current.lobby)}>
       <button type="button" className={cx(s.play, s.yours)} onClick={open(`lobby/${current.arg}`)}>
         Your game <small>{glance(current)}</small>
       </button>
-    </div>
+    </Pulse>
   ) : (
     <button type="button" className={s.play} onClick={open('play')}>
       Play <small>23 games open</small>

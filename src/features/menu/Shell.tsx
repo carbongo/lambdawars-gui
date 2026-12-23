@@ -15,6 +15,7 @@ import { Notes } from './Notes'
 import { backTo, open } from './open'
 import { People } from './People'
 import { find, screens } from './screens'
+import { Pulse } from './Pulse'
 import { Leave, LeaveGame, Stage } from './stage'
 import { Swap } from './Swap'
 import { Tabs } from './Tabs'
@@ -167,9 +168,11 @@ function View({ id, path }: { id: string; path: string }) {
 function Playing({ section, route }: { section?: string; route: string }) {
   const current = useGame()
   return current ? (
-    <button type="button" className={cx(s.yours, route === 'lobby' ? s.here : waitsForYou(current.lobby) && s.calls)} onClick={open(`lobby/${current.arg}`)}>
-      Your game <small>{glance(current)}</small>
-    </button>
+    <Pulse on={route !== 'lobby' && route !== 'home' && waitsForYou(current.lobby)}>
+      <button type="button" className={cx(s.yours, route === 'lobby' && s.here)} onClick={open(`lobby/${current.arg}`)}>
+        Your game <small>{glance(current)}</small>
+      </button>
+    </Pulse>
   ) : (
     <button type="button" className={cx(section === 'play' && s.here)} onClick={open('play')}>
       Play

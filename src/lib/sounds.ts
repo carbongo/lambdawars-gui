@@ -1,6 +1,6 @@
 import { settings } from '../features/settings/store'
 
-const SOUNDS = { hover: 0.03, click: 0.045, report: 0.16, respond: 0.16 }
+const SOUNDS = { hover: 0.03, click: 0.045, report: 0.8, respond: 0.8, pulse: 0.28 }
 export type Sound = keyof typeof SOUNDS
 
 let ctx: AudioContext | undefined

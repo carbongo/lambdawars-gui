@@ -16,6 +16,8 @@ import { Head } from '../Head'
 import { Choice, Drop, Scroll } from '../kit'
 import { Player } from '../Player'
 import { Swatches } from '../Swatches'
+import { waitsForYou } from '../../lobby/useRunning'
+import { Pulse } from '../Pulse'
 import { LeaveGame } from '../stage'
 import { Swap } from '../Swap'
 import { Tabs } from '../Tabs'
@@ -106,7 +108,9 @@ function Setup({ current }: { current: Current }) {
         </div>
         <Glance lobby={lobby} />
         <div className={p.foot}>
-          <Start lobby={lobby} left={left} />
+          <Pulse filled on={waitsForYou(lobby)}>
+            <Start lobby={lobby} left={left} />
+          </Pulse>
         </div>
       </section>
 

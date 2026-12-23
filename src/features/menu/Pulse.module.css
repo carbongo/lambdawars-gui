@@ -1,0 +1,43 @@
+.pulse {
+  position: relative;
+  display: flex;
+  isolation: isolate;
+}
+
+.filled {
+  flex: 1;
+}
+
+.glow,
+.filled.on button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  animation: beat 1.3s ease-in-out infinite;
+}
+
+.glow {
+  inset: 0 8px 0 -44px;
+  background: radial-gradient(closest-side, rgb(228 152 18 / 0.36), transparent);
+}
+
+.filled .glow {
+  inset: 0;
+  background: linear-gradient(to bottom left, transparent 26px, var(--amber) 0);
+  filter: blur(32px);
+}
+
+.filled.on button::before {
+  content: '';
+  background: linear-gradient(90deg, transparent, rgb(255 236 190 / 0.5));
+}
+
+/* Whoever stepped away is the one it calls. */
+:root[data-idle] .filled.on button::before {
+  animation-play-state: running !important;
+}
+
+@keyframes beat {
+  0%, 100% { opacity: 0.12; }
+  20% { opacity: 1; }
+}
