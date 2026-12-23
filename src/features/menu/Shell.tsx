@@ -25,8 +25,8 @@ import kit from './kit.module.css'
 import s from './Shell.module.css'
 
 const links = [
-  { label: 'Factions', to: 'factions' },
   { label: 'Watch', to: 'watch' },
+  { label: 'Guide', to: 'factions' },
   { label: 'Workshop', to: 'workshop' },
   { label: 'Settings', to: 'settings' },
 ]
