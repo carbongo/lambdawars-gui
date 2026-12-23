@@ -11,9 +11,11 @@
 .head h1 {
   margin: 0;
   color: var(--bone);
-  font-size: 58px;
-  font-weight: 400;
+  font-size: 52px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   line-height: 1;
+  text-transform: uppercase;
 }
 
 .menu {
