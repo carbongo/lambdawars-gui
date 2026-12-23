@@ -7,7 +7,7 @@ References: Half-Life 2's menu and Combine terminals for the look, Civilization 
 | | |
 |---|---|
 | Background | the game's two menu videos in one loop, dimmed behind everything but the main menu |
-| Top bar, left | main menu, Play, Factions, News, Workshop, Settings; stays while screens slide; hidden on the main menu. While a game is being set up, Play (here and on the main menu) is "Your game" with its players, "Waiting for you" or the countdown. When everyone is ready and only the player holds the game up, it pulses with a beep and the game's radio voice calls ("Report, please"), again when the player goes to another screen or window; both go on in the background; on the game's own screen Start or Ready pulses instead |
+| Top bar, left | main menu, Play, Factions, News, Workshop, Settings; stays while screens slide; hidden on the main menu. While a game is being set up, Play (here and on the main menu) is "Your game" with its players, "Waiting for you" or the countdown. When everyone is ready and only the player holds the game up, it pulses with a beep and the game's radio voice calls ("Report, please"), again when the player goes to another screen or window; both go on in the background; on the game's own screen Start or Ready pulses instead, without the beep while the player sees it |
 | Top bar, right | chat (Enter; everyone or friends), friends and profile, quit (asks first) |
 | Music | plays on every screen; the current track, which turns it off and on, stands only on the main menu |
 | Messages | the smile icon beside Send opens the game's emojis; pointing at one shows the code that types it (`#gg`) |

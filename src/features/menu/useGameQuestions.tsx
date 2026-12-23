@@ -33,13 +33,14 @@ export function useGameQuestions(route: string) {
   })
 
   const calls = !!current && !current.removed && waitsForYou(current.lobby)
-  useEffect(() => {
-    if (calls) return startPulse()
-  }, [calls])
-
   /** The voice calls once, and again each time the player walks further away. */
   const active = usePageActive()
   const distance = !active ? 2 : route === 'lobby' ? 0 : 1
+  const beeps = calls && distance > 0
+  useEffect(() => {
+    if (beeps) return startPulse()
+  }, [beeps])
+
   const called = useRef({ distance: -1, at: -Infinity })
   useEffect(() => {
     if (!calls) return void (called.current.distance = -1)
