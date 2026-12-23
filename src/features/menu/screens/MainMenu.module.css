@@ -88,8 +88,23 @@
   width: 560px;
 }
 
+.aside header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 22px;
+}
+
+.aside header button {
+  color: var(--soft);
+}
+
+.aside header button:hover {
+  color: var(--amber);
+}
+
 .aside h2 {
-  margin: 0 0 6px;
+  margin: 0;
   color: var(--soft);
   font-size: 22px;
   font-weight: 400;

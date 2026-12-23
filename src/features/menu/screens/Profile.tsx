@@ -1,3 +1,4 @@
+import { Film } from 'lucide-react'
 import { Avatar } from '../../../components/ui/Avatar'
 import { FactionEmblem } from '../../../components/ui/FactionEmblem'
 import { mapById, modeById } from '../../../data/game'
@@ -29,20 +30,27 @@ export function Profile() {
         </div>
         <Scroll>
           {matches.map(m => (
-            <button key={m.id} type="button" className={cx(p.row, s.cols, s.match)} onClick={open(`results/${m.id}`)}>
-              <span className={s.where}>
-                <img src={mapById(m.map).image} alt="" /> {mapById(m.map).name}
-                <FactionEmblem faction={m.players.find(x => x.me)!.faction} size={28} />
-              </span>
-              <span>
-                {modeById(m.mode).name}{' '}
-                <small>
-                  {m.setup === 'FFA' ? (modeById(m.mode).teams ? 'Everyone alone' : 'Together') : m.setup} · {m.minutes} min
-                </small>
-              </span>
-              <b className={cx(m.won && s.won)}>{m.won ? 'Victory' : 'Defeat'}</b>
-              <span className={s.when}>{when(m.date)}</span>
-            </button>
+            <div key={m.id} className={s.entry}>
+              <button type="button" className={cx(p.row, s.cols, s.match)} onClick={open(`results/${m.id}`)}>
+                <span className={s.where}>
+                  <img src={mapById(m.map).image} alt="" /> {mapById(m.map).name}
+                  <FactionEmblem faction={m.players.find(x => x.me)!.faction} size={28} />
+                </span>
+                <span>
+                  {modeById(m.mode).name}{' '}
+                  <small>
+                    {m.setup === 'FFA' ? (modeById(m.mode).teams ? 'Everyone alone' : 'Together') : m.setup} · {m.minutes} min
+                  </small>
+                </span>
+                <b className={cx(m.won && s.won)}>{m.won ? 'Victory' : 'Defeat'}</b>
+                <span className={s.when}>{when(m.date)}</span>
+              </button>
+              {m.recorded && (
+                <button type="button" className={s.watch} onClick={open(`loading/watch-${m.id}`)}>
+                  <Film size={22} aria-hidden /> Watch
+                </button>
+              )}
+            </div>
           ))}
         </Scroll>
       </section>

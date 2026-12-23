@@ -26,7 +26,7 @@ import s from './Shell.module.css'
 
 const links = [
   { label: 'Factions', to: 'factions' },
-  { label: 'News', to: 'events' },
+  { label: 'Watch', to: 'watch' },
   { label: 'Workshop', to: 'workshop' },
   { label: 'Settings', to: 'settings' },
 ]

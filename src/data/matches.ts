@@ -33,8 +33,12 @@ export interface Match {
   setup: string
   minutes: number
   won: boolean
+  /** there to watch: played with other people and recorded by the host */
+  recorded: boolean
   players: MatchPlayer[]
 }
+
+const others = colours.filter(c => c.id !== 'orange')
 
 function random(seed: number) {
   return () => {
@@ -43,9 +47,9 @@ function random(seed: number) {
   }
 }
 
-type Seat = { name: string; faction: UnitFaction; team: number; me?: boolean; ai?: boolean }
+export type Seat = { name: string; faction: UnitFaction; team: number; me?: boolean; ai?: boolean }
 
-function match(id: string, daysAgo: number, mode: ModeId, map: string, setup: string, minutes: number, winner: number, seats: Seat[]): Match {
+export function match(id: string, daysAgo: number, mode: ModeId, map: string, setup: string, minutes: number, winner: number, seats: Seat[]): Match {
   const rnd = random(id.split('').reduce((a, c) => a * 31 + c.charCodeAt(0), 7))
   const players = seats.map((s, i): MatchPlayer => {
     const won = s.team === winner
@@ -70,7 +74,7 @@ function match(id: string, daysAgo: number, mode: ModeId, map: string, setup: st
       me: s.me,
       ai: s.ai,
       faction: s.faction,
-      colour: s.me ? 'orange' : colours[(i * 3 + 1) % colours.length].id,
+      colour: s.me ? 'orange' : others[(i * 5) % others.length].id,
       team: s.team,
       won,
       score: Math.round(minutes * 120 * skill + rnd() * 400),
@@ -85,7 +89,7 @@ function match(id: string, daysAgo: number, mode: ModeId, map: string, setup: st
     }
   })
   const date = new Date(Date.UTC(2026, 11, 11, 20, 30) - daysAgo * 86400000 - minutes * 60000).toISOString()
-  return { id, date, mode, map, setup, minutes, won: players.find(p => p.me)!.won, players }
+  return { id, date, mode, map, setup, minutes, won: !!players.find(p => p.me)?.won, recorded: players.filter(p => !p.ai).length > 1, players }
 }
 
 const me = (faction: UnitFaction, team: number): Seat => ({ name: 'You', faction, team, me: true })
@@ -120,7 +124,7 @@ export const career = {
 
 let last: Match | undefined
 
-export function recordMatch(lobby: Lobby | undefined, won: boolean, minutes = 22) {
+export function recordMatch(lobby: Lobby | undefined, won: boolean, recorded: boolean, minutes = 22) {
   const people = lobby?.slots.flatMap(s => (s.occupant ? [{ ...s.occupant, team: s.team || lobby.slots.indexOf(s) + 1 }] : [])) ?? []
   const seats: Seat[] = people.length
     ? people.map(o => ({ name: o.ai ? 'AI' : o.name, faction: o.faction === 'combine' ? 'combine' : 'rebels', team: o.team, me: o.id === 'me', ai: !!o.ai }))
@@ -128,6 +132,7 @@ export function recordMatch(lobby: Lobby | undefined, won: boolean, minutes = 22
   const mine = seats.find(s => s.me)?.team ?? 1
   const winner = won ? mine : (seats.find(s => s.team !== mine)?.team ?? mine + 1)
   last = match(`now${Date.now()}`, 0, lobby?.mode ?? 'annihilation', lobby?.map ?? 'hlw_village', lobby?.setup ?? '1v1', minutes, winner, seats)
+  last.recorded &&= recorded
   matches.unshift(last)
   return last.id
 }

@@ -1,0 +1,7 @@
+.mode {
+  width: 230px;
+}
+
+.mode > div > button:only-of-type {
+  height: 56px;
+}

@@ -14,6 +14,7 @@ import { Results } from './screens/Results'
 import { Saves } from './screens/Saves'
 import { Settings } from './screens/Settings'
 import { Units } from './screens/Units'
+import { Watch } from './screens/Watch'
 import { Workshop } from './screens/Workshop'
 
 export type Entry = {
@@ -33,7 +34,8 @@ export const screens: Entry[] = [
   { route: 'home', Screen: MainMenu },
   { route: 'play', Screen: Play, section: 'play', parent: 'home' },
   { route: 'factions', Screen: Factions, section: 'factions', parent: 'home' },
-  { route: 'events', Screen: News, section: 'events', parent: 'home' },
+  { route: 'watch', Screen: Watch, section: 'watch', parent: 'home' },
+  { route: 'events', Screen: News, parent: 'home' },
   { route: 'workshop', Screen: Workshop, section: 'workshop', parent: 'home', keyed: true },
   { route: 'settings', Screen: Settings, section: 'settings', parent: 'home' },
   { route: 'browse', Screen: Browse, section: 'play', parent: 'play' },
