@@ -92,6 +92,7 @@ class Place(NamedTuple):
 RUST, AMBER, BLUE, OLIVE, TEAL, VIOLET, BLOOD = '#a2431d', '#a96c0e', '#2d5c80', '#5f6a2b', '#2b665f', '#594176', '#7f2a23'
 TALL, FIRST, SMALL, WIDE = (640, 730), (864, 730), (544, 355), (864, 355)
 BRIEF, HALF, LOADING = (1164, 706), (777, 753), (1100, 620)
+LINEUP = (1280, 552)
 
 UI = 'lambdawars/ui/'
 SLIDER = UI + 'viewport/img/media/slider%d.png'
@@ -128,6 +129,8 @@ PLACES = {
     'wide-sp_waste': Place(MISSION % 'waste', (0, .05, 1, 1), AMBER, BRIEF),
     'side-rebels': Place(SLIDER % 3, (0, .03, 1, .64), RUST, HALF),
     'side-combine': Place(SLIDER % 1, (.05, .05, .95, .9), BLUE, HALF),
+    'lineup-rebels': Place(SLIDER % 3, (0, .03, 1, .64), RUST, LINEUP),
+    'lineup-combine': Place(SLIDER % 1, (0, .05, 1, .8), BLUE, LINEUP),
     'load-battle': Place(MENU % 2, (0, 0, 1, 1), RUST, LOADING),
     'load-waves': Place(SLIDER % 5, (.05, .03, .95, .69), OLIVE, LOADING),
     'load-lab': Place(SLIDER % 8, (0, .04, 1, .68), VIOLET, LOADING),

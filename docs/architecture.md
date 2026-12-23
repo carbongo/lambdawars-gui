@@ -8,7 +8,7 @@ Vite + React 19 + TypeScript, CSS Modules, lucide-react icons, Chakra Petch (Fon
 | other `src/features/<area>` | logic without looks: lobby (reducer, `current.ts` the game being set up, `useRunning` its timers, status), settings (options, keys, store), workshop (store), play (modes), factions, events |
 | `src/components/ui` | Avatar, FactionEmblem, DiscordIcon, `toast()` |
 | `src/assets/figures`, `src/assets/modes` | units cut out and places in one colour ([pictures](pictures.md)) |
-| `src/data` | mocks and the seam the game bridge replaces: `game.ts` (modes, rules, factions, maps with start spots, community maps), `lobbies.ts`, `missions.ts`, `units.ts` (generated), `unitStats.ts` (bars, Overrun), `tips.ts`, `matches.ts`, `saves.ts`, `recordings.ts` (matches to watch), `session.ts` (what is being loaded or played), `workshop.ts`, `emojis.ts` (the game's emojis and their codes), `events.json`, `art.ts`, `music.ts` |
+| `src/data` | mocks and the seam the game bridge replaces: `game.ts` (modes, rules, factions, maps with start spots, community maps), `lobbies.ts`, `missions.ts`, `units.ts` (generated), `unitStats.ts` (bars, Overrun), `tips.ts`, `matches.ts`, `awards.ts` (credits, MVP), `saves.ts`, `recordings.ts` (matches to watch), `session.ts` (what is being loaded or played), `workshop.ts`, `emojis.ts` (the game's emojis and their codes), `events.json`, `art.ts`, `music.ts` |
 | `src/hooks` | useMusic, useUiSounds, useArrowNavigation, useIdle, usePageActive |
 | `public/music`, `public/sfx` | the game's menu playlist, menu sounds and unit lines (`sfx/units`, loaded when played) |
 
