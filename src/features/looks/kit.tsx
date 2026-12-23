@@ -1,12 +1,9 @@
-import { ChevronDown, Music, Power, VolumeX } from 'lucide-react'
-import { use, useState, type ReactNode } from 'react'
+import { ChevronDown } from 'lucide-react'
+import { use, useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { face } from '../../components/ui/logoShapes'
-import { Avatar } from '../../components/ui/Avatar'
-import { player } from '../../data/mock'
 import { cx } from '../../lib/cx'
-import { settings, useSettings } from '../settings/store'
-import { open } from './open'
-import { Leave, Track } from './track'
+import { Stage } from './stage'
 import s from './kit.module.css'
 
 export function Mark({ size }: { size: number }) {
@@ -17,88 +14,53 @@ export function Mark({ size }: { size: number }) {
   )
 }
 
-export function Scene({ children }: { children: ReactNode }) {
-  const [leaving, setLeaving] = useState(false)
-  return (
-    <Leave value={() => setLeaving(true)}>
-      <div className={s.scene}>
-        {children}
-        {leaving && (
-          <div className={s.veil} role="dialog" aria-label="Leave Lambda Wars?">
-            <div className={s.ask}>
-              <h2>Leave Lambda Wars?</h2>
-              <button type="button" autoFocus onClick={() => setLeaving(false)}>
-                Stay
-              </button>
-              <button type="button" className={s.go} onClick={() => setLeaving(false)}>
-                Quit game
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-    </Leave>
-  )
-}
-
-const tabs = [
-  { label: 'Factions', to: 'factions' },
-  { label: 'News', to: 'events' },
-  { label: 'Workshop', to: 'workshop' },
-  { label: 'Settings', to: 'settings' },
-]
-
-export function Nav() {
-  return (
-    <header className={s.nav}>
-      <button type="button" aria-label="Home" className={s.home} onClick={open('looks/1')}>
-        <Mark size={52} />
-      </button>
-      <button type="button" className={s.here} onClick={open('looks/2')}>
-        Play
-      </button>
-      {tabs.map(t => (
-        <button key={t.to} type="button" onClick={open(t.to)}>
-          {t.label}
-        </button>
-      ))}
-      <Corner />
-    </header>
-  )
-}
-
-export function Corner() {
-  const track = use(Track)
-  const leave = use(Leave)
-  const musicon = useSettings().values.musicon !== false
-  return (
-    <div className={s.corner}>
-      <button type="button" className={s.music} title={musicon ? 'Turn music off' : 'Turn music on'} onClick={() => settings.set({ musicon: !musicon })}>
-        {musicon ? <Music size={26} aria-hidden /> : <VolumeX size={26} aria-hidden />} {musicon ? (track ?? 'Music') : 'Music off'}
-      </button>
-      <button type="button" onClick={open('profile')}>
-        5 friends here <Avatar name={player.name} src={player.avatar} size={44} />
-      </button>
-      <button type="button" aria-label="Quit" title="Quit" onClick={leave}>
-        <Power size={30} aria-hidden />
-      </button>
-    </div>
-  )
-}
-
+/** A list that opens over everything, so scrolling panels never cut it off. */
 export function Drop({ label, value, disabled, children }: { label: string; value: ReactNode; disabled?: boolean; children: ReactNode }) {
   const [shown, setShown] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  const list = useRef<HTMLDivElement>(null)
+  const stage = use(Stage)
+  const close = () => setShown(false)
+  const onBlur = (e: FocusEvent) => {
+    const to = e.relatedTarget as Node | null
+    if (!box.current?.contains(to) && !list.current?.contains(to)) close()
+  }
+
+  useLayoutEffect(() => {
+    if (!shown || !stage.current) return
+    const frame = stage.current.getBoundingClientRect()
+    const scale = frame.width / stage.current.offsetWidth
+    const at = box.current!.getBoundingClientRect()
+    const el = list.current!
+    const top = (at.bottom - frame.top) / scale
+    const fits = top + el.offsetHeight < stage.current.offsetHeight - 16
+    el.style.left = `${(at.left - frame.left) / scale}px`
+    el.style.minWidth = `${at.width / scale}px`
+    el.style.top = `${fits ? top : (at.top - frame.top) / scale - el.offsetHeight}px`
+  }, [shown, stage])
+
+  useEffect(() => {
+    if (!shown) return
+    const root = stage.current
+    const onScroll = (e: Event) => e.target !== list.current && close()
+    root?.addEventListener('scroll', onScroll, true)
+    return () => root?.removeEventListener('scroll', onScroll, true)
+  }, [shown, stage])
+
   return (
-    <div className={s.drop} onBlur={e => !e.currentTarget.contains(e.relatedTarget) && setShown(false)} onKeyDown={e => e.key === 'Escape' && setShown(false)}>
+    <div ref={box} className={s.drop} onBlur={onBlur} onKeyDown={e => e.key === 'Escape' && close()}>
       <button type="button" aria-label={label} aria-expanded={shown} disabled={disabled} onClick={() => setShown(!shown)}>
         {value}
         {!disabled && <ChevronDown size={20} aria-hidden />}
       </button>
-      {shown && (
-        <div className={s.options} onClick={() => setShown(false)}>
-          {children}
-        </div>
-      )}
+      {shown &&
+        stage.current &&
+        createPortal(
+          <div ref={list} className={s.options} onClick={close}>
+            {children}
+          </div>,
+          stage.current,
+        )}
     </div>
   )
 }

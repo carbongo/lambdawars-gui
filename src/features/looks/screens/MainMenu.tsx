@@ -1,8 +1,8 @@
 import { Hammer, LogOut, Newspaper, Settings, Shield } from 'lucide-react'
 import { use } from 'react'
-import { Corner, Mark, Scene } from '../kit'
+import { Mark } from '../kit'
 import { open } from '../open'
-import { Leave } from '../track'
+import { Leave } from '../stage'
 import s from './MainMenu.module.css'
 
 const items = [
@@ -14,7 +14,7 @@ const items = [
 
 export function MainMenu() {
   return (
-    <Scene>
+    <>
       <div className={s.shade} />
       <div className={s.head}>
         <Mark size={84} />
@@ -34,10 +34,7 @@ export function MainMenu() {
         ))}
         <Quit />
       </nav>
-      <div className={s.friends}>
-        <Corner />
-      </div>
-    </Scene>
+    </>
   )
 }
 

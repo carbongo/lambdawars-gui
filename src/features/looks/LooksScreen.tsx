@@ -1,8 +1,7 @@
 import { ChevronLeft, ChevronRight, LayoutGrid } from 'lucide-react'
-import { useEffect, useEffectEvent, useRef, useState, type ComponentType, type ReactNode } from 'react'
-import { Backdrop } from './Backdrop'
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react'
+import { Shell } from './Shell'
 import { looks } from './looks'
-import { Track } from './track'
 import styles from './LooksScreen.module.css'
 import './fonts'
 
@@ -29,7 +28,9 @@ export function LooksScreen({ arg, playing, track }: { arg: string; playing: boo
       <section className={styles.gallery}>
         {looks.map((l, i) => (
           <button key={l.name} type="button" className={styles.card} onClick={() => (location.hash = `/looks/${i + 1}`)}>
-            <Stage Draft={l.Draft} still backdrop={<Backdrop dim={i > 0} />} />
+            <Frame still>
+              <Shell index={i} />
+            </Frame>
             <span className={styles.caption}>
               <b>{i + 1}</b>
               <span>
@@ -42,7 +43,7 @@ export function LooksScreen({ arg, playing, track }: { arg: string; playing: boo
       </section>
     )
 
-  const { name, idea, Draft } = looks[index]
+  const { name, idea } = looks[index]
   return (
     <section className={styles.single}>
       <header className={styles.bar}>
@@ -62,14 +63,14 @@ export function LooksScreen({ arg, playing, track }: { arg: string; playing: boo
         </span>
         <span className={styles.idea}>{idea}</span>
       </header>
-      <Track value={track}>
-        <Stage Draft={Draft} backdrop={<Backdrop playing={playing} dim={index > 0} />} />
-      </Track>
+      <Frame>
+        <Shell index={index} playing={playing} track={track} />
+      </Frame>
     </section>
   )
 }
 
-function Stage({ Draft, still, backdrop }: { Draft: ComponentType; still?: boolean; backdrop?: ReactNode }) {
+function Frame({ still, children }: { still?: boolean; children: ReactNode }) {
   const frame = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0)
   useEffect(() => {
@@ -80,8 +81,7 @@ function Stage({ Draft, still, backdrop }: { Draft: ComponentType; still?: boole
   return (
     <div ref={frame} className={styles.frame} inert={still}>
       <div className={styles.stage} style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
-        {backdrop}
-        <Draft />
+        {children}
       </div>
     </div>
   )

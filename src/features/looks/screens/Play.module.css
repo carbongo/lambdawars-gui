@@ -2,41 +2,21 @@
   position: absolute;
   top: 128px;
   left: 96px;
-  display: flex;
-  gap: 56px;
 }
 
-.tabs button {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 64px;
-  color: var(--soft);
-  font-size: 34px;
-}
-
-.tabs svg {
-  opacity: 0.6;
-}
-
-.tabs button:hover {
-  color: var(--bone);
-}
-
-.tabs button.on {
-  color: var(--bone);
-  box-shadow: inset 0 -4px 0 var(--amber);
-}
-
-.grid {
+.stage {
   position: absolute;
   top: 226px;
   left: 96px;
+  width: 1728px;
+  height: 790px;
+}
+
+.grid {
   display: grid;
   grid-template: repeat(2, 1fr) / 700px 1fr 1fr;
   gap: 20px;
-  width: 1728px;
-  height: 790px;
+  height: 100%;
 }
 
 .few {
@@ -49,6 +29,11 @@
   min-height: 0;
   background: var(--panel);
   text-align: left;
+  animation: deal 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) calc(100ms + var(--i) * 45ms) both;
+}
+
+@keyframes deal {
+  from { opacity: 0; transform: translateY(28px); }
 }
 
 .grid .card:first-child {
@@ -114,4 +99,8 @@
 
 .grid button.card:hover {
   outline: 4px solid var(--amber);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid button.card { animation: none; }
 }

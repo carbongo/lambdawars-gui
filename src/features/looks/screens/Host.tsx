@@ -1,5 +1,5 @@
 import { ArrowLeft, Bot, Check, Ellipsis, Plus, Send, X } from 'lucide-react'
-import { useEffect, useEffectEvent, useReducer, useState } from 'react'
+import { useEffect, useEffectEvent, useReducer, useRef, useState } from 'react'
 import { Avatar } from '../../../components/ui/Avatar'
 import { FactionEmblem } from '../../../components/ui/FactionEmblem'
 import { access, colourHex, colours, difficulties, factions, mapById, maps, modeById, modes, type Access, type ModeId, type Rule } from '../../../data/game'
@@ -10,10 +10,14 @@ import { cx } from '../../../lib/cx'
 import { occupants, reduce, type Action, type Lobby, type Occupant, type Slot } from '../../lobby/model'
 import { status } from '../../lobby/status'
 import { useCountdown } from '../../lobby/useCountdown'
-import { Choice, Drop, Nav, Scene } from '../kit'
+import { Choice, Drop } from '../kit'
 import { open } from '../open'
+import { Swap } from '../Swap'
+import { Tabs } from '../Tabs'
+import kit from '../kit.module.css'
 import s from './Host.module.css'
 
+const order = ['rules', 'players'] as const
 const LOBBY = 'host-annihilation'
 
 const guests: (Occupant | undefined)[] = [
@@ -36,7 +40,7 @@ type Part = { lobby: Lobby; dispatch: (a: Action) => void }
 
 export function Host() {
   const [lobby, dispatch] = useReducer(reduce, null, seatGuests)
-  const [tab, setTab] = useState<'players' | 'rules'>('players')
+  const [tab, setTab] = useState<(typeof order)[number]>('players')
   const [hovered, setHovered] = useState<string>()
   const map = mapById(lobby.map)
   const mode = modeById(lobby.mode)
@@ -49,8 +53,7 @@ export function Host() {
   }, [lobby.slots])
 
   return (
-    <Scene>
-      <Nav />
+    <>
       <header className={s.head}>
         <button type="button" className={s.back} aria-label="Back" onClick={open('looks/2')}>
           <ArrowLeft size={30} />
@@ -59,19 +62,22 @@ export function Host() {
       </header>
 
       <section className={s.setup}>
-        <nav className={s.tabs}>
-          <button type="button" className={cx(tab === 'players' && s.on)} onClick={() => setTab('players')}>
-            Players <small>{occupants(lobby).length} of {lobby.slots.length}</small>
-          </button>
-          <button type="button" className={cx(tab === 'rules' && s.on)} onClick={() => setTab('rules')}>
-            Rules
-          </button>
-        </nav>
-        {tab === 'players' ? <Players lobby={lobby} dispatch={dispatch} hovered={hovered} onHover={setHovered} /> : <Rules lobby={lobby} dispatch={dispatch} />}
+        <Tabs
+          className={s.tabs}
+          value={tab}
+          onChange={setTab}
+          tabs={[
+            { id: 'rules', label: 'Rules' },
+            { id: 'players', label: <>Players <small>{occupants(lobby).length} of {lobby.slots.length}</small></> },
+          ]}
+        />
+        <Swap id={tab} order={order} className={s.body}>
+          {shown => (shown === 'players' ? <Players lobby={lobby} dispatch={dispatch} hovered={hovered} onHover={setHovered} /> : <Rules lobby={lobby} dispatch={dispatch} />)}
+        </Swap>
       </section>
 
-      <Talk />
-      <Start lobby={lobby} dispatch={dispatch} />
+      <Chat />
+      <Friends />
 
       <section className={s.map}>
         <div className={s.ground}>
@@ -94,21 +100,30 @@ export function Host() {
             )
           })}
         </div>
-        <h2>{map.name}</h2>
-        <p>
-          <b>{mode.name}</b> {teamsLabel(lobby)}
-        </p>
-        <p>{mode.summary}</p>
+        <div className={s.about}>
+          <h2>{map.name}</h2>
+          <p>
+            <b>{mode.name}</b> {teamsLabel(lobby)}
+          </p>
+        </div>
+        <Start lobby={lobby} dispatch={dispatch} />
       </section>
-    </Scene>
+    </>
   )
 }
 
 const seat = (lobby: Lobby) => occupants(lobby).find(o => o.id === me.id)!
 
 function Players({ lobby, dispatch, hovered, onHover }: Part & { hovered?: string; onHover: (slot?: string) => void }) {
+  const list = useRef<HTMLDivElement>(null)
+  const pointed = useRef(false)
+
+  useEffect(() => {
+    if (hovered && !pointed.current) list.current?.querySelector(`[data-slot="${hovered}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [hovered])
+
   return (
-    <div className={s.table}>
+    <>
       <div className={cx(s.row, s.titles)}>
         <span>Player</span>
         <span>Team</span>
@@ -117,17 +132,20 @@ function Players({ lobby, dispatch, hovered, onHover }: Part & { hovered?: strin
         <span>Level</span>
         <span>Ready</span>
       </div>
-      {lobby.slots.map(slot => (
-        <div
-          key={slot.id}
-          className={cx(s.row, slot.occupant?.id === me.id && s.mine, hovered === slot.id && s.lit)}
-          onPointerEnter={() => onHover(slot.id)}
-          onPointerLeave={() => onHover()}
-        >
-          <Seat lobby={lobby} slot={slot} dispatch={dispatch} />
-        </div>
-      ))}
-    </div>
+      <div ref={list} className={cx(kit.scroll, s.seats)} onPointerEnter={() => (pointed.current = true)} onPointerLeave={() => (pointed.current = false)}>
+        {lobby.slots.map(slot => (
+          <div
+            key={slot.id}
+            data-slot={slot.id}
+            className={cx(s.row, slot.occupant?.id === me.id && s.mine, hovered === slot.id && s.lit)}
+            onPointerEnter={() => onHover(slot.id)}
+            onPointerLeave={() => onHover()}
+          >
+            <Seat lobby={lobby} slot={slot} dispatch={dispatch} />
+          </div>
+        ))}
+      </div>
+    </>
   )
 }
 
@@ -223,30 +241,21 @@ function Rules({ lobby, dispatch }: Part) {
   const mode = modeById(lobby.mode)
   const pool = maps.filter(mode.maps)
   const map = mapById(lobby.map)
-  const [more, setMore] = useState(false)
-  const extra = mode.rules.filter(r => r.more)
   const pickMode = (id: ModeId) => {
-    setMore(false)
     const next = modeById(id)
     dispatch({ type: 'mode', mode: id, map: next.maps(map) ? map.id : maps.find(next.maps)!.id })
   }
   return (
     <div className={s.rules}>
-      {more ? (
-        <div className={s.extra}>
-          <RuleList rules={extra} lobby={lobby} dispatch={dispatch} />
-        </div>
-      ) : (
-        <div className={s.maps}>
-          {pool.map(m => (
-            <button key={m.id} type="button" className={cx(m.id === lobby.map && s.picked)} onClick={() => dispatch({ type: 'map', map: m.id })}>
-              <img src={m.image} alt="" />
-              {m.name}
-            </button>
-          ))}
-        </div>
-      )}
-      <div className={s.options}>
+      <div className={cx(kit.scroll, s.maps)}>
+        {pool.map(m => (
+          <button key={m.id} type="button" className={cx(m.id === lobby.map && s.picked)} onClick={() => dispatch({ type: 'map', map: m.id })}>
+            <img src={m.image} alt="" />
+            {m.name}
+          </button>
+        ))}
+      </div>
+      <div className={cx(kit.scroll, s.options)}>
         <h2>Mode</h2>
         <Drop label="Mode" value={mode.name}>
           {modes.map(m => (
@@ -261,14 +270,9 @@ function Rules({ lobby, dispatch }: Part) {
             <Choice options={map.setups.map(id => ({ id, label: id === 'FFA' ? 'Alone' : id }))} value={lobby.setup} onChange={setup => dispatch({ type: 'setup', setup })} />
           </>
         )}
-        <RuleList rules={mode.rules.filter(r => !r.more)} lobby={lobby} dispatch={dispatch} />
         <h2>Who can join</h2>
         <Choice options={access.map(a => ({ id: a.id, label: a.name }))} value={lobby.access} onChange={a => dispatch({ type: 'access', access: a as Access })} />
-        {extra.length > 0 && (
-          <button type="button" className={s.more} onClick={() => setMore(!more)}>
-            {more ? 'Back to maps' : 'More rules'}
-          </button>
-        )}
+        <RuleList rules={mode.rules} lobby={lobby} dispatch={dispatch} />
       </div>
     </div>
   )
@@ -297,54 +301,67 @@ function RuleList({ rules, lobby, dispatch }: Part & { rules: Rule[] }) {
   })
 }
 
-function Talk() {
-  const [tab, setTab] = useState<'chat' | 'friends'>('chat')
+function Chat() {
   const [lines, setLines] = useState([
+    { who: 'Eli', text: 'good game everyone' },
     { who: 'Breen', text: 'rematch?' },
     { who: 'Alyx', text: "one more, I'm in" },
+    { who: 'Eli', text: 'can we do Abandoned this time' },
+    { who: 'Breen', text: 'fine, but I keep the AIs' },
+    { who: 'Alyx', text: "they won't help you" },
+    { who: 'Eli', text: 'ready when you are, Gordon' },
   ])
-  const [invited, setInvited] = useState<string[]>([])
   const say = (form: FormData) => {
     const text = String(form.get('text')).trim()
     if (text) setLines(l => [...l, { who: me.name, text }])
   }
   return (
-    <section className={s.talk}>
-      <nav className={s.tabs}>
-        <button type="button" className={cx(tab === 'chat' && s.on)} onClick={() => setTab('chat')}>
-          Chat
+    <section className={s.chat}>
+      <h3>Chat</h3>
+      <div className={cx(kit.scroll, s.lines)}>
+        {lines.toReversed().map((l, i) => (
+          <p key={lines.length - i}>
+            <b className={cx(l.who === me.name && s.self)}>{l.who}</b> {l.text}
+          </p>
+        ))}
+      </div>
+      <form className={s.say} action={say}>
+        <input name="text" placeholder="Message everyone" autoComplete="off" />
+        <button type="submit" aria-label="Send">
+          <Send size={24} />
         </button>
-        <button type="button" className={cx(tab === 'friends' && s.on)} onClick={() => setTab('friends')}>
-          Invite friends
-        </button>
-      </nav>
-      {tab === 'chat' ? (
-        <>
-          <div className={s.lines}>
-            {lines.toReversed().map((l, i) => (
-              <p key={lines.length - i}>
-                <b>{l.who}</b> {l.text}
-              </p>
-            ))}
-          </div>
-          <form className={s.say} action={say}>
-            <input name="text" placeholder="Message everyone" autoComplete="off" />
-            <button type="submit" aria-label="Send">
-              <Send size={24} />
-            </button>
-          </form>
-        </>
-      ) : (
-        <div className={s.friends}>
-          {friends
-            .filter(f => f.presence !== 'offline' && f.name !== 'Alyx')
-            .map(f => (
-              <button key={f.id} type="button" disabled={invited.includes(f.id)} onClick={() => setInvited(i => [...i, f.id])}>
-                <Avatar name={f.name} size={32} /> {f.name} <small>{invited.includes(f.id) ? 'Invited' : 'Invite'}</small>
-              </button>
-            ))}
-        </div>
-      )}
+      </form>
+    </section>
+  )
+}
+
+const about = { playing: 'In a game', online: 'In the menu', away: 'Away', offline: '' }
+
+function Friends() {
+  const [invited, setInvited] = useState<string[]>([])
+  return (
+    <section className={s.friends}>
+      <h3>Friends</h3>
+      <div className={kit.scroll}>
+        {friends
+          .filter(f => f.presence !== 'offline')
+          .map(f => {
+            const here = guests.some(g => g?.name === f.name)
+            return (
+              <div key={f.id} className={s.friend}>
+                <Avatar name={f.name} src={f.avatar} size={44} />
+                <span>
+                  {f.name} <small>{here ? 'In your game' : about[f.presence]}</small>
+                </span>
+                {!here && (
+                  <button type="button" disabled={invited.includes(f.id)} onClick={() => setInvited(i => [...i, f.id])}>
+                    {invited.includes(f.id) ? 'Invited' : 'Invite'}
+                  </button>
+                )}
+              </div>
+            )
+          })}
+      </div>
     </section>
   )
 }
@@ -360,11 +377,8 @@ function Start({ lobby, dispatch }: Part) {
     if (lobby.starting && left === 0) go()
   }, [lobby.starting, left])
   return (
-    <section className={s.launch}>
-      <p>{lobby.starting ? 'Press again to stop' : text}</p>
-      <button type="button" disabled={!canStart && !lobby.starting} onClick={() => dispatch({ type: 'start', starting: !lobby.starting })}>
-        {lobby.starting ? `Starting in ${left}` : 'Start game'}
-      </button>
-    </section>
+    <button type="button" className={s.start} disabled={!canStart && !lobby.starting} onClick={() => dispatch({ type: 'start', starting: !lobby.starting })}>
+      {lobby.starting ? `Starting in ${left}` : 'Start game'} <small>{lobby.starting ? 'Press to stop' : text}</small>
+    </button>
   )
 }
